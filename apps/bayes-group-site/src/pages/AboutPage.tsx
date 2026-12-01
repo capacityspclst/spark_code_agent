@@ -9,22 +9,6 @@ import { DataGridMotif } from '../components/Motifs';
 
 const VALUE_ICONS: IconName[] = ['chart', 'handshake', 'compass', 'shield'];
 
-function Avatar() {
-  return (
-    <svg
-      className="avatar"
-      viewBox="0 0 96 96"
-      role="img"
-      aria-label="Founder photo"
-      focusable="false"
-    >
-      <rect width="96" height="96" rx="48" fill="#E6EBF1" />
-      <circle cx="48" cy="38" r="16" fill="#556275" opacity="0.55" />
-      <path d="M16 82c3-18 17-26 32-26s29 8 32 26a48 48 0 01-64 0z" fill="#556275" opacity="0.55" />
-    </svg>
-  );
-}
-
 export default function AboutPage() {
   const { pathname } = useLocation();
   useDocumentTitle(pathname);
