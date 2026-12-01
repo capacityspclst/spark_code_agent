@@ -1,155 +1,141 @@
 # DESIGN.md: The Bayes Group marketing site (prerendered static)
 
-> **Scope of the current change:** documentation only. `DEPLOYMENT.md` is updated so that it matches the seven-page site described below. No UI, copy, token, component or route changes. Every screen, state and acceptance test stays exactly as specified here.
+> **Scope of the current change:** launch readiness for a firm with one founder, John Platais.
+> - About shows one real founder card (photo, credentials, bio).
+> - Copy that claims several founders or a staff team is replaced.
+> - The Home testimonial section is removed.
+> - The contact email is info@thebayesgroup.com everywhere.
+> - The contact form opens the visitor's email app with a prefilled mailto link.
+>
+> No visible "placeholder" text remains anywhere. Layout, tokens, photos and all other copy stay as they are.
 
 ## Users and goal
 **Users:** owners, operations leaders and technical managers at small and medium-sized businesses (first), plus enterprise leaders buying a premium program. They arrive from referrals, search or shared links, often on a phone, and they distrust AI hype.
 
-**The one job:** see within a minute that this is a senior engineering firm that builds specific, observable, sustainable AI systems at the right size for them, then book a consultation.
+**The one job:** see within a minute that a credentialed, senior data scientist builds specific, observable, sustainable AI systems at the right size for them, then book a consultation.
 
-**Success feels like:** "They have built this before, they will show me how it runs, and my team will own it." Shared links show real titles. Pages render complete with no flash. The message sends and is confirmed.
+**Success feels like:** "The founder has built this before, he leads it personally, and my team will own it." Shared links show real titles and descriptions. Pages render complete with no flash. The visitor's email app opens with the message ready to send.
 
 ## Primary flow
-1. Land on Home (`/`). The prerendered hero shows the h1, the value proposition, **Book a consultation** and **See how we build**.
-2. Press **Book a consultation** (hero, header, Menu panel, every CTA band) to go to `/contact`. The page scrolls to the top and focus moves to `<main>`.
+1. Land on Home (`/`). The hero shows the h1, the value proposition, **Book a consultation** and **See how we build**.
+2. Press **Book a consultation** (hero, header, Menu panel or any CTA band). This opens `/contact`, scrolls to the top and moves focus to `<main>`.
 3. Fill in **Name**, **Email** and **Message**. **Company**, **Company size** and **What can we help with?** are optional.
-4. Press **Send message**. The banner reads "Thanks, we'll be in touch within one business day." and the form clears.
+4. Press **Send message**. On a valid form, two things happen:
+   - The browser navigates once to `mailto:info@thebayesgroup.com?subject=…&body=…`.
+   - The form clears, and the focused green banner reads: "Your email app should open with your message ready to send. If it didn't, email us at info@thebayesgroup.com." The address in the banner is a mailto link.
+
+On an invalid form nothing opens and the field errors show.
 
 **Secondary paths**
 - **See how we build** → `/systems` → **Book a consultation**.
 - Who we serve → **See engagements** / **Enterprise engagements** → `/engagements` → a tier button → `/contact`.
+- About → the founder card → **Book a consultation** in the footer or header.
 
-The header holds all six links and the CTA on every page. The footer's Services and Company columns also reach every page, so no page is a dead end.
+The header holds all six links and the CTA on every page. The footer also reaches every page, so no page is a dead end.
 
 ## Screens and states
-The site is static: no data loading, no network, no spinners. React hydrates the prerendered HTML. Long words and the email use `overflow-wrap:anywhere`. Photos reserve their space with width/height (no layout shift). If an image fails to load, its alt text shows on the navy fallback background `#0B1F3A`.
+**Static site behaviour**
+- There is no data loading, network call or spinner. React hydrates the prerendered HTML.
+- Long words and email addresses use `overflow-wrap:anywhere`.
+- Every image reserves its space with width and height.
+- If an image fails to load, its alt text shows on `#0B1F3A`.
 
-**Pages and built files** (what `npm run build` writes; `DEPLOYMENT.md` lists exactly these)
+**Pages and built files** (unchanged)
+- Pages: `/` (index.html), `/services`, `/systems`, `/training`, `/engagements`, `/about` and `/contact`, each as `dist/<path>/index.html`.
+- Unknown addresses: `dist/404.html` ("Page not found").
+- Also built: `sitemap.xml` (7 pages), `robots.txt`, `favicon.svg` and `dist/images/`.
 
-| Path | Prerendered file |
+**Page metadata.** The meta description and og:description use the same string. Titles are unchanged.
+
+| Path | Description |
 |---|---|
-| / | dist/index.html |
-| /services | dist/services/index.html |
-| /systems | dist/systems/index.html |
-| /training | dist/training/index.html |
-| /engagements | dist/engagements/index.html |
-| /about | dist/about/index.html |
-| /contact | dist/contact/index.html |
-| any unknown address | dist/404.html (status 404, "Page not found") |
-
-`sitemap.xml` lists the seven pages at https://thebayesgroup.com. `robots.txt`, `favicon.svg` and `dist/images/` (the site's photos) are copied from `public/`.
-
-**Page metadata.** Each page has one title, a description, og:title, og:description, og:url, og:type, a canonical link and the favicon.
-
-| Path | Title | Description |
-|---|---|---|
-| / | The Bayes Group \| Evidence-driven AI | Evidence-driven AI consulting, training and custom development led by two credentialed data scientists. |
-| /services | Services \| The Bayes Group | (as now) |
-| /systems | Systems engineering \| The Bayes Group | Agentic and multi-system AI, designed to be observable from day one and built to be sustained by your team. |
-| /training | Training \| The Bayes Group | (as now) |
-| /engagements | Engagements \| The Bayes Group | Right-sized AI engagements for small and medium-sized businesses, and a premium enterprise tier. |
-| /about, /contact, 404 | (as now) | (as now) |
+| / | Evidence-driven AI consulting, training and custom development, led by a credentialed data scientist. |
+| /training | Practical AI courses for executives, managers and technical teams, taught by a working data scientist. |
+| /about | Meet the founder of The Bayes Group and the values that guide our work. |
+| /systems | Agentic and multi-system AI, designed to be observable from day one and built to be sustained by your team. |
+| /engagements | Right-sized AI engagements for small and medium-sized businesses, and a premium enterprise tier. |
+| /services, /contact, 404 | (as now) |
 
 **Navigation states (as now)**
 - First load: no scroll and no focus change.
-- Route change: scroll to (0,0) and focus `<main id="main" tabIndex=-1>`.
-- Route change with a hash: scroll to the target with `scroll-margin-top: 96px`.
-- Header: when `scrollY > 0`, `.is-scrolled` adds a white background and a 1px `#E3E8EF` bottom border.
+- Route change: scroll to the top and focus `<main id="main" tabIndex=-1>`.
+- Hash targets: `scroll-margin-top: 96px`.
+- Header: `.is-scrolled` (when `scrollY > 0`) adds a white background and a 1px `#E3E8EF` bottom border.
 
-**Home (in order, background in brackets)**
+**Home sections (in order, background in brackets)**
 1. Hero [photo + navy overlay]
-2. Credibility strip [white bar, overlapping the hero by 48px]
+2. Credibility strip [white card overlapping the hero by 48px]
 3. Who we serve [white]
 4. Systems band [navy]
 5. Pillars [pale]
 6. How we work [white]
 7. Example engagements [pale]
-8. Testimonial [navy]
-9. Why The Bayes Group [white]
-10. CTA band [navy-deep + bell-curve motif]
+8. Why The Bayes Group [white]
+9. CTA band [navy-deep]
 
-The last heading in main is the CTA h2. The last link in main is **Book a consultation**.
+There is no testimonial section and no testimonial content constant. Example engagements is followed directly by Why The Bayes Group, with the normal section spacing. The last link in main is **Book a consultation**.
 
-**Systems**
-1. Navy hero: text (eyebrow, h1, lead) and the architecture diagram. They sit side by side on desktop and stack text-then-diagram on phones and tablets.
-2. `#agentic` [white]
-3. `#architecture` [pale]
-4. `#observability` [white]
-5. `#sustainability` [pale]
-6. Deliverables [navy]
-7. CTA "Have a system in mind?" [pale]
+**About**
+- Page band, then mission beside the photo.
+- Section h2 "Founder" with one founder card.
+- Four value cards.
 
-**Engagements**
-- Header [white]: h1 and intro.
-- Tiers [pale]: three business cards, then the full-width Enterprise card `#enterprise`.
-- A "Not sure which fits?" line [white].
+There are no Placeholder tags, avatar placeholders or placeholder notes. Edge cases: credential lines wrap; the bio wraps at a 68ch max line length; a failed photo shows the alt text "John Platais" inside the circle.
 
-**Services**
-- Navy page header band with the data-grid motif.
-- Three sections [white, pale, white], each with a two-column header and a grid of item cards.
+**Systems, Engagements, Services and Training:** as now.
+- Engagements tier item: "Senior, founder-led delivery".
+- Training: "Showing 6 courses"; filtered: "Showing 2 courses for Managers".
+- Training empty state: "No courses for this audience yet." with **Show all courses**.
 
-**Training:** photo banner, then filter and grid.
-- Default count: "Showing 6 courses".
-- Filtered count, for example: "Showing 2 courses for Managers".
-- Empty: "No courses for this audience yet." with **Show all courses**.
+**Contact**
+- Navy band: eyebrow "CONTACT", h1 "Book a consultation", lead, and the "Prefer email? info@thebayesgroup.com" line.
+- Below the band: the form section with the "What happens next" card.
 
-**About:** mission beside the photo, two founder cards and four value cards. Each founder card has:
-- an amber **Placeholder** tag;
-- an avatar marked "Photo placeholder";
-- the note "Placeholder: replace with founder credentials and bio."
+**Contact form states**
+- **Default:** empty fields, with the "Required" tag on Name, Email and Message.
+- **Error** (on blur and on submit): focus moves to the first invalid field.
+  - "Please enter your name."
+  - "Please enter a valid email address."
+  - "Please enter a message."
+- **Success:** the mailto opens once, the form clears and the focused `role="status"` banner shows the success text with a mailto link.
+- **No email app:** the banner text tells the visitor to email the address directly.
+- **Loading:** none. The button is never disabled.
 
-**Contact (in order)**
-1. Navy page header band [navy + data-grid motif]: eyebrow "CONTACT", h1 "Book a consultation", the lead and the "Prefer email?" mailto line. No form in the band.
-2. Form section [page's normal background, usual section padding]: the two-column form and the "What happens next" card, unchanged.
-
-Form states:
-- Default: empty fields, with the "Required" tag on Name, Email and Message.
-- Error: shown on blur and on submit; focus moves to the first invalid field. Messages: "Please enter your name." / "Please enter a valid email address." / "Please enter a message."
-- Success: green status banner, focused, form cleared.
-- Loading: none. The button is never disabled.
-- Company size never errors.
-
-**Not found:** bell-curve illustration, h1 "Page not found", "The page you're looking for doesn't exist or has moved.", **Back to home** and **View services**.
+**Not found:** h1 "Page not found", "The page you're looking for doesn't exist or has moved.", **Back to home** and **View services**.
 
 ## Layout
 **Global**
-- Container max-width 1200px, centered. Side padding 24px (phone) / 40px (≥1024px).
-- `html, body { overflow-x:hidden }`. All SVG and img: `max-width:100%; height:auto`.
+- Container max-width 1200px, side padding 24px (phone) / 40px (≥1024px).
+- `html, body { overflow-x:hidden }`. Images and SVGs use `max-width:100%; height:auto`.
 - Breakpoints: <768 phone, 768–1023 tablet, ≥1024 desktop.
-- Section padding 64px (phone) / 96px (desktop). Eyebrow 12px above the h2; h2 16px above the intro; 48px from the intro to the content.
+- Section padding 64px (phone) / 96px (desktop).
+- Eyebrow 12px above the h2, h2 16px above the intro, 48px from the intro to the content.
 
 **Phone (390px)**
-- Single column throughout.
-- Hero: min-height 560px; text bottom-aligned; buttons full-width and stacked, with a 12px gap.
-- Credibility strip: a 2×2 grid inside a white card, margin-top −48px.
-- Who we serve: panels stacked, SMB first.
-- Systems band: diagram on top (the stacked variant), capabilities below.
-- Systems hero: `.systems-hero__grid` is one column with a 32px gap: text first, diagram below (phone svg).
-- How we work: steps stacked, no connecting line.
-- Two-column blocks stack photo-first.
-- Contact: navy header band, then the form, then the "What happens next" photo card.
-- Footer: the three groups stack (brand, Services, Company) with a 32px gap, then the hairline and copyright.
+- Single column throughout. Hero buttons are full-width and stacked with a 12px gap.
+- Credibility strip is a 2×2 grid. Panels and steps stack.
+- Contact: band, then form, then aside.
+- Founder card is one column:
+  - a 128×128 circular photo, top-left;
+  - 24px gap;
+  - name, role, credentials list (16px top margin), bio paragraphs (16px apart).
 
-**Desktop (1280–1440px):** 12-column grid with 32px gutters.
-- Hero: min-height 680px. Text spans columns 1–7. The overlay is a left→right gradient.
-- Credibility strip: 4 columns in one bar, 24px padding.
-- Who we serve: SMB panel 7 columns, Enterprise panel 5 columns, equal height.
-- Systems band: diagram 7 columns; capabilities 5 columns, stacked as 4 rows.
-- Systems hero (≥1024px): `.systems-hero__grid { grid-template-columns: minmax(0,2fr) minmax(0,3fr); align-items:center; gap:48px }`. Text column (eyebrow, h1, lead) on the left, about 40%; diagram on the right, vertically centered. The base rule has no multi-column template.
-- Pillars: 3 columns. Examples: 3 columns.
-- Steps: a 4-column `ol`. A 2px `#1F8A8A` line runs behind the 48px circles at `top:24px; left:12.5%; right:12.5%`. "Operate & improve" sits below as a full-width card, 32px margin-top.
-- Why: photo 5 columns; a 2×2 points grid in 7 columns.
-- Systems sections: text 7 columns, illustration 5 columns (sides alternate). Deliverables: 3×2 grid.
-- Engagements: business tiers in 3 columns. Enterprise is full width as 2 columns (photo 5 | content 7).
-- Services headers: photo 5 columns | text 7 columns. Items: a 2-column grid.
-- Page header bands (Services, Systems-style inner pages, Training, Engagements, About, Contact): text block max-width 760px, left-aligned in the container.
-- Contact: form 7 columns | aside 5 columns, in the section below the band.
-- Footer (≥1024px): `.footer-grid { grid-template-columns: 2fr 1fr 1fr; gap:48px }` (brand | Services | Company), with the copyright row below a hairline. No 4-track footer rule exists.
+**Desktop (1280px):** 12-column grid with 32px gutters. All sections as now.
+- Who we serve: 7 | 5 columns.
+- Pillars and examples: 3 columns.
+- Steps: 4 columns.
+- Why: photo 5 | points 7 columns.
+- Contact: form 7 | aside 5 columns.
+- Footer: `2fr 1fr 1fr`.
+- Founder card (≥768px):
+  - max-width 880px, left-aligned in the container;
+  - grid `160px minmax(0,1fr)`, gap 40px, `align-items:start`;
+  - photo 160×160 on the left; name, role, credentials and bio on the right (bio max 68ch).
 
-**No empty half-columns:** every text column beside a photo holds an eyebrow, an h2, a paragraph and a list, link or meta line, vertically centered.
+Nothing scrolls sideways at 390px.
 
 ## Design tokens
-**Approach:** plain CSS. Tokens live in `src/styles/theme.css` and are mirrored in `src/theme/tokens.ts`. Component classes live in `global.css`. Fonts are system fonts only. There is no dark theme.
+**Approach:** plain CSS. Tokens live in `src/styles/theme.css` (mirrored in `src/theme/tokens.ts`). Component classes live in `global.css`. Fonts are system fonts only. There is no dark theme.
 
 ```css
 :root {
@@ -160,19 +146,11 @@ Form states:
   --color-surface-teal:#F2F7F7; --color-tile:#E6F2F2; --color-hairline:#E3E8EF;
   --color-input-border:#7A8699; --color-disabled-bg:#E6EBF1;
   --color-error:#B42318; --color-success:#146C43; --color-success-bg:#E8F5EE;
-  --color-placeholder-tag:#8A4B00; --color-placeholder-bg:#FFF4E5;
-  --overlay-hero:linear-gradient(90deg,rgba(11,31,58,.94) 0%,rgba(11,31,58,.85) 55%,rgba(11,31,58,.55) 100%);
-  --overlay-hero-phone:linear-gradient(180deg,rgba(11,31,58,.85),rgba(11,31,58,.94));
-  --font-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
-  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --font-serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
-  --text-hero:2.375rem;   /* 38/46 phone → 4rem 64/70 at ≥1024 */
-  --text-h1:2.25rem;      /* 36/44 → 3rem 48/56 (inner pages) */
-  --text-h2:1.875rem;     /* 30/38 → 2.625rem 42/50 */
-  --text-h3:1.25rem;      /* 20/28 → 1.375rem 22/30, serif 600 */
-  --text-lead:1.1875rem;  /* 19 → 21 */
-  --text-body:1.0625rem;  /* 17 → 1.125rem 18, line-height 1.6 */
-  --text-small:0.875rem; --text-eyebrow:0.8125rem; /* mono, uppercase, .12em tracking, 600 */
+  --text-hero:2.375rem; --text-h1:2.25rem; --text-h2:1.875rem; --text-h3:1.25rem;
+  --text-lead:1.1875rem; --text-body:1.0625rem; --text-small:0.875rem; --text-eyebrow:0.8125rem;
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
   --space-6:32px; --space-7:48px; --space-8:64px; --space-9:80px; --space-10:96px;
   --radius-sm:6px; --radius-md:12px; --radius-lg:16px; --radius-pill:999px;
@@ -180,224 +158,162 @@ Form states:
   --shadow-card-hover:0 2px 4px rgba(11,31,58,.08),0 16px 32px rgba(11,31,58,.12);
   --focus-ring:3px solid var(--color-accent-strong); --header-h:72px;
 }
+.founder-card__photo { width:128px; height:128px; border-radius:50%; object-fit:cover; }
+@media (min-width:768px) { .founder-card__photo { width:160px; height:160px; } }
 ```
 
-**Token usage**
-- Eyebrows: teal `#17696A` on light, `#5FC4C4` on navy.
-- Icons: `#17696A` inside `#E6F2F2` tiles.
-- `#1F8A8A`: decorative lines, diagram strokes and motifs only (never text on light).
-- Motifs (data-grid, bell curve): `#5FC4C4` at 12% opacity, `aria-hidden`.
-- Page header band: `--color-navy` background; h1 white; lead `#B8C4D6`; links `#5FC4C4`.
+**Type scale at ≥1024px**
+- hero 64/70, h1 48/56, h2 42/50, h3 22/30 (serif 600).
+- lead 21, body 18 (line-height 1.6).
+
+The existing placeholder tokens and classes may remain in CSS but are unused.
 
 **Contrast pairs**
 
 | foreground hex | background hex | use | size (normal, large or ui) |
 |---|---|---|---|
-| #0B1F3A | #FFFFFF | headings, nav links, labels, card titles, light diagram labels | normal |
-| #0B1F3A | #F2F7F7 | headings and diagram group labels on pale | normal |
-| #2B3645 | #FFFFFF | body, input text | normal |
+| #0B1F3A | #FFFFFF | headings, nav links, labels, founder name, card titles | normal |
+| #0B1F3A | #F2F7F7 | headings on pale | normal |
+| #2B3645 | #FFFFFF | body, input text, founder bio and credentials | normal |
 | #2B3645 | #F2F7F7 | body on pale | normal |
-| #556275 | #FFFFFF | muted text, input placeholder, Required tag, example note | normal |
+| #556275 | #FFFFFF | muted text, input placeholder, Required tag | normal |
 | #556275 | #F2F7F7 | muted text on pale | normal |
-| #556275 | #E6EBF1 | disabled button text, avatar silhouette | normal |
-| #17696A | #FFFFFF | links, eyebrows, Learn more, mono deliverable names on light | normal |
+| #556275 | #E6EBF1 | disabled button text | normal |
+| #17696A | #FFFFFF | links, eyebrows, founder role line, Learn more | normal |
 | #17696A | #F2F7F7 | links, eyebrows on pale | normal |
+| #17696A | #FFFFFF | credential check icons, focus ring, focused input border | ui |
 | #17696A | #E6F2F2 | icons in tiles, audience chip, Illustrative example tag | normal |
 | #FFFFFF | #17696A | primary button label, step numerals | normal |
 | #FFFFFF | #115455 | primary button label hover | normal |
-| #1F8A8A | #FFFFFF | diagram arrows, step line, bell mark | ui |
-| #1F8A8A | #F2F7F7 | diagram arrows and step line on pale | ui |
+| #1F8A8A | #FFFFFF | diagram arrows, step line | ui |
+| #1F8A8A | #F2F7F7 | diagram arrows on pale | ui |
 | #1F8A8A | #0B1F3A | diagram arrows on navy | ui |
 | #7A8699 | #FFFFFF | form control and filter borders | ui |
-| #17696A | #FFFFFF | focus ring, focused input border | ui |
 | #17696A | #F2F7F7 | focus ring on pale | ui |
-| #FFFFFF | #0B1F3A | headings, page-band h1, body, selected filter, testimonial | normal |
-| #FFFFFF | #071528 | CTA band and footer text, footer links, Enterprise card text | normal |
-| #FFFFFF | #102A4C | dark diagram box labels, deliverable cards | normal |
-| #FFFFFF | #304158 | hero h1 over photo (worst case of overlay) | large |
+| #FFFFFF | #0B1F3A | headings, page-band h1, body, selected filter | normal |
+| #FFFFFF | #071528 | CTA band, footer text and links, Enterprise card | normal |
+| #FFFFFF | #102A4C | dark diagram labels, deliverable cards | normal |
+| #FFFFFF | #304158 | hero h1 over photo | large |
 | #B8C4D6 | #304158 | hero value prop over photo | normal |
 | #5FC4C4 | #304158 | hero eyebrow over photo | normal |
-| #B8C4D6 | #0B1F3A | page-band lead, "Prefer email?" text, muted text on navy | normal |
+| #B8C4D6 | #0B1F3A | page-band lead, "Prefer email?" text | normal |
 | #B8C4D6 | #071528 | footer line, copyright | normal |
 | #B8C4D6 | #102A4C | capability and deliverable descriptions | normal |
-| #5FC4C4 | #0B1F3A | eyebrows (incl. CONTACT), mailto link, links and hover on navy | normal |
-| #5FC4C4 | #071528 | footer column headings, links on deep navy | normal |
+| #5FC4C4 | #0B1F3A | eyebrows, mailto link, links on navy | normal |
+| #5FC4C4 | #071528 | footer headings, footer email link | normal |
 | #5FC4C4 | #102A4C | dark diagram group labels | normal |
-| #5FC4C4 | #0B1F3A | focus ring, diagram strokes on dark | ui |
+| #5FC4C4 | #0B1F3A | focus ring on navy | ui |
 | #0B1F3A | #5FC4C4 | Premium label | normal |
 | #0B1F3A | #FFFFFF | on-dark primary button label | normal |
-| #17696A | #E6F2F2 | icon tiles on navy cards (tile on navy) | ui |
 | #B42318 | #FFFFFF | field error text and icon | normal |
 | #B42318 | #FFFFFF | invalid input border | ui |
-| #146C43 | #E8F5EE | success banner | normal |
-| #8A4B00 | #FFF4E5 | Placeholder tag | normal |
+| #146C43 | #E8F5EE | success banner text, icon and its mailto link | normal |
 
 ## Components
 **General**
 - Every touch target is at least 44×44px.
 - Focus-visible: `--focus-ring` with a 2px offset; the ring is `#5FC4C4` on navy.
-- Transitions are 200ms ease-out.
-- Sections fade in and slide up 16px once when they enter the view. This uses an IntersectionObserver in an effect, and the content is visible without JS.
-- `prefers-reduced-motion: reduce` removes all transitions, animations and transforms, and smooth scroll.
+- Transitions are 200ms ease-out. Sections fade in once on entering the view and are visible without JS.
 
-**Header**
-- Sticky, 72px tall. It holds the wordmark; the links Services, Systems, Training, Engagements, About and Contact (15px, 600); and **Book a consultation** (44px tall).
-- Current link: `aria-current="page"` plus a 2px teal underline.
-- Below 1024px: the **Menu** button (`aria-expanded`, `aria-controls="mobile-nav"`). Its panel holds 48px links plus a full-width CTA. The panel closes on a link click, on Escape and on a second press of Menu.
+**Header, page band, systems hero, buttons, icons, cards, photos, diagram, steps, example cards, tier cards, filters, form fields, footer:** as now.
+- Buttons are 48px tall with radius 6px.
+- Primary button: `#17696A`, hover `#115455`, active translateY(1px).
+- There is no loading state and submit is never disabled.
+- Contact band email link: `<a href="mailto:info@thebayesgroup.com">` in `#5FC4C4`, underlined.
+- Footer brand group email: `info@thebayesgroup.com` (mailto).
 
-**Page header band** (shared by Services, Training, Engagements, About and Contact; same classes everywhere)
-- First section in main. `--color-navy` background, with the data-grid motif as an `aria-hidden` svg. Padding 64px (phone) / 96px (desktop), plus the header offset.
-- Content: `.eyebrow` (`#5FC4C4`, uppercase), h1 white at `--text-h1`, and the lead in `#B8C4D6` at `--text-lead`, 16px below the h1.
-- Contact adds a second line, 12px below the lead: "Prefer email?" in `#B8C4D6`, followed by `<a href="mailto:hello@thebayesgroup.com">`. The link is `#5FC4C4`, underlined, white on hover, with `overflow-wrap:anywhere`.
+**Founder card (`.founder-card`)**
+- Container: white, 1px `#E3E8EF` border, radius 12px, padding 24px (32px desktop), `--shadow-card`.
+- `<img class="founder-card__photo">` attributes:
+  - `src="/images/founder-john-platais.jpg"`
+  - `srcSet="/images/founder-john-platais-320.jpg 320w, /images/founder-john-platais.jpg 600w"`
+  - `sizes="(min-width: 768px) 160px, 128px"`
+  - `width="160" height="160"`
+  - `alt="John Platais"`, `loading="lazy"`, `decoding="async"`
+- h3 "John Platais" (serif 600, navy).
+- Role line "Founder & Principal": 15px sans 600, `#17696A`, 4px below the name.
+- Credentials `<ul>` with 5 `<li>`. Each item has a 20px check icon in `#17696A` (aria-hidden), 8px between items.
+- Bio: two `<p>` elements, body size, `#2B3645`.
+- Not interactive, so it has no hover state.
 
-**Systems hero**
-- Navy, with the same padding as the band.
-- One `.systems-hero__grid` with exactly two children:
-  - `.systems-hero__text` (eyebrow, h1, lead `<p>`), first in the DOM;
-  - `.systems-hero__diagram`, holding `<ArchitectureDiagram>` with its current variant.
-- The diagram is unchanged.
+**Success banner:** `#E8F5EE` background, 1px `#146C43` border, radius 12px, padding 16px, with a check icon. It uses `role="status"` and `tabIndex=-1` and is focused on success. The address in its text is an underlined link to `mailto:info@thebayesgroup.com`.
 
-**Button**
-- 48px tall, 0 24px padding, radius 6px, sans 600 at 16px.
-- Primary: `#17696A`, hover `#115455`, active translateY(1px).
-- Secondary: white with a 1.5px navy border.
-- On dark: the primary is white with navy text; the secondary has a 1.5px white border.
-- Disabled styling exists but is never used on submit. There is no loading state (static site).
-
-**Eyebrow (`.eyebrow`):** mono, 13px, uppercase, 600. It is the first child of every section header.
-
-**Icon (`Icons.tsx`):** 24px grid, 1.75px stroke, round caps, `currentColor`, `aria-hidden`, `focusable="false"`.
-
-**Icon tile (`.icon-tile`):** 44×44, radius 10px, `#E6F2F2`. Holds a 24px `#17696A` icon, with 16px margin below.
-
-**Card**
-- White, 1px `#E3E8EF` border, radius 12px, padding 24px (32px desktop), `--shadow-card`.
-- Hover (linked cards): translateY(−2px) plus `--shadow-card-hover`.
-- Dark card: `#102A4C` with a 1px `rgba(95,196,196,.25)` border.
-
-**Photo (`Photo.tsx`)**
-- srcset 768w/1344w, with `sizes` per slot: hero `100vw`; half-width slots `(min-width:1024px) 50vw, 100vw`.
-- width 1344, height 768, `decoding="async"`, lazy loading except the hero.
-- `object-fit:cover`, radius 12px except the hero.
-- Photo strips on pillar cards are 180px tall.
-
-**Credibility strip:** white card, radius 12px, `--shadow-card-hover`. Each point is an icon tile plus a 16px/600 navy label.
-
-**Audience panel:** a photo on top (240px) and a body padded 32px. The SMB panel is white. The Enterprise panel is `#071528` with the `#5FC4C4` **Premium** pill (12px mono, 4px 10px padding) and its link in `#5FC4C4`.
-
-**ArchitectureDiagram** (unchanged)
-- Light and dark variants.
-- Desktop svg `viewBox="0 0 960 600"`:
-  - "Your systems" (y 24, 4 boxes);
-  - "Agent orchestration" (y 200, x 0–620, 3 boxes);
-  - a right stack (x 660–960) with "Models (vendor-neutral)" and "Guardrails & evaluations";
-  - "Observability" full width (y 440, 4 boxes).
-- Boxes have radius 8. Labels are mono 15px; group labels are 13px uppercase.
-- Lines: solid 2px teal arrows from top to middle; a double-ended arrow between orchestration and Models; dashed `4 4` 1.5px lines from every box to Observability.
-- Phone svg `viewBox="0 0 340 820"`, stacked, labels 13px, used below 768px. The desktop svg is used at 768px and up. The inactive one is `display:none`.
-- Each svg has `role="img"` and `aria-labelledby` pointing to its own `<title>` and `<desc>` (useId).
-
-**Steps:** an `ol` of 48px `#17696A` circles with white serif numerals, each with an h3 title and one sentence. "Operate & improve" is a card with an infinity icon tile.
-
-**Example card:** the "Illustrative example" tag, a mono industry line, an h3 system name, and a `dl` with Challenge / System / Observed and sustained (labels 13px mono uppercase). The section note sits below the grid in 14px muted text.
-
-**Testimonial:** a `figure` with a 64px teal-light quote mark, a 24px serif `blockquote` and a `figcaption`. The placeholder note sits above it in 14px `#B8C4D6`.
-
-**Tier card:** an h2 name, the audience, a clock icon with the timeline, the h3 "What's included", check-icon list items and a full-width button. Enterprise: `#071528` background, 2px `#5FC4C4` outline, radius 16px, the photo and the Premium pill.
-
-**Filter button, course card, form field, alert banner:** as now.
-- Filter pills are 44px.
-- `.form-control` is 48px with a 1.5px `#7A8699` border.
-- Each error is a `<p id="{field}-error">` linked by `aria-describedby`.
-- Selects have a chevron.
-- Course cards have a format icon tile.
-
-**Avatar placeholder:** an 80px `#E6EBF1` circle with a `#556275` silhouette, `role="img" aria-label="Photo placeholder"`, and visible "Photo placeholder" text.
-
-**Footer**
-- `#071528`, padding 64/80px, bell-curve motif at 8% opacity.
-- `.footer-grid` has exactly three children:
-  1. brand group: wordmark, the line, the mailto link;
-  2. Services group: h2 "Services" and its links;
-  3. Company group: h2 "Company" and its links.
-- If `<nav aria-label="Footer">` wraps groups 2 and 3, it uses `display: contents` so the grid still sees three tracks.
-- Headings are 13px mono uppercase `#5FC4C4`. Links are 15px white, 32px tall, with a 44px hit area via padding.
-- The copyright row sits outside the grid, below a 1px `rgba(255,255,255,.12)` hairline with 32px above it.
+**Contact logic**
+- `buildContactMailto(values)` in `src/lib/contactForm.ts` is pure and returns:
+  - `mailto:info@thebayesgroup.com?subject=<enc>&body=<enc>`
+- Subject: "Consultation request: <topic>", or "Consultation request" when no topic is chosen.
+- Body: six lines joined by `\n`: Name, Email, Company, Company size, Topic, Message. Values are trimmed and the whole string uses `encodeURIComponent`.
+- `openMailto(href)` in `src/lib/openMailto.ts` sets `window.location.href`. It is called once per valid submit and never on an invalid one.
 
 ## Accessibility
-- **Landmarks:** the skip link "Skip to main content", then `<header>`, `<nav aria-label="Main">`, `<main id="main" tabIndex=-1>`, `<footer>` and `<nav aria-label="Footer">`.
-- **Headings:**
-  - One h1 per page, in order h1→h2→h3 with no skipped levels.
-  - On Contact the h1 is in the band; the form section's headings follow as h2.
-  - The only footer headings are "Services" and "Company", as h2 styled at 13px.
-- **Labels:**
+- **Landmarks:** skip link "Skip to main content", then `<header>`, `<nav aria-label="Main">`, `<main id="main" tabIndex=-1>`, `<footer>` and `<nav aria-label="Footer">`.
+- **Headings:** one h1 per page, in order h1→h2→h3. On About the order is h1 (band), h2 "Founder", h3 "John Platais".
+- **Form:**
   - Every control has a `<label for>`.
   - Required fields carry `required`, `aria-required` and the visible "Required" text.
+  - Errors are `<p id="{field}-error">` linked by `aria-describedby`.
   - The form uses `noValidate`.
-  - The Menu button has a text label.
 - **Images:**
-  - Every photo has descriptive alt text (e.g. "Business owner reviewing figures on a laptop in a workshop").
-  - Photos are never presented as the firm's team or clients.
+  - The founder photo alt is "John Platais".
+  - Every other photo has descriptive alt text and is never presented as the firm's team or clients.
   - Motifs and icons are `aria-hidden`. Diagrams use title and desc.
-- **Keyboard:**
-  - Tab order follows the visual order (Systems hero: text, then diagram; footer: brand email, Services links, Company links).
-  - Escape closes the Menu and returns focus to the toggle.
-  - After a route change, focus moves to main.
-  - Hash links land below the header.
+- **Keyboard:** tab order follows the visual order. Escape closes the Menu and returns focus to the toggle. After a route change, focus moves to main.
 - **Status:** the filter count and the success banner use `role="status"`.
 - **Not color alone:**
-  - The selected filter has a check icon.
   - Errors have an icon and text.
-  - The current nav link and on-navy links are underlined.
-  - Premium and Placeholder are text labels.
-  - The diagram desc explains dashed versus solid lines.
-- **Hydration:** the server and client render the same markup. Window is read only in effects.
+  - The selected filter has a check icon.
+  - Links on navy and the current nav link are underlined.
+  - The Premium label is text.
+- **Motion:** `prefers-reduced-motion: reduce` removes transitions, transforms and smooth scroll.
+- **Hydration:** the server and client render the same markup. Window is read only in effects and in `openMailto`.
 - **Language:** `<html lang="en">`.
 
 ## Content and microcopy
 **Hero**
 - h1: "Evidence-driven AI, built for your business."
-- Value proposition: "We design, build and run AI systems for small and medium-sized businesses, from single agents to multi-system architectures, with enterprise-grade rigor and senior data scientists on every engagement."
+- Value proposition: "We design, build and run AI systems for small and medium-sized businesses, from single agents to multi-system architectures, with enterprise-grade rigor and a senior data scientist leading every engagement."
 - Buttons: **Book a consultation**, **See how we build**.
 
-**Credibility points:** "Credentialed data scientists", "Vendor-neutral advice", "Built for small and medium-sized businesses", "Enterprise-grade governance".
+**Credibility points:** "Founder-led, credentialed", "Vendor-neutral advice", "Built for small and medium-sized businesses", "Enterprise-grade governance".
 
-**Who we serve** (eyebrow "WHO WE SERVE", h2 "Right-sized for you")
-- SMB panel: "Practical, right-sized AI that solves a real problem in weeks, not quarters. We build it with your people so your team owns it afterwards." → **See engagements**.
-- Enterprise panel: "A dedicated senior team for multi-system and agentic programs across your organization. Governance, security reviews and responsible-AI policy come built in." → **Enterprise engagements**.
+**Who we serve**
+- SMB panel: as now.
+- Enterprise panel: "Founder-led delivery for multi-system and agentic programs across your organization. Governance, security reviews and responsible-AI policy come built in." → **Enterprise engagements**.
 
-**Systems band** (eyebrow "WHAT WE BUILD", h2 "Systems built to be observed and sustained")
-- Agentic development: "Agents that plan, use your tools and hand off to people for approval."
-- Multi-system architecture: "AI that connects your CRM, ERP, data and documents instead of adding another silo."
-- Observable by design: "Tracing, metrics, cost and evaluation dashboards from day one."
-- Sustainable to run: "Runbooks, cost budgets, model-agnostic design and a team trained to own it."
-- Link: **How we build systems**.
+**Pillars:** the Custom Development card keeps its first sentence and then reads "We ensure seamless integration and knowledge transfer."
 
-**Home section eyebrows and headings**
-- "WHAT WE DO" / "What we do", with **Learn more** links.
-- "HOW WE WORK" / "How we work". Operate & improve: "We monitor, evaluate and improve what we built, or hand it to your team with runbooks."
-- Example engagements: as now.
-- "TESTIMONIAL" / "What clients say", with the placeholder note and the attribution "Client name, Title, Company".
-- "WHY US" / "Why The Bayes Group", with the points as now.
-- "GET STARTED" / CTA band as now.
+**Why The Bayes Group, first point**
+- Title: "Founder-led and credentialed".
+- Text: "Every engagement is led by our founder, who holds an MS in Data Science and is a listed inventor on 35 US patents."
+- The other points are as now.
 
-**Systems:** the hero eyebrow, h1 and lead, and the four sections' items and deliverables, stay as now. CTA: "Have a system in mind?" with "Tell us what it needs to connect to. We'll reply within one business day." and **Book a consultation**.
+**Engagements:** "Senior, founder-led delivery". Everything else as now.
 
-**Engagements:** h1, intro, tier names, timelines and items as now. Buttons: **Book a consultation** and **Talk to us about enterprise**. Closing line: "Not sure which fits? **Talk to us**".
-
-**Services:** the custom-development item "Agentic systems and multi-system integration" with **See how we build**. Engagement lines stay as now.
+**About founder** (h2 "Founder")
+- Name: "John Platais". Role: "Founder & Principal".
+- Credentials, in order:
+  1. "MS in Data Science, University of Wisconsin-Oshkosh"
+  2. "Certified Agentic AI System Architect (ADaSci)"
+  3. "Listed inventor on 35 US patents"
+  4. "Microsoft Certified Solutions Expert: Data Management and Analytics"
+  5. "Lean Six Sigma Green Belt"
+- Bio, paragraph 1: "John is an enterprise AI and data platform leader. He spent twelve years in financial technology leading machine-learning work and building a data science team, and today leads enterprise AI and data platforms in manufacturing. He is a listed inventor on 35 US patents."
+- Bio, paragraph 2: "His master's research applied gradient boosting and graph neural networks to enterprise configuration management databases. He founded The Bayes Group to bring the same rigor to businesses of every size, and he leads every engagement personally."
+- No employer is named anywhere on the site.
 
 **Contact**
-- Band eyebrow: "Contact" (rendered uppercase as "CONTACT").
-- h1: "Book a consultation".
+- Band: eyebrow "Contact", h1 "Book a consultation".
 - Lead: "Tell us what you're working on and we'll reply within one business day."
-- Email line: "Prefer email? hello@thebayesgroup.com" (the address is the mailto link).
-- Field label "Company size": first option "Choose a size", then the four size options.
-- "What happens next": "We reply within one business day", "A 30-minute call about your goals", "A written recommendation, no obligation".
-- Button **Send message**. Success: "Thanks, we'll be in touch within one business day." All other copy as now.
+- "Prefer email? info@thebayesgroup.com".
+- Button **Send message**.
+- Success: "Your email app should open with your message ready to send. If it didn't, email us at info@thebayesgroup.com."
+- Errors as listed in Screens and states. All other copy as now.
 
 **Footer**
-- Brand: wordmark, "AI enablement, training and custom development.", hello@thebayesgroup.com.
-- "Services": AI Enablement, Training, Custom Development, Systems engineering, Engagements.
-- "Company": About, Contact.
-- "© 2026 The Bayes Group"
+- Brand: wordmark, "AI enablement, training and custom development.", info@thebayesgroup.com.
+- "Services" and "Company" links as now.
+- "© 2026 The Bayes Group".
+
+**Docs**
+- DEPLOYMENT.md gains a "## Contact form" section: there is no backend, and a valid submit opens a prefilled mailto to info@thebayesgroup.com.
+- SECURITY.md notes that nothing is sent to a server and that values are URL-encoded.
