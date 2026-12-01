@@ -32,8 +32,8 @@ Blocking rules: any secret; high/critical dependency vulnerabilities with a fix 
 
 | ID | Severity | Fixed in | Status | Found in round | File | Issue |
 |---|---|---|---|---|---|---|
-| react-router-info-disclosure | medium | code | open | 5 | `package-lock.json` | react-router 6.30.6 is vulnerable to CVE‑2026‑53666 (information disclosure via client‑side constructor execution). |
-| react-router-open-redirect | medium | code | open | 5 | `package-lock.json` | react-router 6.30.6 is vulnerable to CVE‑2026‑53669 (open redirect via backslashes in navigation components). |
+| react-router-info-disclosure | medium | code | open | 5 | `package-lock.json` | react-router 6.30.6 is vulnerable to CVE-2026-53666 (information disclosure via client-side constructor execution). |
+| react-router-open-redirect | medium | code | open | 5 | `package-lock.json` | react-router 6.30.6 is vulnerable to CVE-2026-53669 (open redirect via backslashes in navigation components). |
 
 ## Required before go-live (hosting and infrastructure)
 
@@ -43,8 +43,8 @@ These can't be fixed in the app's code; configure them where the app is deployed
 
 ## Residual risk in the code (accepted, open)
 
-- **medium** react-router-info-disclosure: react-router 6.30.6 is vulnerable to CVE‑2026‑53666 (information disclosure via client‑side constructor execution). Recommended fix: Upgrade react-router (and react-router-dom) to version >= 7.18.0, or apply an upstream patch when available.
-- **medium** react-router-open-redirect: react-router 6.30.6 is vulnerable to CVE‑2026‑53669 (open redirect via backslashes in navigation components). Recommended fix: Upgrade react-router (and react-router-dom) to version >= 7.18.0, or apply an upstream patch when available.
+- **medium** react-router-info-disclosure: react-router 6.30.6 is vulnerable to CVE-2026-53666 (information disclosure via client-side constructor execution). Recommended fix: Upgrade react-router (and react-router-dom) to version >= 7.18.0, or apply an upstream patch when available.
+- **medium** react-router-open-redirect: react-router 6.30.6 is vulnerable to CVE-2026-53669 (open redirect via backslashes in navigation components). Recommended fix: Upgrade react-router (and react-router-dom) to version >= 7.18.0, or apply an upstream patch when available.
 
 ## Limits of this assurance
 

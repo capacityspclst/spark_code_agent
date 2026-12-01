@@ -36,7 +36,7 @@ export default function AboutPage() {
       </section>
       <section className="section section-surface">
         <div className="container">
-          <p className="eyebrow">The team</p>
+          <p className="eyebrow">Leadership</p>
           <h2>Founder</h2>
           <div className="about-grid founders">
             {FOUNDERS.map((f, idx) => (

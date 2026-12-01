@@ -14,6 +14,7 @@ import {
   OPERATE_STEP,
   EXAMPLES_SECTION,
   EXAMPLES,
+  POSTERRA,
 } from '../content/home';
 import { ArrowIcon, Icon, IconTile, PillarIcon } from '../components/Icons';
 import type { IconName } from '../components/Icons';
@@ -175,15 +176,43 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Example engagements */}
-      <section className="section section-surface examples" aria-label="Examples">
+      {/* What we build */}
+      <section className="section section-surface examples" aria-label="What we build">
         <div className="container">
           <p className="eyebrow">{EXAMPLES_SECTION.eyebrow}</p>
           <h2>{EXAMPLES_SECTION.heading}</h2>
+          {/* Posterra panel */}
+          <div className="card posterra-panel">
+            <span className="tag">{POSTERRA.tag}</span>
+            <h3>{POSTERRA.name}</h3>
+            <p className="posterra-subtitle muted">{POSTERRA.subtitle}</p>
+            <p>{POSTERRA.description}</p>
+            <ul>
+              {POSTERRA.highlights.map((hl, i) => (
+                <li key={i}>{hl}</li>
+              ))}
+            </ul>
+            <p className="posterra-built-on monospace muted">{POSTERRA.builtOn}</p>
+            <a
+              className="btn btn-on-dark-secondary"
+              href={POSTERRA.link.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {POSTERRA.link.label}
+              <span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+            <img
+              src={POSTERRA.image.src}
+              width={POSTERRA.image.width}
+              height={POSTERRA.image.height}
+              loading="lazy"
+              alt={POSTERRA.image.alt}
+            />
+          </div>
           <div className="example-cards">
             {EXAMPLES.map((ex) => (
               <div key={ex.name} className="card example-card">
-                <span className="tag">{EXAMPLES_SECTION.tag}</span>
                 <p className="industry">{ex.industry}</p>
                 <h3>{ex.name}</h3>
                 <dl>
@@ -191,7 +220,6 @@ export default function HomePage() {
                   <dt>System</dt><dd>{ex.system}</dd>
                   <dt>Observed and sustained</dt><dd>{ex.sustained}</dd>
                 </dl>
-                <p className="note">{EXAMPLES_SECTION.note}</p>
               </div>
             ))}
           </div>
