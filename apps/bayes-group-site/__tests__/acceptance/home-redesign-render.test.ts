@@ -80,6 +80,7 @@ const VALUE_PROP =
   'We design, build and run AI systems for small and medium-sized businesses, from single agents to multi-system architectures, with enterprise-grade rigor and a senior data scientist leading every engagement.';
 const ENTERPRISE_TEXT =
   'Founder-led delivery for multi-system and agentic programs across your organization. Governance, security reviews and responsible-AI policy come built in.';
+const NEW_HEADING = 'Systems we design, build and run';
 
 describe('home content additions', () => {
   test('credibility points', () => {
@@ -135,13 +136,14 @@ describe('home content additions', () => {
     expect(s.description).toMatch(/runbook/i);
   });
 
-  test('examples section and examples', () => {
-    expect(EXAMPLES_SECTION).toEqual({
-      eyebrow: 'EXAMPLE ENGAGEMENTS',
-      heading: 'The kinds of systems we build',
-      tag: 'Illustrative example',
-      note: 'Illustrative example of an engagement type, not a client case study.',
-    });
+  test('what we build section header and the three cards (no illustrative tag or note)', () => {
+    const sec: any = EXAMPLES_SECTION;
+    expect(sec.eyebrow).toBe('WHAT WE BUILD');
+    expect(sec.heading).toBe(NEW_HEADING);
+    expect(sec.tag).toBeUndefined();
+    expect(sec.note).toBeUndefined();
+    expect(JSON.stringify(sec)).not.toMatch(/illustrative|example/i);
+    expect(JSON.stringify(EX)).not.toMatch(/illustrative/i);
     expect(EX.map((e) => [e.industry, e.name])).toEqual([
       ['Professional services', 'Agentic document intake'],
       ['Manufacturing', 'Connected maintenance forecasting'],
@@ -170,6 +172,8 @@ describe('home content additions', () => {
       }
       const all = [e.industry, e.name, e.challenge, e.system, e.sustained].join(' ');
       expect(all).not.toMatch(/[0-9%]/);
+      expect(e.tag).toBeUndefined();
+      expect(e.note).toBeUndefined();
     });
   });
 });
@@ -267,16 +271,17 @@ describe('home page redesign rendering', () => {
     expect(follows(ol!, op)).toBe(true);
   });
 
-  test('example engagements section', () => {
+  test('what we build section shows the three cards without illustrative tags or notes', () => {
     renderAt('/');
     const main = screen.getByRole('main');
-    const h2 = within(main).getByRole('heading', { name: 'The kinds of systems we build' });
+    const h2 = within(main).getByRole('heading', { name: NEW_HEADING });
     expect(h2.tagName).toBe('H2');
     const section = ancestorWhere(h2, main, (e) => EX.every((x) => norm(e.textContent).includes(x.name)));
     expect(section).not.toBe(main);
     const text = norm(section.textContent);
-    expect(text).toMatch(/example engagements/i);
-    expect(text).toContain('Illustrative example of an engagement type, not a client case study.');
+    expect(text).not.toMatch(/illustrative/i);
+    expect(text).not.toMatch(/example/i);
+    expect(text).not.toContain('Illustrative example of an engagement type, not a client case study.');
     for (const ex of EX) {
       const nameEl = deepest(section, ex.name);
       const card = ancestorWhere(nameEl, section, (e) =>
@@ -285,7 +290,7 @@ describe('home page redesign rendering', () => {
       expect(card).not.toBe(section);
       for (const other of EX.filter((o) => o !== ex)) expect(norm(card.textContent)).not.toContain(other.name);
       const tag = Array.from(card.querySelectorAll('*')).some((e) => norm(e.textContent) === 'Illustrative example');
-      expect(tag).toBe(true);
+      expect(tag).toBe(false);
     }
   });
 
@@ -299,7 +304,7 @@ describe('home page redesign rendering', () => {
       within(main).getByRole('heading', { name: 'Systems built to be observed and sustained' }),
       within(main).getAllByText('AI Enablement')[0],
       within(main).getByRole('heading', { name: 'How we work' }),
-      within(main).getByRole('heading', { name: 'The kinds of systems we build' }),
+      within(main).getByRole('heading', { name: NEW_HEADING }),
       within(main).getByRole('heading', { name: 'Why The Bayes Group' }),
       within(main).getByRole('heading', { name: 'Ready to put AI to work?' }),
     ];
