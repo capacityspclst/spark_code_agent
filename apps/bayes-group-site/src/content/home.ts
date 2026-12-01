@@ -100,10 +100,8 @@ export const OPERATE_STEP = {
 };
 
 export const EXAMPLES_SECTION = {
-  eyebrow: 'EXAMPLE ENGAGEMENTS',
-  heading: 'The kinds of systems we build',
-  tag: 'Illustrative example',
-  note: 'Illustrative example of an engagement type, not a client case study.',
+  eyebrow: 'WHAT WE BUILD',
+  heading: 'Systems we design, build and run',
 };
 
 export const EXAMPLES = [
@@ -129,5 +127,22 @@ export const EXAMPLES = [
     sustained: 'Answer-quality evaluations, cost per conversation tracked, and guardrails reviewed monthly.',
   },
 ];
+
+export const POSTERRA = {
+  tag: 'Open source',
+  name: 'Posterra',
+  subtitle: 'The control plane for all AI use',
+  description:
+    'Build AI agents without code, and see, price and govern every AI call an organization makes. Posterra combines a locked-down agent builder, one AI gateway for local and cloud models, and a control plane for policy, cost, inventory and compliance, on open source in a single Helm chart that runs on a laptop, an NVIDIA DGX Spark or Azure Kubernetes Service.',
+  highlights: [
+    'Policies block or redact sensitive data before a model sees the prompt',
+    'One ledger of every AI cost, charged back to cost centers',
+    'Shadow-tests cheaper or local models on real calls before switching',
+    'Evidence packs for the EU AI Act, ISO/IEC 42001 and NIST AI RMF',
+  ],
+  builtOn: 'Built on Langflow, LiteLLM, Open Policy Agent, Keycloak, OpenTelemetry and Kubernetes',
+  link: { label: 'View Posterra on GitHub', href: 'https://github.com/capacityspclst/posterra' },
+  image: { src: '/images/posterra-ai-ledger.png', width: 1300, height: 1000, alt: 'Posterra AI ledger: every AI cost charged to a cost center' },
+};
 
 

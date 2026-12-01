@@ -1,11 +1,11 @@
 # Security assurance: bayes-group-site
 
-Pipeline run `20261201-102201-cd47`, 2026-12-01. Generated from the run's recorded results.
+Pipeline run `20261201-125057-0555`, 2026-12-01. Generated from the run's recorded results.
 
 ## Verdict
 
 No critical or high security findings remain open, and every blocking scanner check passed.
-The run was approved after 5 round(s).
+The run was approved after 2 round(s).
 
 ## What was checked
 
@@ -32,19 +32,20 @@ Blocking rules: any secret; high/critical dependency vulnerabilities with a fix 
 
 | ID | Severity | Fixed in | Status | Found in round | File | Issue |
 |---|---|---|---|---|---|---|
-| react-router-info-disclosure | medium | code | open | 5 | `package-lock.json` | react-router 6.30.6 is vulnerable to CVE‑2026‑53666 (information disclosure via client‑side constructor execution). |
-| react-router-open-redirect | medium | code | open | 5 | `package-lock.json` | react-router 6.30.6 is vulnerable to CVE‑2026‑53669 (open redirect via backslashes in navigation components). |
+| react-router-info-disclosure | medium | code | open | 2 | `package-lock.json` | react-router 6.30.6 is vulnerable to CVE-2026-53666 (information disclosure via client‑side constructor execution). This version is used by the app and cannot be upgraded without a compatible react-router-dom release. |
+| react-router-open-redirect | medium | code | open | 2 | `package-lock.json` | react-router 6.30.6 is vulnerable to CVE-2026-53669 (open redirect via backslashes in navigation components). The vulnerable version is currently locked in the project. |
+| missing-security-headers | low | deployment | open | 2 | `DEPLOYMENT.md` | The static hosting guidance does not enforce security response headers (CSP, X‑Content‑Type‑Options, Referrer‑Policy, Strict‑Transport‑Security) at the server level, which are required for a hardened deployment. |
 
 ## Required before go-live (hosting and infrastructure)
 
 These can't be fixed in the app's code; configure them where the app is deployed. DEPLOYMENT.md shows how for the recommended hosts.
 
-- none
+- [ ] **low** missing-security-headers: The static hosting guidance does not enforce security response headers (CSP, X‑Content‑Type‑Options, Referrer‑Policy, Strict‑Transport‑Security) at the server level, which are required for a hardened deployment. How: Configure the production host or CDN to send the security headers listed in DEPLOYMENT.md (Content‑Security‑Policy, X‑Content‑Type‑Options, Referrer‑Policy, Strict‑Transport‑Security).
 
 ## Residual risk in the code (accepted, open)
 
-- **medium** react-router-info-disclosure: react-router 6.30.6 is vulnerable to CVE‑2026‑53666 (information disclosure via client‑side constructor execution). Recommended fix: Upgrade react-router (and react-router-dom) to version >= 7.18.0, or apply an upstream patch when available.
-- **medium** react-router-open-redirect: react-router 6.30.6 is vulnerable to CVE‑2026‑53669 (open redirect via backslashes in navigation components). Recommended fix: Upgrade react-router (and react-router-dom) to version >= 7.18.0, or apply an upstream patch when available.
+- **medium** react-router-info-disclosure: react-router 6.30.6 is vulnerable to CVE-2026-53666 (information disclosure via client‑side constructor execution). This version is used by the app and cannot be upgraded without a compatible react-router-dom release. Recommended fix: Upgrade react-router (and react-router-dom) to version >= 7.18.0 when available, or apply an upstream patch for the vulnerability.
+- **medium** react-router-open-redirect: react-router 6.30.6 is vulnerable to CVE-2026-53669 (open redirect via backslashes in navigation components). The vulnerable version is currently locked in the project. Recommended fix: Upgrade react-router (and react-router-dom) to version >= 7.18.0 when available, or apply an upstream patch for the vulnerability.
 
 ## Limits of this assurance
 
