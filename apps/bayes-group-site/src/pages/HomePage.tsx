@@ -16,7 +16,7 @@ import {
   EXAMPLES,
   POSTERRA,
 } from '../content/home';
-import { ArrowIcon, Icon, IconTile, PillarIcon } from '../components/Icons';
+import { ArrowIcon, CheckIcon, Icon, IconTile, PillarIcon } from '../components/Icons';
 import type { IconName } from '../components/Icons';
 import ArchitectureDiagram from '../components/ArchitectureDiagram';
 import Photo from '../components/Photo';
@@ -183,25 +183,30 @@ export default function HomePage() {
           <h2>{EXAMPLES_SECTION.heading}</h2>
           {/* Posterra panel */}
           <div className="card posterra-panel">
-            <span className="tag">{POSTERRA.tag}</span>
-            <h3>{POSTERRA.name}</h3>
-            <p className="posterra-subtitle muted">{POSTERRA.subtitle}</p>
-            <p>{POSTERRA.description}</p>
-            <ul>
-              {POSTERRA.highlights.map((hl, i) => (
-                <li key={i}>{hl}</li>
-              ))}
-            </ul>
-            <p className="posterra-built-on monospace muted">{POSTERRA.builtOn}</p>
-            <a
-              className="btn btn-on-dark-secondary"
-              href={POSTERRA.link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {POSTERRA.link.label}
-              <span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
+            <div className="posterra-text">
+              <span className="tag">{POSTERRA.tag}</span>
+              <h3>{POSTERRA.name}</h3>
+              <p className="posterra-subtitle muted">{POSTERRA.subtitle}</p>
+              <p className="posterra-description">{POSTERRA.description}</p>
+              <ul className="icon-list posterra-highlights">
+                {POSTERRA.highlights.map((hl, i) => (
+                  <li key={i}>
+                    <span className="icon-bullet"><CheckIcon size={20} /></span>
+                    <span>{hl}</span>
+                  </li>
+                ))}
+              </ul>
+              <p className="posterra-built-on monospace muted">{POSTERRA.builtOn}</p>
+              <a
+                className="btn btn-secondary"
+                href={POSTERRA.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {POSTERRA.link.label}
+                <span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </div>
             <img
               src={POSTERRA.image.src}
               width={POSTERRA.image.width}
