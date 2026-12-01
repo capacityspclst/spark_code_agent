@@ -25,7 +25,8 @@ export const ERROR_MESSAGES = {
   message: 'Please enter a message.',
 };
 
-export const SUCCESS_MESSAGE = "Thanks, we'll be in touch within one business day.";
+export const SUCCESS_MESSAGE = "Your email app should open with your message ready to send. If it didn't, email us at info@thebayesgroup.com.";
+export const CONTACT_EMAIL = 'info@thebayesgroup.com';
 
 export function isValidEmail(s: string): boolean {
   const trimmed = s.trim();
@@ -41,10 +42,26 @@ export function validateContact(values: ContactValues) {
   return errors;
 }
 
+export function buildContactMailto(values: ContactValues): string {
+  const subjectRaw = values.topic?.trim();
+  const subject = subjectRaw ? `Consultation request: ${subjectRaw}` : 'Consultation request';
+  const lines = [
+    `Name: ${values.name?.trim()}`,
+    `Email: ${values.email?.trim()}`,
+    `Company: ${values.company?.trim()}`,
+    `Company size: ${(values as any).companySize?.trim() || ''}`,
+    `Topic: ${values.topic?.trim()}`,
+    `Message: ${values.message?.trim()}`,
+  ];
+  const body = lines.join('\n');
+  return `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
 export async function submitContact(values: ContactValues) {
   const errors = validateContact(values);
   if (Object.keys(errors).length === 0) {
-    return { ok: true, message: SUCCESS_MESSAGE, values: { ...EMPTY_CONTACT_FORM } };
+    const mailto = buildContactMailto(values);
+    return { ok: true, message: SUCCESS_MESSAGE, values: { ...EMPTY_CONTACT_FORM }, mailto };
   }
   return { ok: false, errors, values };
 }

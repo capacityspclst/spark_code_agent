@@ -14,7 +14,6 @@ import {
   OPERATE_STEP,
   EXAMPLES_SECTION,
   EXAMPLES,
-  TESTIMONIAL,
 } from '../content/home';
 import { ArrowIcon, Icon, IconTile, PillarIcon } from '../components/Icons';
 import type { IconName } from '../components/Icons';
@@ -199,17 +198,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Testimonial */}
-      <section className="testimonial band-navy" aria-label="Testimonial">
-        <BellCurveMotif className="band-motif" />
-        <div className="container band-content">
-          <figure className="testimonial-figure">
-            <p className="testimonial-note">{TESTIMONIAL.placeholderNote}</p>
-            <blockquote>{TESTIMONIAL.quote}</blockquote>
-            <figcaption>{TESTIMONIAL.attribution}</figcaption>
-          </figure>
-        </div>
-      </section>
 
       {/* Why */}
       <section className="section why">

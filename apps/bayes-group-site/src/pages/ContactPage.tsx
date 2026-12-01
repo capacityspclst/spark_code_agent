@@ -14,6 +14,7 @@ import {
 import { CONTACT_EMAIL } from '../content/site';
 import { DataGridMotif } from '../components/Motifs';
 import { AlertIcon, CheckIcon } from '../components/Icons';
+import { openMailto } from '../lib/openMailto';
 
 type FieldKey = keyof typeof ERROR_MESSAGES;
 type Errors = Partial<Record<FieldKey, string>>;
@@ -60,9 +61,12 @@ export default function ContactPage() {
     }
     const result = await submitContact(values);
     if (result.ok) {
+      // Open mailto link then show success banner
+      openMailto(result.mailto!);
       setSuccess(true);
       setValues({ ...EMPTY_CONTACT_FORM });
       setErrors({});
+      // Focus banner immediately after state updates
       setTimeout(() => bannerRef.current?.focus(), 0);
     }
   };
@@ -84,7 +88,8 @@ export default function ContactPage() {
           {success && (
             <div role="status" className="success-banner" tabIndex={-1} ref={bannerRef}>
               <CheckIcon />
-              <span>{SUCCESS_MESSAGE}</span>
+              <span>{'Your email app should open with your message ready to send. If it didn\'t, email us at '}</span>
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
             </div>
           )}
           <form noValidate onSubmit={handleSubmit}>

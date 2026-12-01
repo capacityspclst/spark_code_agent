@@ -2,18 +2,24 @@ export const MISSION = 'Our mission is to empower organizations with evidence-dr
 export const WHY_BAYES = 'We apply Bayesian reasoning, belief updating, and continuously updating our models as new evidence arrives, to guide every engagement.';
 export const FOUNDERS = [
   {
-    name: 'Founder Name',
-    role: 'Co-founder & Principal Data Scientist',
-    credentials: ['PhD in Statistics', '10 years industry experience'],
-    bio: 'Placeholder bio for founder.',
-    placeholder: true,
-  },
-  {
-    name: 'Founder Name',
-    role: 'Co-founder & Principal Data Scientist',
-    credentials: ['PhD in Computer Science', '8 years industry experience'],
-    bio: 'Placeholder bio for founder.',
-    placeholder: true,
+    name: 'John Platais',
+    role: 'Founder & Principal',
+    credentials: [
+      'MS in Data Science, University of Wisconsin-Oshkosh',
+      'Certified Agentic AI System Architect (ADaSci)',
+      'Listed inventor on 35 US patents',
+      'Microsoft Certified Solutions Expert: Data Management and Analytics',
+      'Lean Six Sigma Green Belt',
+    ],
+    bio: [
+      'John is an enterprise AI and data platform leader. He spent twelve years in financial technology leading machine-learning work and building a data science team, and today leads enterprise AI and data platforms in manufacturing. He is a listed inventor on 35 US patents.',
+      "His master's research applied gradient boosting and graph neural networks to enterprise configuration management databases. He founded The Bayes Group to bring the same rigor to businesses of every size, and he leads every engagement personally.",
+    ],
+    image: {
+      src: '/images/founder-john-platais.jpg',
+      srcSmall: '/images/founder-john-platais-320.jpg',
+      alt: 'John Platais',
+    },
   },
 ];
 export const VALUES = [

@@ -49,7 +49,7 @@ export const TIERS = [
     audience: 'For enterprise organizations',
     timeline: 'Custom scope',
     included: [
-      'A dedicated senior team',
+      'Senior, founder-led delivery',
       'Multi-system and agentic programs',
       'AI governance and responsible-AI policy',
       'Security and compliance reviews',

@@ -32,9 +32,11 @@ const EXPECTED: Array<[string, string[]]> = [
   ['/contact', ['contact-meeting']],
 ];
 
+// The founder headshot is a square portrait with its own srcset (320w/600w); it is checked in launch-ready tests.
 function photoName(img: Element): string | null {
   const m = (img.getAttribute('src') || '').match(/\/images\/([\w-]+?)(-768)?\.jpg$/);
-  return m ? m[1] : null;
+  if (!m || m[1].startsWith('founder-')) return null;
+  return m[1];
 }
 
 function srcsetOf(img: Element): string {
