@@ -12,6 +12,7 @@ import {
   COMPANY_SIZE_OPTIONS,
 } from '../lib/contactForm';
 import { CONTACT_EMAIL } from '../content/site';
+import { openMailto } from '../lib/openMailto';
 import { DataGridMotif } from '../components/Motifs';
 import { AlertIcon, CheckIcon } from '../components/Icons';
 
@@ -60,9 +61,12 @@ export default function ContactPage() {
     }
     const result = await submitContact(values);
     if (result.ok) {
+      // Open mailto link then show success banner
+      openMailto(result.mailto);
       setSuccess(true);
       setValues({ ...EMPTY_CONTACT_FORM });
       setErrors({});
+      // Focus banner immediately after state updates
       setTimeout(() => bannerRef.current?.focus(), 0);
     }
   };

@@ -1,6 +1,6 @@
 export const HERO = {
   title: 'Evidence-driven AI, built for your business.',
-  valueProp: 'We design, build and run AI systems for small and medium-sized businesses, from single agents to multi-system architectures, with enterprise-grade rigor and senior data scientists on every engagement.',
+  valueProp: 'We design, build and run AI systems for small and medium-sized businesses, from single agents to multi-system architectures, with enterprise-grade rigor and a senior data scientist leading every engagement.',
   primary: { label: 'Book a consultation', to: '/contact' },
   secondary: { label: 'See how we build', to: '/systems' },
 };
@@ -18,7 +18,7 @@ export const PILLARS = [
   },
   {
     title: 'Custom Development',
-    description: 'We design and deliver production-grade AI solutions, from LLM-powered tools to predictive pipelines, integrated with your existing stack. Our team ensures seamless integration and knowledge transfer.',
+    description: 'We design and deliver production-grade AI solutions, from LLM-powered tools to predictive pipelines, integrated with your existing stack. We ensure seamless integration and knowledge transfer.',
     href: '/services#custom-development',
   },
 ];
@@ -31,7 +31,7 @@ export const STEPS = [
 ];
 
 export const WHY_POINTS = [
-  { title: 'Credentialed data scientists', description: 'Our founders hold advanced degrees and industry certifications.' },
+  { title: 'Founder-led and credentialed', description: 'Every engagement is led by our founder, who holds an MS in Data Science and is a listed inventor on 35 US patents.' },
   { title: 'Hands-on builders', description: 'We roll up our sleeves to deliver working models, not just strategy.' },
   { title: 'Vendor-neutral advice', description: 'We recommend tools and platforms that best fit your goals.' },
   { title: 'Your team owns the result', description: 'We ensure knowledge transfer so you can maintain and extend solutions.' },
@@ -44,7 +44,7 @@ export const CTA_BAND = {
 
 // New content additions for redesign
 export const CREDIBILITY_POINTS = [
-  'Credentialed data scientists',
+  'Founder-led, credentialed',
   'Vendor-neutral advice',
   'Built for small and medium-sized businesses',
   'Enterprise-grade governance',
@@ -62,7 +62,7 @@ export const AUDIENCE_PANELS = [
   {
     id: 'enterprise',
     title: 'Enterprise',
-    text: 'A dedicated senior team for multi-system and agentic programs across your organization. Governance, security reviews and responsible-AI policy come built in.',
+    text: 'Founder-led delivery for multi-system and agentic programs across your organization. Governance, security reviews and responsible-AI policy come built in.',
     link: { label: 'Enterprise engagements', to: '/engagements#enterprise' },
     photo: 'enterprise-atrium',
     premium: true,
@@ -130,8 +130,4 @@ export const EXAMPLES = [
   },
 ];
 
-export const TESTIMONIAL = {
-  quote: 'Placeholder quote for testimonial.',
-  attribution: 'Client name, Title, Company',
-  placeholderNote: 'Placeholder testimonial: replace with a real client quote before launch.',
-};
+

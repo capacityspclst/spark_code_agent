@@ -53,17 +53,21 @@ export default function AboutPage() {
       <section className="section section-surface">
         <div className="container">
           <p className="eyebrow">The team</p>
-          <h2>Founders</h2>
+          <h2>Founder</h2>
           <div className="about-grid founders">
             {FOUNDERS.map((f, idx) => (
               <div key={idx} className="card founder-card">
-                <div className="founder-top">
-                  <Avatar />
-                  <div>
-                    <span className="placeholder-tag">Placeholder</span>
-                    <p className="avatar-caption">Photo placeholder</p>
-                  </div>
-                </div>
+                <img
+                  className="founder-card__photo"
+                  src={f.image.src}
+                  srcSet={`${f.image.srcSmall} 320w, ${f.image.src} 600w`}
+                  sizes="(min-width: 768px) 160px, 128px"
+                  width="160"
+                  height="160"
+                  alt={f.image.alt}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <h3>{f.name}</h3>
                 <p className="founder-role">{f.role}</p>
                 <ul>
@@ -71,8 +75,7 @@ export default function AboutPage() {
                     <li key={i}>{c}</li>
                   ))}
                 </ul>
-                <p>{f.bio}</p>
-                <p className="placeholder-note">Placeholder: replace with founder credentials and bio.</p>
+                {Array.isArray(f.bio) ? f.bio.map((p, i) => (<p key={i}>{p}</p>)) : <p>{f.bio}</p>}
               </div>
             ))}
           </div>
