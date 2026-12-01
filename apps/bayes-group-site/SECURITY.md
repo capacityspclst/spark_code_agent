@@ -49,3 +49,9 @@ These can't be fixed in the app's code; configure them where the app is deployed
 ## Limits of this assurance
 
 Automated scanning and AI review find many common flaws but are not a penetration test or a formal audit. Nothing here tests the deployed environment (TLS, network exposure, secrets management, authentication provider setup), and business-logic flaws can be missed. Before handling real user data or money, have a person review the code and the deployment, and work through the Security checklist in DEPLOYMENT.md.
+
+## App notes
+
+**Contact email:** info@thebayesgroup.com
+
+The contact form has no backend. On a valid submit it opens the visitor's own email app with a message to info@thebayesgroup.com ready to send (a `mailto:` link built by `buildContactMailto` in `src/lib/contactForm.ts`). Nothing is sent to or stored on a server, and nothing opens while the form is invalid.
