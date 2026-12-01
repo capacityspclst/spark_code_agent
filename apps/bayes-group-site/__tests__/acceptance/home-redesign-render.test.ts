@@ -13,7 +13,6 @@ import {
   OPERATE_STEP,
   EXAMPLES_SECTION,
   EXAMPLES,
-  TESTIMONIAL,
 } from '../../src/content/home';
 
 const nodeUtil = require('util');
@@ -77,10 +76,15 @@ const EX: any[] = EXAMPLES as any[];
 const CAPS: any[] = CAPABILITIES as any[];
 const PANELS: any[] = AUDIENCE_PANELS as any[];
 
+const VALUE_PROP =
+  'We design, build and run AI systems for small and medium-sized businesses, from single agents to multi-system architectures, with enterprise-grade rigor and a senior data scientist leading every engagement.';
+const ENTERPRISE_TEXT =
+  'Founder-led delivery for multi-system and agentic programs across your organization. Governance, security reviews and responsible-AI policy come built in.';
+
 describe('home content additions', () => {
   test('credibility points', () => {
     expect(CREDIBILITY_POINTS).toEqual([
-      'Credentialed data scientists',
+      'Founder-led, credentialed',
       'Vendor-neutral advice',
       'Built for small and medium-sized businesses',
       'Enterprise-grade governance',
@@ -95,14 +99,9 @@ describe('home content additions', () => {
     const smb = PANELS[0].text as string;
     expect(sentenceCount(smb)).toBe(2);
     expect(smb).toMatch(/practical|right-sized/i);
-    expect(smb).toMatch(/fast/i);
+    expect(smb).toMatch(/fast|weeks/i);
     expect(smb).toMatch(/\bown/i);
-    const ent = PANELS[1].text as string;
-    expect(sentenceCount(ent)).toBe(2);
-    expect(ent).toMatch(/dedicated/i);
-    expect(ent).toMatch(/senior/i);
-    expect(ent).toMatch(/multi-system/i);
-    expect(ent).toMatch(/governance/i);
+    expect(PANELS[1].text).toBe(ENTERPRISE_TEXT);
   });
 
   test('systems band and capabilities', () => {
@@ -173,13 +172,6 @@ describe('home content additions', () => {
       expect(all).not.toMatch(/[0-9%]/);
     });
   });
-
-  test('placeholder testimonial', () => {
-    const t: any = TESTIMONIAL;
-    expect(t.attribution).toBe('Client name, Title, Company');
-    expect(t.placeholderNote).toBe('Placeholder testimonial: replace with a real client quote before launch.');
-    expect(norm(t.quote).length).toBeGreaterThan(0);
-  });
 });
 
 describe('home page redesign rendering', () => {
@@ -189,10 +181,8 @@ describe('home page redesign rendering', () => {
     const h1 = within(main).getByRole('heading', { level: 1 });
     const hero = ancestorWhere(h1, main, (el) => linkIn(el, 'See how we build', '/systems'));
     expect(hero).not.toBe(main);
-    expect(norm(hero.textContent)).toContain(
-      'We design, build and run AI systems for small and medium-sized businesses, from single agents to multi-system architectures, with enterprise-grade rigor and senior data scientists on every engagement.',
-    );
-    expect(norm(HERO.valueProp)).toBe(norm(hero.textContent).match(/We design, build and run[^]*?engagement\./)![0]);
+    expect(norm(hero.textContent)).toContain(VALUE_PROP);
+    expect(norm(HERO.valueProp)).toBe(VALUE_PROP);
   });
 
   test('credibility strip shows four points, each with an icon', () => {
@@ -236,7 +226,7 @@ describe('home page redesign rendering', () => {
     expect(panel).not.toBe(main);
     expect(linkIn(panel!, 'See engagements', '/engagements')).toBe(false);
     const text = norm(panel!.textContent);
-    expect(text).toContain(norm(PANELS[1].text));
+    expect(text).toContain(ENTERPRISE_TEXT);
     expect(Array.from(panel!.querySelectorAll('*')).some((e) => norm(e.textContent) === 'Premium')).toBe(true);
     const imgs = Array.from(panel!.querySelectorAll('img')).map((i) => i.getAttribute('src') || '');
     expect(imgs.some((s) => s.includes('enterprise-atrium'))).toBe(true);
@@ -299,32 +289,23 @@ describe('home page redesign rendering', () => {
     }
   });
 
-  test('placeholder testimonial is marked and attributed', () => {
-    renderAt('/');
-    const main = screen.getByRole('main');
-    const note = deepest(main, 'Placeholder testimonial: replace with a real client quote before launch.');
-    const block = ancestorWhere(note, main, (e) =>
-      norm(e.textContent).includes('Client name, Title, Company') &&
-      norm(e.textContent).includes(norm((TESTIMONIAL as any).quote)),
-    );
-    expect(block).not.toBe(main);
-  });
-
-  test('sections appear in the required order', () => {
+  test('sections appear in the required order (no testimonial)', () => {
     renderAt('/');
     const main = screen.getByRole('main');
     const order: Element[] = [
       within(main).getByRole('heading', { level: 1 }),
-      within(main).getAllByText('Credentialed data scientists')[0],
+      within(main).getAllByText('Founder-led, credentialed')[0],
       within(main).getAllByText('Small and medium-sized businesses')[0],
       within(main).getByRole('heading', { name: 'Systems built to be observed and sustained' }),
       within(main).getAllByText('AI Enablement')[0],
       within(main).getByRole('heading', { name: 'How we work' }),
       within(main).getByRole('heading', { name: 'The kinds of systems we build' }),
-      deepest(main, 'Placeholder testimonial: replace with a real client quote before launch.'),
       within(main).getByRole('heading', { name: 'Why The Bayes Group' }),
       within(main).getByRole('heading', { name: 'Ready to put AI to work?' }),
     ];
     for (let i = 1; i < order.length; i++) expect(follows(order[i - 1], order[i])).toBe(true);
+    const text = norm(main.textContent);
+    expect(text).not.toMatch(/testimonial/i);
+    expect(text).not.toContain('What clients say');
   });
 });

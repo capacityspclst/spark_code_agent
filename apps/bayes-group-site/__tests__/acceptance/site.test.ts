@@ -16,7 +16,7 @@ describe('site constants', () => {
     expect(TAGLINE).toBe('Evidence-driven AI, built for your business.');
     expect(FOOTER_LINE).toBe('AI enablement, training and custom development.');
     expect(COPYRIGHT).toBe('\u00a9 2026 The Bayes Group');
-    expect(CONTACT_EMAIL).toBe('hello@thebayesgroup.com');
+    expect(CONTACT_EMAIL).toBe('info@thebayesgroup.com');
   });
 
   test('nav links in order', () => {

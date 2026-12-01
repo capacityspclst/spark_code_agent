@@ -22,7 +22,8 @@ function renderAt(path: string) {
   );
 }
 
-const norm = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').trim();
+const norm = (s: string | null | undefined) =>
+  (s || '').replace(/[\u2018\u2019]/g, "'").replace(/\s+/g, ' ').trim();
 
 function ancestorWhere(start: Element, scope: Element, pred: (el: Element) => boolean): Element {
   let el: Element | null = start;
@@ -50,25 +51,18 @@ describe('about page rendering', () => {
     expect(WHY_BAYES).toMatch(/engagement/i);
   });
 
-  test('two founder cards marked as placeholders to be replaced', () => {
+  test('one founder card for John Platais, no placeholders', () => {
     renderAt('/about');
     const main = screen.getByRole('main');
-    const names = within(main).getAllByText('Founder Name');
-    expect(names).toHaveLength(2);
-    const cards = names.map((n, i) => {
-      const f = FOUNDERS[i];
-      const parts = [f.name, f.role, f.bio, ...f.credentials].map((p) => norm(p));
-      return ancestorWhere(n, main, (el) => parts.every((p) => norm(el.textContent).includes(p)));
-    });
-    expect(cards[0]).not.toBe(cards[1]);
-    expect(cards[0].contains(cards[1])).toBe(false);
-    expect(cards[1].contains(cards[0])).toBe(false);
-    for (const card of cards) {
-      const t = norm(card.textContent);
-      expect(t).toContain('Co-founder & Principal Data Scientist');
-      expect(t).toMatch(/placeholder/i);
-      expect(t).toMatch(/replace/i);
-    }
+    const f: any = (FOUNDERS as any[])[0];
+    const names = within(main).getAllByText('John Platais');
+    const parts = [f.name, f.role, ...f.credentials].map((p: string) => norm(p));
+    const card = ancestorWhere(names[0], main, (el) => parts.every((p) => norm(el.textContent).includes(p)));
+    expect(card).not.toBe(main);
+    const t = norm(card.textContent);
+    expect(t).not.toMatch(/placeholder/i);
+    expect(t).not.toContain('Co-founder');
+    expect(norm(main.textContent)).not.toContain('Founder Name');
   });
 
   test('four values rendered', () => {

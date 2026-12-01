@@ -8,16 +8,20 @@ describe('about content', () => {
     expect(WHY_BAYES).toMatch(/belief/i);
   });
 
-  test('two placeholder founders', () => {
-    expect(FOUNDERS).toHaveLength(2);
-    for (const f of FOUNDERS) {
-      expect(f.name).toBe('Founder Name');
-      expect(f.role).toBe('Co-founder & Principal Data Scientist');
-      expect(Array.isArray(f.credentials)).toBe(true);
-      expect(f.credentials.length).toBeGreaterThan(0);
-      expect(f.bio.trim().length).toBeGreaterThan(0);
-      expect(f.placeholder).toBe(true);
-    }
+  test('exactly one founder: John Platais', () => {
+    const fs: any[] = FOUNDERS as any[];
+    expect(fs).toHaveLength(1);
+    const f = fs[0];
+    expect(f.name).toBe('John Platais');
+    expect(f.role).toBe('Founder & Principal');
+    expect(f.credentials).toEqual([
+      'MS in Data Science, University of Wisconsin-Oshkosh',
+      'Certified Agentic AI System Architect (ADaSci)',
+      'Listed inventor on 35 US patents',
+      'Microsoft Certified Solutions Expert: Data Management and Analytics',
+      'Lean Six Sigma Green Belt',
+    ]);
+    expect(f.placeholder).toBeFalsy();
   });
 
   test('four values', () => {

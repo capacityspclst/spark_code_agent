@@ -56,7 +56,7 @@ const KEYWORDS: RegExp[][][] = [
   [[/readiness assessment/i], [/top three use cases/i, /prioriti/i], [/quick-win prototype/i], [/90-day roadmap/i]],
   [[/custom AI system/i, /deploy/i], [/integration/i, /existing systems/i], [/tracing/i, /dashboards/i, /day one/i], [/training/i, /runbooks/i]],
   [[/senior data scientist/i, /on call/i], [/monthly improvement sprints/i], [/monitoring/i, /evaluations/i, /model updates/i], [/quarterly roadmap reviews/i]],
-  [[/dedicated senior team/i], [/multi-system/i, /agentic programs/i], [/governance/i, /responsible-AI policy/i], [/security/i, /compliance reviews/i], [/priority support/i]],
+  [[/^Senior, founder-led delivery$/], [/multi-system/i, /agentic programs/i], [/governance/i, /responsible-AI policy/i], [/security/i, /compliance reviews/i], [/priority support/i]],
 ];
 
 describe('engagements content', () => {
@@ -78,6 +78,7 @@ describe('engagements content', () => {
     expect(T.map((t) => t.included.length)).toEqual([4, 4, 4, 5]);
     T.forEach((t, i) => KEYWORDS[i].forEach((res, j) => res.forEach((re) => expect(t.included[j]).toMatch(re))));
     expect(JSON.stringify(T)).not.toMatch(/[$€£]/);
+    expect(JSON.stringify(T)).not.toMatch(/dedicated senior team/i);
     expect((NOT_SURE as any).text).toBe('Not sure which fits?');
     expect((NOT_SURE as any).link.to).toBe('/contact');
   });

@@ -132,7 +132,7 @@ describe('home page rendering', () => {
     );
     const text = norm(section.textContent).toLowerCase();
     expect(text).toContain('credentialed');
-    expect(text).toContain('data scientist');
+    expect(text).toContain('data science');
     expect(text).toMatch(/hands-on|builder/);
     expect(text).toMatch(/vendor[- ]neutral/);
     expect(text).toContain('transfer');

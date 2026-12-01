@@ -5,6 +5,8 @@ import * as React from 'react';
 import { act, within, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
+jest.mock('../../src/lib/openMailto');
+
 const nodeUtil = require('util');
 const g: any = globalThis as any;
 if (typeof g.TextEncoder === 'undefined') g.TextEncoder = nodeUtil.TextEncoder;
@@ -18,6 +20,7 @@ const { hydrateRoot } = require('react-dom/client');
 const { AppRoutes } = require('../../src/App');
 const { render: serverRender } = require('../../src/entry-server');
 const { SUCCESS_MESSAGE } = require('../../src/lib/contactForm');
+const { openMailto } = require('../../src/lib/openMailto');
 
 const norm = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').trim();
 
@@ -58,4 +61,5 @@ test('contact form submits successfully after hydration', async () => {
   await user.click(f.getByRole('button', { name: 'Send message' }));
   await waitFor(() => expect(norm(main.textContent)).toContain(SUCCESS_MESSAGE));
   expect(norm(main.textContent)).not.toContain('Please enter your name.');
+  expect(openMailto).toHaveBeenCalledTimes(1);
 });

@@ -9,6 +9,9 @@ import {
   submitContact,
 } from '../../src/lib/contactForm';
 
+const NEW_SUCCESS =
+  "Your email app should open with your message ready to send. If it didn't, email us at info@thebayesgroup.com.";
+
 const valid = {
   name: 'Test User',
   email: 'test.user@example.com',
@@ -39,7 +42,7 @@ describe('contact form constants', () => {
       email: 'Please enter a valid email address.',
       message: 'Please enter a message.',
     });
-    expect(SUCCESS_MESSAGE).toBe("Thanks, we'll be in touch within one business day.");
+    expect(SUCCESS_MESSAGE).toBe(NEW_SUCCESS);
   });
 });
 
@@ -106,7 +109,7 @@ describe('submitContact', () => {
   test('valid submit succeeds, clears values, makes no request', async () => {
     const result: any = await submitContact({ ...valid } as any);
     expect(result.ok).toBe(true);
-    expect(result.message).toBe("Thanks, we'll be in touch within one business day.");
+    expect(result.message).toBe(NEW_SUCCESS);
     expect(result.values).toEqual({
       name: '',
       email: '',
