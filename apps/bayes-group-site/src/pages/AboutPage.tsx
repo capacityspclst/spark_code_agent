@@ -15,7 +15,7 @@ function Avatar() {
       className="avatar"
       viewBox="0 0 96 96"
       role="img"
-      aria-label="Photo placeholder"
+      aria-label="Founder photo"
       focusable="false"
     >
       <rect width="96" height="96" rx="48" fill="#E6EBF1" />

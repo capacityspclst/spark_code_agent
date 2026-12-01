@@ -89,7 +89,7 @@ export default function ContactPage() {
             <div role="status" className="success-banner" tabIndex={-1} ref={bannerRef}>
               <CheckIcon />
               <span>{'Your email app should open with your message ready to send. If it didn\'t, email us at '}</span>
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
             </div>
           )}
           <form noValidate onSubmit={handleSubmit}>
