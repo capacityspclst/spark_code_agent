@@ -1,6 +1,8 @@
 # DEPLOYMENT.md
 
 ## Static deployment
+
+**Contact email:** info@thebayesgroup.com
 `npm run build` runs `vite build`, bundles the server renderer and then prerenders one HTML file per page into `dist/`:
 
 - `dist/index.html` (/)

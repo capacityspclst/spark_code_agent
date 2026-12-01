@@ -1,5 +1,7 @@
 # Security assurance: bayes-group-site
 
+**Contact email:** info@thebayesgroup.com
+
 Pipeline run `20261123-101226-27de`, 2026-11-23. Generated from the run's recorded results.
 
 ## Verdict
