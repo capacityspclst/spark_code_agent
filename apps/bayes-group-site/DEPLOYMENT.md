@@ -29,6 +29,16 @@ error_page 404 /404.html;
 
 To check a deployment, open `/services` (200, its own title) and an unknown address such as `/no-such-page` (status 404 showing "Page not found").
 
+## Cloudflare (thebayesgroup.com)
+The live site runs on Cloudflare Workers static assets, built by Workers Builds from `main`:
+
+- Path (root directory): `apps/bayes-group-site`
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- Non-production branch deploy command: `npx wrangler versions upload`
+
+`wrangler.jsonc` serves `dist/`, returns `404.html` with status 404 for unknown addresses (`not_found_handling: "404-page"`) and serves pages without a trailing slash (`/services/` redirects to `/services`), matching the canonical links and sitemap. `public/_headers` sets the security headers below and a long cache on `assets/`. `.node-version` pins Node 24 for the build.
+
 ## SEO files
 `dist/` also contains `robots.txt` (allows everything and points to the sitemap), `sitemap.xml` (lists the seven pages at https://thebayesgroup.com: `/`, `/services`, `/systems`, `/training`, `/engagements`, `/about`, `/contact`), `favicon.svg` (linked from every page), and `dist/images/` (holds the site's photos). All of these are copied from `public/`.
 
