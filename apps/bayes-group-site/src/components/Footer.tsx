@@ -14,6 +14,7 @@ const SERVICE_LINKS = [
 
 const COMPANY_LINKS = [
   { label: 'About', to: '/about' },
+  { label: 'Insights', to: '/insights' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -25,7 +26,6 @@ export default function Footer() {
           <div className="footer-brand">
             <Wordmark onDark />
             <p>{FOOTER_LINE}</p>
-            <p className="muted">{LOCATION_LINE}</p>
             <a className="footer-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </div>
           <nav aria-label="Footer" className="footer-nav">
@@ -46,7 +46,6 @@ export default function Footer() {
               </ul>
             </nav>
           </nav>
-          <Link to="/insights" className="footer-insights">Insights</Link>
         </div>
         <div className="footer-bottom">
           <p className="footer-copy">{COPYRIGHT}</p>
