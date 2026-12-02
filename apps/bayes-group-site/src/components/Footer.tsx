@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Link } from 'react-router-dom';
 import { Wordmark } from './Wordmark';
-import { COPYRIGHT, FOOTER_LINE, CONTACT_EMAIL } from '../content/site';
+import { COPYRIGHT, FOOTER_LINE, CONTACT_EMAIL, LOCATION_LINE } from '../content/site';
 
 const SERVICE_LINKS = [
   { label: 'AI Enablement', to: '/services#enablement' },
@@ -14,6 +14,7 @@ const SERVICE_LINKS = [
 
 const COMPANY_LINKS = [
   { label: 'About', to: '/about' },
+  { label: 'Insights', to: '/insights' },
   { label: 'Contact', to: '/contact' },
 ];
 
@@ -25,6 +26,7 @@ export default function Footer() {
           <div className="footer-brand">
             <Wordmark onDark />
             <p>{FOOTER_LINE}</p>
+            <p className="muted">{LOCATION_LINE}</p>
             <a className="footer-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </div>
           <nav aria-label="Footer" className="footer-nav">
