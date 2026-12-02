@@ -323,4 +323,7 @@ Nothing scrolls sideways at 390px.
 - theme-color `#0B1F3A`.
 - 404: `<meta name="robots" content="noindex">` and no canonical.
 
-**Everything else** (Products, Systems, About, Contact form and all other copy) is unchanged.
+**Everything else** (Products, Systems, About, Contact form and all other copy) is unchanged. In particular:
+- The Home page keeps its Posterra panel (tag "Open source", name "Posterra", highlights, GitHub button, **More about Posterra** link and screenshot) in the "What we build" section.
+- The About page keeps the "Leadership" eyebrow above the Founder heading.
+- The contact email stays info@thebayesgroup.com (Contact band, footer and mailto).

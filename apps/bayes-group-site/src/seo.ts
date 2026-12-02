@@ -26,6 +26,108 @@ export const NOT_FOUND_PAGE: PageMeta = {
   description: 'The page you requested could not be found on The Bayes Group website.',
 };
 
+import { ARTICLES } from './content/insights';
+
+const ORG_ID = `${SITE_URL}/#organization`;
+const FOUNDER_ID = `${SITE_URL}/about#founder`;
+const OG_IMAGE = `${SITE_URL}/images/og-card.png`;
+
+export function buildJsonLd(pathname: string): string {
+  const meta = getPageMeta(pathname);
+  const home = PAGES.find((p) => p.path === '/')!;
+  const graph: Record<string, unknown>[] = [
+    {
+      '@type': ['Organization', 'ProfessionalService'],
+      '@id': ORG_ID,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      logo: `${SITE_URL}/icon-192.png`,
+      image: OG_IMAGE,
+      email: 'info@thebayesgroup.com',
+      description: home.description,
+      address: { '@type': 'PostalAddress', addressLocality: 'Milwaukee', addressRegion: 'WI', addressCountry: 'US' },
+      areaServed: [
+        { '@type': 'City', name: 'Milwaukee' },
+        { '@type': 'State', name: 'Wisconsin' },
+        { '@type': 'Country', name: 'United States' },
+      ],
+      founder: { '@id': FOUNDER_ID },
+      knowsAbout: ['Artificial intelligence', 'Machine learning', 'Data science', 'AI governance', 'AI training', 'Agentic AI'],
+    },
+    {
+      '@type': 'WebSite',
+      '@id': `${SITE_URL}/#website`,
+      name: SITE_NAME,
+      url: `${SITE_URL}/`,
+      publisher: { '@id': ORG_ID },
+    },
+  ];
+  if (meta.path === '/about') {
+    graph.push({
+      '@type': 'Person',
+      '@id': FOUNDER_ID,
+      name: 'John Platais',
+      jobTitle: 'Founder',
+      worksFor: { '@id': ORG_ID },
+      image: `${SITE_URL}/images/founder-john-platais.jpg`,
+      url: `${SITE_URL}/about`,
+    });
+  } else if (meta.path === '/products') {
+    graph.push({
+      '@type': 'SoftwareApplication',
+      name: 'Posterra',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Kubernetes',
+      license: 'https://www.apache.org/licenses/LICENSE-2.0',
+      url: 'https://github.com/capacityspclst/posterra',
+      description: meta.description,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORG_ID },
+    });
+  } else if (meta.path.startsWith('/insights/')) {
+    const article = getArticle(meta.path.slice('/insights/'.length));
+    if (article) {
+      const url = `${SITE_URL}${meta.path}`;
+      graph.push({
+        '@type': 'BlogPosting',
+        headline: article.title,
+        description: article.description,
+        datePublished: article.date,
+        dateModified: article.date,
+        image: OG_IMAGE,
+        author: { '@type': 'Person', '@id': FOUNDER_ID, name: 'John Platais', url: `${SITE_URL}/about` },
+        publisher: { '@id': ORG_ID },
+        mainEntityOfPage: url,
+      });
+      graph.push({
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` },
+          { '@type': 'ListItem', position: 2, name: 'Insights', item: `${SITE_URL}/insights` },
+          { '@type': 'ListItem', position: 3, name: article.title, item: url },
+        ],
+      });
+    }
+  }
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+}
+
+export function buildSitemapXml(): string {
+  const newest = ARTICLES.map((a) => a.date).sort().slice(-1)[0];
+  const urls: { loc: string; lastmod?: string }[] = [];
+  for (const p of PAGES) {
+    urls.push({
+      loc: p.path === '/' ? `${SITE_URL}/` : `${SITE_URL}${p.path}`,
+      lastmod: p.path === '/insights' ? newest : undefined,
+    });
+  }
+  for (const a of ARTICLES) urls.push({ loc: `${SITE_URL}/insights/${a.slug}`, lastmod: a.date });
+  const body = urls
+    .map((u) => `  <url>\n    <loc>${u.loc}</loc>${u.lastmod ? `\n    <lastmod>${u.lastmod}</lastmod>` : ''}\n  </url>`)
+    .join('\n');
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+}
+
 export function getPageMeta(pathname: string): PageMeta {
   // strip query, hash, trailing slash (except root)
   let path = pathname.split('?')[0].split('#')[0];

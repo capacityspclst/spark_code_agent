@@ -20,6 +20,8 @@ import { ArrowIcon, CheckIcon, Icon, IconTile, PillarIcon } from '../components/
 import type { IconName } from '../components/Icons';
 import ArchitectureDiagram from '../components/ArchitectureDiagram';
 import Photo from '../components/Photo';
+import ArticleCard from '../components/ArticleCard';
+import { ARTICLES } from '../content/insights';
 import { BellCurveMotif, DataGridMotif } from '../components/Motifs';
 
 const CRED_ICONS: IconName[] = ['award', 'compass', 'building', 'shield'];
@@ -202,7 +204,7 @@ export default function HomePage() {
                   <h3 className="pillar-title">{p.title}</h3>
                   <p>{p.description}</p>
                   <Link to={p.href} className="text-link">
-                    Learn more <ArrowIcon />
+                    Learn more<span className="visually-hidden"> about {p.title}</span> <ArrowIcon />
                   </Link>
                 </div>
               </div>
@@ -254,6 +256,24 @@ export default function HomePage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* Latest insights */}
+      <section className="section latest-insights" aria-label="Latest insights">
+        <div className="container">
+          <p className="eyebrow">INSIGHTS</p>
+          <h2>Latest insights</h2>
+          <div className="article-grid">
+            {ARTICLES.map((a) => (
+              <ArticleCard key={a.slug} article={a} level="h3" />
+            ))}
+          </div>
+          <p className="all-insights">
+            <Link to="/insights" className="text-link">
+              All insights <ArrowIcon />
+            </Link>
+          </p>
         </div>
       </section>
 
