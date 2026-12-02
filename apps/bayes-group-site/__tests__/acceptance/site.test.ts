@@ -26,6 +26,7 @@ describe('site constants', () => {
       { label: 'Systems', to: '/systems' },
       { label: 'Training', to: '/training' },
       { label: 'Engagements', to: '/engagements' },
+      { label: 'Insights', to: '/insights' },
       { label: 'About', to: '/about' },
       { label: 'Contact', to: '/contact' },
     ]);
@@ -37,34 +38,49 @@ describe('site constants', () => {
   });
 });
 
+const HOME = 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group';
+const SERVICES = 'AI Consulting Services | The Bayes Group';
+const PRODUCTS = 'Posterra: Open-Source AI Control Plane | The Bayes Group';
+const SYSTEMS = 'Agentic AI Systems Engineering | The Bayes Group';
+const TRAINING = 'AI Training for Executives and Teams | The Bayes Group';
+const ENGAGEMENTS = 'AI Consulting Engagements for SMBs and Enterprise | The Bayes Group';
+const ABOUT = 'About The Bayes Group | Milwaukee AI Consultancy';
+const CONTACT = 'Contact The Bayes Group | Book an AI Consultation';
+const INSIGHTS = 'AI Insights for Business Leaders | The Bayes Group';
+const NOT_FOUND = 'Page not found | The Bayes Group';
+
 describe('page titles', () => {
   test('PAGE_TITLES values', () => {
-    expect(PAGE_TITLES.home).toBe('The Bayes Group | Evidence-driven AI');
-    expect(PAGE_TITLES.services).toBe('Services | The Bayes Group');
-    expect((PAGE_TITLES as any).products).toBe('Products | The Bayes Group');
-    expect(PAGE_TITLES.training).toBe('Training | The Bayes Group');
-    expect(PAGE_TITLES.about).toBe('About | The Bayes Group');
-    expect(PAGE_TITLES.contact).toBe('Contact | The Bayes Group');
-    expect(PAGE_TITLES.notFound).toBe('Page not found | The Bayes Group');
+    expect(PAGE_TITLES.home).toBe(HOME);
+    expect(PAGE_TITLES.services).toBe(SERVICES);
+    expect((PAGE_TITLES as any).products).toBe(PRODUCTS);
+    expect((PAGE_TITLES as any).systems).toBe(SYSTEMS);
+    expect(PAGE_TITLES.training).toBe(TRAINING);
+    expect((PAGE_TITLES as any).engagements).toBe(ENGAGEMENTS);
+    expect(PAGE_TITLES.about).toBe(ABOUT);
+    expect(PAGE_TITLES.contact).toBe(CONTACT);
+    expect((PAGE_TITLES as any).insights).toBe(INSIGHTS);
+    expect(PAGE_TITLES.notFound).toBe(NOT_FOUND);
   });
 
   test.each([
-    ['/', 'The Bayes Group | Evidence-driven AI'],
-    ['/services', 'Services | The Bayes Group'],
-    ['/services/', 'Services | The Bayes Group'],
-    ['/services#training', 'Services | The Bayes Group'],
-    ['/products', 'Products | The Bayes Group'],
-    ['/products#posterra', 'Products | The Bayes Group'],
-    ['/systems', 'Systems engineering | The Bayes Group'],
-    ['/systems#agentic', 'Systems engineering | The Bayes Group'],
-    ['/training?x=1', 'Training | The Bayes Group'],
-    ['/engagements', 'Engagements | The Bayes Group'],
-    ['/engagements#enterprise', 'Engagements | The Bayes Group'],
-    ['/about', 'About | The Bayes Group'],
-    ['/contact', 'Contact | The Bayes Group'],
-    ['/does-not-exist', 'Page not found | The Bayes Group'],
-    ['/services/extra', 'Page not found | The Bayes Group'],
-    ['/products/extra', 'Page not found | The Bayes Group'],
+    ['/', HOME],
+    ['/services', SERVICES],
+    ['/services/', SERVICES],
+    ['/services#training', SERVICES],
+    ['/products', PRODUCTS],
+    ['/products#posterra', PRODUCTS],
+    ['/systems', SYSTEMS],
+    ['/systems#agentic', SYSTEMS],
+    ['/training?x=1', TRAINING],
+    ['/engagements', ENGAGEMENTS],
+    ['/engagements#enterprise', ENGAGEMENTS],
+    ['/about', ABOUT],
+    ['/contact', CONTACT],
+    ['/insights', INSIGHTS],
+    ['/does-not-exist', NOT_FOUND],
+    ['/services/extra', NOT_FOUND],
+    ['/products/extra', NOT_FOUND],
   ])('getPageTitle(%s) -> %s', (pathname, expected) => {
     expect(getPageTitle(pathname)).toBe(expected);
   });
