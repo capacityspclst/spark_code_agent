@@ -9,6 +9,7 @@ const SERVICE_LINKS = [
   { label: 'Custom Development', to: '/services#custom-development' },
   { label: 'Systems engineering', to: '/systems' },
   { label: 'Engagements', to: '/engagements' },
+  { label: 'Products', to: '/products' },
 ];
 
 const COMPANY_LINKS = [

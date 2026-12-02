@@ -109,6 +109,7 @@ describe('DEPLOYMENT.md prerendered file list matches npm run build', () => {
       'dist/contact/index.html',
       'dist/engagements/index.html',
       'dist/index.html',
+      'dist/products/index.html',
       'dist/services/index.html',
       'dist/systems/index.html',
       'dist/training/index.html',

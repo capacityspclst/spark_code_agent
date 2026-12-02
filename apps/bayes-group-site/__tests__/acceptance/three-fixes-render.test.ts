@@ -236,11 +236,25 @@ describe('footer has exactly three groups', () => {
 
     expect(services.contains(company)).toBe(false);
     expect(company.contains(services)).toBe(false);
-    if (JSON.stringify(linkLabels(services)) !== JSON.stringify(SERVICES_LINKS)) {
-      throw new Error(`Services column links on ${p}: ${JSON.stringify(linkLabels(services))}, expected ${JSON.stringify(SERVICES_LINKS)}`);
+
+    // One Products link to /products, in either the Services or the Company column.
+    const productsLinks = [services, company].flatMap((grp) =>
+      Array.from(grp.querySelectorAll('a')).filter((a) => norm(a.textContent) === 'Products'),
+    );
+    if (productsLinks.length !== 1) {
+      throw new Error(
+        `Footer on ${p} should have exactly one Products link in the Services or Company column; Services: ${JSON.stringify(linkLabels(services))}, Company: ${JSON.stringify(linkLabels(company))}`,
+      );
     }
-    if (JSON.stringify(linkLabels(company)) !== JSON.stringify(COMPANY_LINKS)) {
-      throw new Error(`Company column links on ${p}: ${JSON.stringify(linkLabels(company))}, expected ${JSON.stringify(COMPANY_LINKS)}`);
+    expect(productsLinks[0].getAttribute('href')).toBe('/products');
+
+    const servicesOthers = linkLabels(services).filter((l) => l !== 'Products');
+    const companyOthers = linkLabels(company).filter((l) => l !== 'Products');
+    if (JSON.stringify(servicesOthers) !== JSON.stringify(SERVICES_LINKS)) {
+      throw new Error(`Services column links on ${p}: ${JSON.stringify(linkLabels(services))}, expected ${JSON.stringify(SERVICES_LINKS)} (plus Products)`);
+    }
+    if (JSON.stringify(companyOthers) !== JSON.stringify(COMPANY_LINKS)) {
+      throw new Error(`Company column links on ${p}: ${JSON.stringify(linkLabels(company))}, expected ${JSON.stringify(COMPANY_LINKS)} (plus Products)`);
     }
 
     expect(brand).not.toBe(footer);

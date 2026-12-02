@@ -50,14 +50,18 @@ describe('DEPLOYMENT.md: Static deployment lists every prerendered page', () => 
 });
 
 describe('DEPLOYMENT.md: SEO files', () => {
-  test('sitemap.xml lists the seven pages at https://thebayesgroup.com', () => {
-    const s = norm(section('SEO files'));
+  test('sitemap.xml lists the eight pages at https://thebayesgroup.com', () => {
+    const raw = section('SEO files');
+    const s = norm(raw);
     expect(s).toContain('sitemap.xml');
     expect(s).toContain('https://thebayesgroup.com');
-    if (!/\b(seven|7)\b[^.]{0,20}pages/i.test(s)) {
-      throw new Error(`"## SEO files" should say the sitemap lists the seven pages. Section: ${s}`);
+    if (!/\b(eight|8)\b[^.]{0,20}pages/i.test(s)) {
+      throw new Error(`"## SEO files" should say the sitemap lists the eight pages. Section: ${s}`);
     }
-    expect(s).not.toMatch(/\bfive pages\b/i);
+    expect(s).not.toMatch(/\b(five|seven)\s+pages\b/i);
+    if (!/(^|[^\w/])\/products(?![\w/-])/.test(raw)) {
+      throw new Error(`"## SEO files" does not list /products. Section:\n${raw}`);
+    }
   });
 
   test.each(['/services', '/systems', '/training', '/engagements', '/about', '/contact'])(

@@ -112,6 +112,7 @@ export default function HomePage() {
                 {POSTERRA.link.label}
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
+              <Link to="/products" className="text-link">More about Posterra</Link>
             </div>
             <img
               src={POSTERRA.image.src}

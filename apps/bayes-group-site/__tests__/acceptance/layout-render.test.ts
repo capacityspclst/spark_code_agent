@@ -35,7 +35,8 @@ const NAV: Array<[string, string]> = [
   ['Contact', '/contact'],
 ];
 
-// Footer page links after the footer fix: the Services column, then the Company column.
+// Footer page links: the Services column, then the Company column, plus one Products link
+// (to /products) placed in one of the columns.
 const FOOTER_LINK_LABELS = [
   'AI Enablement',
   'Training',
@@ -110,9 +111,15 @@ describe.each(ROUTES)('page %s', (path, title, h1Text) => {
       return !href.startsWith('mailto:') && href !== '/';
     });
     const labels = pageLinks.map((a) => norm(a.textContent));
-    if (JSON.stringify(labels) !== JSON.stringify(FOOTER_LINK_LABELS)) {
+    const products = pageLinks.filter((a) => norm(a.textContent) === 'Products');
+    if (products.length !== 1) {
+      throw new Error(`Footer on ${path} should have exactly one Products link, got ${JSON.stringify(labels)}`);
+    }
+    expect(products[0].getAttribute('href')).toBe('/products');
+    const others = labels.filter((l) => l !== 'Products');
+    if (JSON.stringify(others) !== JSON.stringify(FOOTER_LINK_LABELS)) {
       throw new Error(
-        `Footer page links on ${path} should be exactly ${JSON.stringify(FOOTER_LINK_LABELS)}, got ${JSON.stringify(labels)}`,
+        `Footer page links on ${path} (besides Products) should be exactly ${JSON.stringify(FOOTER_LINK_LABELS)}, got ${JSON.stringify(labels)}`,
       );
     }
     const hrefOf = (label: string) =>

@@ -12,6 +12,7 @@
 - `dist/engagements/index.html`
 - `dist/about/index.html`
 - `dist/contact/index.html`
+- `dist/products/index.html`
 - `dist/404.html`
 
 Upload the `dist/` folder as it is to any static host. There is no backend.
@@ -40,7 +41,7 @@ The live site runs on Cloudflare Workers static assets, built by Workers Builds 
 `wrangler.jsonc` serves `dist/`, returns `404.html` with status 404 for unknown addresses (`not_found_handling: "404-page"`) and serves pages without a trailing slash (`/services/` redirects to `/services`), matching the canonical links and sitemap. `public/_headers` sets the security headers below (the CSP allows Cloudflare Web Analytics, which Cloudflare injects at the edge: its script from static.cloudflareinsights.com and its beacon to cloudflareinsights.com) and a long cache on `assets/`. `.node-version` pins Node 24 for the build.
 
 ## SEO files
-`dist/` also contains `robots.txt` (allows everything and points to the sitemap), `sitemap.xml` (lists the seven pages at https://thebayesgroup.com: `/`, `/services`, `/systems`, `/training`, `/engagements`, `/about`, `/contact`), `favicon.svg` (linked from every page), and `dist/images/` (holds the site's photos). All of these are copied from `public/`.
+`dist/` also contains `robots.txt` (allows everything and points to the sitemap), `sitemap.xml` (lists the eight pages at https://thebayesgroup.com: `/`, `/services`, `/products`, `/systems`, `/training`, `/engagements`, `/about`, `/contact`), `favicon.svg` (linked from every page), and `dist/images/` (holds the site's photos). All of these are copied from `public/`.
 
 ## Security headers
 Set these headers on the host:

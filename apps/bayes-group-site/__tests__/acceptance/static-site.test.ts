@@ -29,7 +29,7 @@ describe('public files', () => {
     expect(lines).toContain('Sitemap: https://thebayesgroup.com/sitemap.xml');
   });
 
-  test('sitemap.xml lists the seven pages', () => {
+  test('sitemap.xml lists the eight pages', () => {
     const xml = readRootFile('public/sitemap.xml');
     expect(xml).toMatch(/<urlset[^>]*xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/);
     const locs: string[] = [];
@@ -40,6 +40,7 @@ describe('public files', () => {
       [
         'https://thebayesgroup.com/',
         'https://thebayesgroup.com/services',
+        'https://thebayesgroup.com/products',
         'https://thebayesgroup.com/systems',
         'https://thebayesgroup.com/training',
         'https://thebayesgroup.com/engagements',
