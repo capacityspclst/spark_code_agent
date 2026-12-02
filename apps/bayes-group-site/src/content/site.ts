@@ -5,6 +5,7 @@ export const COPYRIGHT = '\u00a9 2026 The Bayes Group';
 export const CONTACT_EMAIL = 'info@thebayesgroup.com';
 export const NAV_LINKS = [
   { label: 'Services', to: '/services' },
+  { label: 'Products', to: '/products' },
   { label: 'Systems', to: '/systems' },
   { label: 'Training', to: '/training' },
   { label: 'Engagements', to: '/engagements' },
@@ -16,6 +17,7 @@ export const CTA = { label: 'Book a consultation', to: '/contact' };
 export const PAGE_TITLES = {
   home: 'The Bayes Group | Evidence-driven AI',
   services: 'Services | The Bayes Group',
+  products: 'Products | The Bayes Group',
   systems: 'Systems engineering | The Bayes Group',
   engagements: 'Engagements | The Bayes Group',
   training: 'Training | The Bayes Group',
@@ -49,6 +51,8 @@ export function getPageTitle(pathname: string): string {
       return PAGE_TITLES.about;
     case '/contact':
       return PAGE_TITLES.contact;
+    case '/products':
+      return PAGE_TITLES.products;
     default:
       return PAGE_TITLES.notFound;
   }

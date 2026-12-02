@@ -15,6 +15,7 @@ export const PAGES: PageMeta[] = [
   { path: '/engagements', title: 'Engagements | The Bayes Group', description: 'Right-sized AI engagements for small and medium-sized businesses, and a premium tier for enterprise.' },
   { path: '/about', title: 'About | The Bayes Group', description: 'Meet the founder of The Bayes Group and the values that guide our work.' },
   { path: '/contact', title: 'Contact | The Bayes Group', description: 'Book a consultation with The Bayes Group and get a reply within one business day.' },
+  { path: '/products', title: 'Products | The Bayes Group', description: 'Posterra by The Bayes Group: the open-source control plane for all AI use. Build AI agents without code, and see, price and govern every AI call, in one Helm chart.' },
 ];
 export const NOT_FOUND_PAGE: PageMeta = {
   path: '/404',

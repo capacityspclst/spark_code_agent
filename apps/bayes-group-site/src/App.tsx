@@ -9,6 +9,7 @@ import ContactPage from './pages/ContactPage';
 import NotFoundPage from './pages/NotFoundPage';
 import SystemsPage from './pages/SystemsPage';
 import EngagementsPage from './pages/EngagementsPage';
+import ProductsPage from './pages/ProductsPage';
 
 export function AppRoutes() {
   return (
@@ -16,6 +17,7 @@ export function AppRoutes() {
       <Route element={<Layout />}>
         <Route path='/' element={<HomePage />} />
         <Route path='/services' element={<ServicesPage />} />
+        <Route path='/products' element={<ProductsPage />} />
         <Route path='/systems' element={<SystemsPage />} />
         <Route path='/training' element={<TrainingPage />} />
         <Route path='/engagements' element={<EngagementsPage />} />

@@ -63,6 +63,7 @@ export default function HomePage() {
             </div>
             <p className="hero-posterra">
               <a href={HERO.posterra.href}>{HERO.posterra.label}</a>
+              <Link to="/products" className="text-link">More about Posterra</Link>
             </p>
           </div>
         </div>
