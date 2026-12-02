@@ -26,10 +26,7 @@ export default function InsightsPage() {
             {latest.map((a) => (
               <ArticleCard
                 key={a.slug}
-                slug={a.slug}
-                title={a.title}
-                description={a.description}
-                date={a.date}
+                article={a}
                 level="h2"
               />
             ))}

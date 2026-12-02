@@ -21,6 +21,8 @@ type Errors = Partial<Record<FieldKey, string>>;
 
 import Photo from '../components/Photo';
 
+import { LOCATION_LINE } from '../content/site';
+
 export default function ContactPage() {
   const { pathname } = useLocation();
   useDocumentTitle(pathname);

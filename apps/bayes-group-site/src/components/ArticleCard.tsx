@@ -4,17 +4,15 @@ import { formatArticleDate } from '../lib/formatDate'; // we'll create this help
 import { readingMinutes } from '../content/insights';
 
 export interface ArticleCardProps {
-  slug: string;
-  title: string;
-  description: string;
-  date: string;
+  article: any; // Article type
   level: 'h2' | 'h3';
 }
 
-export default function ArticleCard({ slug, title, description, date, level }: ArticleCardProps) {
-  const Heading = level;
+export default function ArticleCard({ article, level }: ArticleCardProps) {
+  const { slug, title, description, date } = article;
+  const Heading = level as any;
   const formattedDate = formatArticleDate(date);
-  const minutes = readingMinutes({ slug, title, description, date, author: 'John Platais', body: [] });
+  const minutes = readingMinutes(article);
   return (
     <div className="card article-card">
       <time dateTime={date}>{formattedDate}</time>
