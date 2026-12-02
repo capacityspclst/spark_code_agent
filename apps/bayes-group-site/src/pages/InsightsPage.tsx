@@ -1,33 +1,39 @@
 import * as React from 'react';
-import { useLocation } from 'react-router-dom';
-import { ARTICLES } from '../content/insights';
+import { Link } from 'react-router-dom';
+import { ARTICLES, readingMinutes } from '../content/insights';
+import { formatArticleDate } from '../lib/formatDate';
 import ArticleCard from '../components/ArticleCard';
 import CtaBand from '../components/CtaBand';
-import { DataGridMotif } from '../components/Motifs';
-import { useDocumentTitle } from '../lib/useDocumentTitle';
 
 export default function InsightsPage() {
-  const { pathname } = useLocation();
-  useDocumentTitle(pathname);
+  // newest first already order
+  const latest = ARTICLES;
+  const newestDate = latest[0].date; // all same in this task
   return (
     <div className="insights-page">
-      <section className="page-hero band-navy" aria-labelledby="insights-hero">
-        <DataGridMotif className="band-motif" />
-        <div className="container band-content">
+      {/* Page band */}
+      <section className="section band-navy" aria-label="Insights">
+        <div className="container">
           <p className="eyebrow">INSIGHTS</p>
-          <h1 id="insights-hero">Insights</h1>
+          <h1>Insights</h1>
           <p className="lead">Practical, evidence-driven thinking on putting AI to work.</p>
         </div>
       </section>
-      <section className="section section-surface" aria-label="Articles">
+      {/* Articles list */}
+      <section className="section" aria-label="Insights list">
         <div className="container">
-          <div className="article-grid">
-            {ARTICLES.map((a) => (
-              <ArticleCard key={a.slug} article={a} level="h2" />
+          <div className="article-grid" style={{ display: 'grid', gap: '24px' }}>
+            {latest.map((a) => (
+              <ArticleCard
+                key={a.slug}
+                article={a}
+                level="h2"
+              />
             ))}
           </div>
         </div>
       </section>
+      {/* CTA band */}
       <CtaBand />
     </div>
   );

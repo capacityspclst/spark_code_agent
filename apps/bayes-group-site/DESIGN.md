@@ -324,9 +324,3 @@ Nothing scrolls sideways at 390px.
 - 404: `<meta name="robots" content="noindex">` and no canonical.
 
 **Everything else** (Products, Systems, About, Contact form and all other copy) is unchanged.
-
-## Unchanged page details (reference)
-- Home **What we build** section: eyebrow WHAT WE BUILD, h2 "Systems we design, build and run", then the Posterra panel and the three example cards.
-- About: the eyebrow above the Founder h2 reads Leadership.
-- Products page: the Posterra introduction and gallery, as before.
-- Contact email: info@thebayesgroup.com (mailto link in the Contact band and footer).

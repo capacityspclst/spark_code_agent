@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { Block } from '../content/insights';
 
 function renderTextWithLinks(text: string) {
+  // Find [text](path) patterns
   const parts: React.ReactNode[] = [];
   const regex = /\[([^\]]+)\]\(([^)\s]+)\)/g;
   let lastIndex = 0;
@@ -28,19 +29,29 @@ function renderTextWithLinks(text: string) {
 
 export default function ArticleBody({ body }: { body: Block[] }) {
   return (
-    <div className="article-body">
+    <div className="article-body" style={{ maxWidth: '720px', margin: '0 auto' }}>
       {body.map((block, i) => {
         if (block.type === 'h2') {
-          return <h2 key={i}>{block.text}</h2>;
+          return (
+            <h2 key={i} style={{ fontSize: '28px', lineHeight: '36px', fontWeight: 600 }}>
+              {block.text}
+            </h2>
+          );
         }
         if (block.type === 'p') {
-          return <p key={i}>{renderTextWithLinks(block.text)}</p>;
+          return (
+            <p key={i} style={{ marginBottom: '24px', fontSize: '1.0625rem', lineHeight: '1.6' }}>
+              {renderTextWithLinks(block.text)}
+            </p>
+          );
         }
         if (block.type === 'ul') {
           return (
-            <ul key={i}>
+            <ul key={i} style={{ paddingLeft: '24px', marginBottom: '24px' }}>
               {block.items.map((item, j) => (
-                <li key={j}>{renderTextWithLinks(item)}</li>
+                <li key={j} style={{ marginBottom: '8px' }}>
+                  {renderTextWithLinks(item)}
+                </li>
               ))}
             </ul>
           );

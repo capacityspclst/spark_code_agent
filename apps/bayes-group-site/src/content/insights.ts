@@ -109,7 +109,7 @@ export const ARTICLES: Article[] = [
       '- Trends by team and by model, so surprises show up early',
       '- A short list of savings to test next month',
       '## How we can help',
-      "We built [Posterra](/products), an open-source platform that does this for every AI call in an organization: one gateway, one ledger with chargeback, budgets, and shadow tests of cheaper models. We also help teams set up the same practices with the tools they already have. To see where your AI money goes, [book a consultation](/contact).",
+      "We built [Posterra](/products), an open-source platform that does this for every AI call in an organization: one gateway, one ledger with chargeback, budgets, and shadow tests of cheaper models. We also help teams set up the same practices with the tools you already have. To see where your AI money goes, [book a consultation](/contact).",
     ],
   ),
   makeArticle(
@@ -155,26 +155,6 @@ export function readingMinutes(article: Article): number {
       return count;
     }, 0);
   return Math.ceil(words / 220);
-}
-
-const MONTHS = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];
-
-export function formatArticleDate(date: string): string {
-  const [y, m, d] = date.split('-').map((n) => parseInt(n, 10));
-  return `${MONTHS[m - 1]} ${d}, ${y}`;
 }
 
 export function getArticle(slug: string): Article | undefined {
