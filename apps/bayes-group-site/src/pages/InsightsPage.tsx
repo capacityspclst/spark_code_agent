@@ -5,7 +5,10 @@ import { formatArticleDate } from '../lib/formatDate';
 import ArticleCard from '../components/ArticleCard';
 import CtaBand from '../components/CtaBand';
 
+import { useDocumentTitle } from '../lib/useDocumentTitle';
+
 export default function InsightsPage() {
+  useDocumentTitle('/insights');
   // newest first already order
   const latest = ARTICLES;
   const newestDate = latest[0].date; // all same in this task
