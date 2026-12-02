@@ -5,9 +5,13 @@ function sentenceCount(s: string): number {
   return m ? m.length : 0;
 }
 
+const PRODUCTS_DESCRIPTION =
+  'Posterra by The Bayes Group: the open-source control plane for all AI use. Build AI agents without code, and see, price and govern every AI call, in one Helm chart.';
+
 const EXPECTED_PAGES: Array<[string, string]> = [
   ['/', 'The Bayes Group | Evidence-driven AI'],
   ['/services', 'Services | The Bayes Group'],
+  ['/products', 'Products | The Bayes Group'],
   ['/systems', 'Systems engineering | The Bayes Group'],
   ['/training', 'Training | The Bayes Group'],
   ['/engagements', 'Engagements | The Bayes Group'],
@@ -23,7 +27,7 @@ describe('seo metadata (src/seo.ts)', () => {
     expect(SITE_NAME).toBe('The Bayes Group');
   });
 
-  test('PAGES lists the seven pages with their titles', () => {
+  test('PAGES lists the eight pages with their titles', () => {
     const actual = (PAGES as any[]).map((p) => key([p.path, p.title])).sort();
     expect(actual).toEqual(EXPECTED_PAGES.map(key).sort());
   });
@@ -41,7 +45,11 @@ describe('seo metadata (src/seo.ts)', () => {
     expect(d).toMatch(/sustain/i);
   });
 
-  test('every description is one unique sentence ending with a period', () => {
+  test('products description is exact', () => {
+    expect((getPageMeta('/products') as any).description).toBe(PRODUCTS_DESCRIPTION);
+  });
+
+  test('every description is unique and ends with a period; all but /products are one sentence', () => {
     const all = [...(PAGES as any[]), NOT_FOUND_PAGE as any];
     const descs = all.map((p) => p.description as string);
     for (let i = 0; i < all.length; i++) {
@@ -52,7 +60,7 @@ describe('seo metadata (src/seo.ts)', () => {
       if (!d.trim().endsWith('.')) {
         throw new Error(`Description for ${all[i].path} must end with a period: ${JSON.stringify(d)}`);
       }
-      if (sentenceCount(d) !== 1) {
+      if (all[i].path !== '/products' && sentenceCount(d) !== 1) {
         throw new Error(`Description for ${all[i].path} must be exactly one sentence: ${JSON.stringify(d)}`);
       }
     }
@@ -64,6 +72,9 @@ describe('seo metadata (src/seo.ts)', () => {
     ['/services', '/services'],
     ['/services/', '/services'],
     ['/services#training', '/services'],
+    ['/products', '/products'],
+    ['/products/', '/products'],
+    ['/products#posterra', '/products'],
     ['/systems', '/systems'],
     ['/systems/', '/systems'],
     ['/training?x=1', '/training'],
@@ -78,7 +89,7 @@ describe('seo metadata (src/seo.ts)', () => {
     expect(meta).toEqual(page);
   });
 
-  test.each(['/does-not-exist', '/services/extra', '/systems/extra', '/404'])(
+  test.each(['/does-not-exist', '/services/extra', '/systems/extra', '/products/extra', '/404'])(
     'getPageMeta(%s) returns NOT_FOUND_PAGE',
     (input) => {
       expect(getPageMeta(input)).toEqual(NOT_FOUND_PAGE);
