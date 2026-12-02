@@ -19,7 +19,12 @@ for (const p of ['/services', '/training', '/about', '/contact', '/systems', '/e
 for (const a of ARTICLES) {
   writePage(`insights/${a.slug}`, `/insights/${a.slug}`);
 }
-fs.writeFileSync(path.join(DIST, 'sitemap.xml'), buildSitemapXml());
+const SITE_ORIGIN = 'https://thebayesgroup.com';
+const sitemapXml = buildSitemapXml();
+if (!sitemapXml.includes(`<loc>${SITE_ORIGIN}/</loc>`)) {
+  throw new Error(`sitemap.xml must list ${SITE_ORIGIN}/`);
+}
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemapXml);
 fs.writeFileSync(path.join(DIST, '404.html'), buildPageHtml(template, '/404'));
 
 // React's attribute-name regex source is bundled with literal "\\uXXXX" text.

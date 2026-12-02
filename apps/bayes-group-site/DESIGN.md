@@ -13,6 +13,7 @@
 >   - an **Insights** menu item after Engagements;
 >   - a Home "Latest insights" section.
 > - The desktop nav breakpoint moves from 1200px to **1280px**.
+> - Posterra live demo link: a primary button **Try the live demo** (`btn btn-primary`, `POSTERRA_DEMO_URL` = https://demo.thebayesgroup.com/ in `src/content/products.ts`) sits directly before **View Posterra on GitHub** on the Home Posterra panel and on the Products page. It opens in a new tab (`target="_blank" rel="noopener noreferrer"`, with the visually hidden text " (opens in a new tab)") and wraps cleanly on a 390px phone.
 > - The firm voice is "we". The founder's employers are never named. The firm is based in Milwaukee, Wisconsin.
 >
 > Layout, tokens, photos and all other copy stay as they are.
