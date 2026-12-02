@@ -25,32 +25,34 @@ export default function ProductsPage() {
 
       {/* Posterra intro */}
       <section className="section" id="posterra">
-        <div className="container posterra-panel">
-          <div className="posterra-text">
-            <span className="tag">{POSTERRA.tag}</span>
-            <h2>{POSTERRA.name}</h2>
-            <p className="muted">{POSTERRA.subtitle}</p>
-            <p>{POSTERRA.description}</p>
-            <p>{POSTERRA.description2}</p>
-            <div className="button-group">
-              <a
-                className="btn btn-primary"
-                href={POSTERRA.github.href}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {POSTERRA.github.label}<span className="visually-hidden"> (opens in a new tab)</span>
-              </a>
-              <Link to="/contact" className="btn btn-secondary">Talk to us about Posterra</Link>
+        <div className="container">
+          <div className="card posterra-panel">
+            <div className="posterra-text">
+              <span className="tag">{POSTERRA.tag}</span>
+              <h2>{POSTERRA.name}</h2>
+              <p className="muted">{POSTERRA.subtitle}</p>
+              <p>{POSTERRA.description}</p>
+              <p>{POSTERRA.description2}</p>
+              <div className="button-group">
+                <a
+                  className="btn btn-primary"
+                  href={POSTERRA.github.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {POSTERRA.github.label}<span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
+                <Link to="/contact" className="btn btn-secondary">Talk to us about Posterra</Link>
+              </div>
             </div>
+            <img
+              src={POSTERRA.image.src}
+              width={POSTERRA.image.width}
+              height={POSTERRA.image.height}
+              alt={POSTERRA.image.alt}
+              loading="lazy"
+            />
           </div>
-          <img
-            src={POSTERRA.image.src}
-            width={POSTERRA.image.width}
-            height={POSTERRA.image.height}
-            alt={POSTERRA.image.alt}
-            loading="lazy"
-          />
         </div>
       </section>
 
