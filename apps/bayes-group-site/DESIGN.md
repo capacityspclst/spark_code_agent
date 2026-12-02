@@ -1,5 +1,7 @@
 # DESIGN.md: The Bayes Group marketing site (prerendered static)
 
+> **Leadership**
+
 > **Scope of the current change:** a Products page at `/products` presents Posterra, and the menu gains "Products".
 > - `NAV_LINKS` order: Services, **Products**, Systems, Training, Engagements, About, Contact. This order applies to the desktop menu, the phone Menu panel and the footer. The current item has `aria-current="page"`.
 > - The header stays on one row from 1024px to 1440px. The desktop nav now starts at **1200px**. From 1024px to 1199px the header shows the logo, **Book a consultation** and the **Menu** button on one row. Text sizes do not change, and there are no dropdowns.

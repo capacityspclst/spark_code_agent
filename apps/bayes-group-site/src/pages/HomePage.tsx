@@ -63,7 +63,6 @@ export default function HomePage() {
             </div>
             <p className="hero-posterra">
               <a href={HERO.posterra.href}>{HERO.posterra.label}</a>
-              <Link to="/products" className="text-link">More about Posterra</Link>
             </p>
           </div>
         </div>
@@ -113,6 +112,7 @@ export default function HomePage() {
                 {POSTERRA.link.label}
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
+              <Link to="/products" className="text-link">More about Posterra</Link>
             </div>
             <img
               src={POSTERRA.image.src}
