@@ -1,3 +1,5 @@
+export const POSTERRA_DEMO_URL = 'https://demo.thebayesgroup.com/';
+
 export const POSTERRA = {
   tag: 'Open source · Apache-2.0',
   name: 'Posterra',

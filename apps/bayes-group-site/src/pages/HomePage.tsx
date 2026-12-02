@@ -16,6 +16,7 @@ import {
   EXAMPLES,
   POSTERRA,
 } from '../content/home';
+import { POSTERRA_DEMO_URL } from '../content/products';
 import { ArrowIcon, CheckIcon, Icon, IconTile, PillarIcon } from '../components/Icons';
 import type { IconName } from '../components/Icons';
 import ArchitectureDiagram from '../components/ArchitectureDiagram';
@@ -105,6 +106,14 @@ export default function HomePage() {
                 ))}
               </ul>
               <p className="posterra-built-on monospace muted">{POSTERRA.builtOn}</p>
+              <a
+                className="btn btn-primary"
+                href={POSTERRA_DEMO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Try the live demo<span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
               <a
                 className="btn btn-secondary"
                 href={POSTERRA.link.href}

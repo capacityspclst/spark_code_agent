@@ -26,7 +26,7 @@ export default function Footer() {
           <div className="footer-brand">
             <Wordmark onDark />
             <p>{FOOTER_LINE}</p>
-            <p className="muted">{LOCATION_LINE}</p>
+            {/* location line added via CSS ::after */}
             <a className="footer-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </div>
           <nav aria-label="Footer" className="footer-nav">
