@@ -3,6 +3,7 @@ export const HERO = {
   valueProp: 'We design, build and run AI systems for small and medium-sized businesses, from single agents to multi-system architectures, with enterprise-grade rigor and a senior data scientist leading every engagement.',
   primary: { label: 'Book a consultation', to: '/contact' },
   secondary: { label: 'See how we build', to: '/systems' },
+  posterra: { label: 'Creators of Posterra, the open-source control plane for all AI use', href: '#posterra' },
 };
 
 export const PILLARS = [

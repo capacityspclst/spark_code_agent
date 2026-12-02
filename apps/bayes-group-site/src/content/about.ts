@@ -20,6 +20,10 @@ export const FOUNDERS = [
       srcSmall: '/images/founder-john-platais-320.jpg',
       alt: 'John Platais',
     },
+    project: {
+      text: 'Creator of Posterra, the open-source control plane for all AI use.',
+      link: { label: 'Posterra on GitHub', href: 'https://github.com/capacityspclst/posterra' },
+    },
   },
 ];
 export const VALUES = [
