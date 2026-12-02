@@ -16,42 +16,7 @@ writePage('', '/');
 for (const p of ['/services', '/training', '/about', '/contact', '/systems', '/engagements', '/products']) {
   writePage(p.slice(1), p);
 }
-// Add insights index page
-writePage('insights', '/insights');
-// Add article pages
-for (const article of ['measure-ai-roi-before-you-build', 'where-does-your-ai-money-go', 'ai-use-policy-small-business']) {
-  writePage(`insights/${article}`, `/insights/${article}`);
-}
 fs.writeFileSync(path.join(DIST, '404.html'), buildPageHtml(template, '/404'));
-
-// Delete public sitemap if exists
-const publicSitemap = path.resolve('public', 'sitemap.xml');
-if (fs.existsSync(publicSitemap)) {
-  fs.unlinkSync(publicSitemap);
-}
-// Generate sitemap in dist
-const sitemapEntries = [
-  '/', '/services', '/products', '/systems', '/training', '/engagements', '/about', '/contact', '/insights',
-  '/insights/measure-ai-roi-before-you-build',
-  '/insights/where-does-your-ai-money-go',
-  '/insights/ai-use-policy-small-business'
-];
-let sitemapXml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="https://www.sitemaps.org/schemas/sitemap/0.9">\n';
-for (const urlPath of sitemapEntries) {
-  const fullUrl = `https://thebayesgroup.com${urlPath}`;
-  sitemapXml += '  <url><loc>' + fullUrl + '</loc>';
-  // Add lastmod for articles and insights
-  if (urlPath.startsWith('/insights')) {
-    if (urlPath === '/insights') {
-      sitemapXml += '<lastmod>2026-12-02</lastmod>';
-    } else {
-      sitemapXml += '<lastmod>2026-12-02</lastmod>';
-    }
-  }
-  sitemapXml += '</url>\n';
-}
-sitemapXml += '</urlset>';
-fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemapXml);
 
 // React's attribute-name regex source is bundled with literal "\\uXXXX" text.
 // Write those characters directly so the shipped JS holds no escape text (same RegExp).

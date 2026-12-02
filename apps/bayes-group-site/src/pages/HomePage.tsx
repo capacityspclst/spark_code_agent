@@ -202,7 +202,7 @@ export default function HomePage() {
                   <h3 className="pillar-title">{p.title}</h3>
                   <p>{p.description}</p>
                   <Link to={p.href} className="text-link">
-                    Learn more<span className="visually-hidden"> about {p.title}</span> <ArrowIcon />
+                    Learn more <ArrowIcon />
                   </Link>
                 </div>
               </div>
