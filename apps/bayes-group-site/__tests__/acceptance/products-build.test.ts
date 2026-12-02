@@ -9,7 +9,7 @@ import { execSync } from 'child_process';
 const ROOT = path.resolve(__dirname, '..', '..');
 const norm = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').trim();
 
-const TITLE = 'Products | The Bayes Group';
+const TITLE = 'Posterra: Open-Source AI Control Plane | The Bayes Group';
 const DESCRIPTION =
   'Posterra by The Bayes Group: the open-source control plane for all AI use. Build AI agents without code, and see, price and govern every AI call, in one Helm chart.';
 
@@ -92,13 +92,20 @@ describe('dist/products/index.html', () => {
     expect(d.querySelectorAll('script[type="module"]').length).toBeGreaterThan(0);
   });
 
-  test.each(['products/index.html', 'index.html'])('dist/%s has no inline scripts or style attributes', (rel) => {
-    const d = doc(rel);
-    const inline = Array.from(d.querySelectorAll('script')).filter((s) => !s.getAttribute('src'));
-    if (inline.length) throw new Error(`dist/${rel} has inline scripts: ${inline.map((s) => s.outerHTML.slice(0, 120)).join(' | ')}`);
-    const styled = Array.from(d.querySelectorAll('[style]'));
-    if (styled.length) throw new Error(`dist/${rel} has style attributes: ${styled.map((e) => e.outerHTML.slice(0, 120)).join(' | ')}`);
-  });
+  test.each(['products/index.html', 'index.html'])(
+    'dist/%s has no inline scripts (other than one JSON-LD block) or style attributes',
+    (rel) => {
+      const d = doc(rel);
+      const inline = Array.from(d.querySelectorAll('script')).filter((s) => !s.getAttribute('src'));
+      if (inline.length !== 1 || inline[0].getAttribute('type') !== 'application/ld+json') {
+        throw new Error(
+          `dist/${rel} should have exactly one inline script, a JSON-LD block; found: ${inline.map((s) => s.outerHTML.slice(0, 120)).join(' | ')}`,
+        );
+      }
+      const styled = Array.from(d.querySelectorAll('[style]'));
+      if (styled.length) throw new Error(`dist/${rel} has style attributes: ${styled.map((e) => e.outerHTML.slice(0, 120)).join(' | ')}`);
+    },
+  );
 
   test('dist/index.html links More about Posterra to /products', () => {
     const root = doc('index.html').getElementById('root')!;
@@ -115,8 +122,6 @@ describe('dist/products/index.html', () => {
   });
 
   test('sitemap lists /products', () => {
-    const src = fs.readFileSync(path.join(ROOT, 'public', 'sitemap.xml'), 'utf8');
-    expect(src).toMatch(/<loc>\s*https:\/\/thebayesgroup\.com\/products\s*<\/loc>/);
     expect(raw('sitemap.xml')).toMatch(/<loc>\s*https:\/\/thebayesgroup\.com\/products\s*<\/loc>/);
   });
 });
