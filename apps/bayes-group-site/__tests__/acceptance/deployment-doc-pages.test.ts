@@ -119,7 +119,7 @@ describe('DEPLOYMENT.md: other statements kept', () => {
   test('Security headers section is unchanged', () => {
     const expected = [
       'Set these headers on the host:',
-      "- `Content-Security-Policy: default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; base-uri 'self'; frame-ancestors 'none'`",
+      "- `Content-Security-Policy: default-src 'self'; style-src 'self'; script-src 'self' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; img-src 'self' data:; base-uri 'self'; frame-ancestors 'none'`",
       '- `X-Content-Type-Options: nosniff`',
       '- `Referrer-Policy: strict-origin-when-cross-origin`',
       '- `Strict-Transport-Security: max-age=31536000; includeSubDomains` (HTTPS only)',
