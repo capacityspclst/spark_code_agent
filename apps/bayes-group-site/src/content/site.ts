@@ -9,20 +9,22 @@ export const NAV_LINKS = [
   { label: 'Systems', to: '/systems' },
   { label: 'Training', to: '/training' },
   { label: 'Engagements', to: '/engagements' },
+  { label: 'Insights', to: '/insights' },
   { label: 'About', to: '/about' },
   { label: 'Contact', to: '/contact' },
 ];
 export const CTA = { label: 'Book a consultation', to: '/contact' };
 
 export const PAGE_TITLES = {
-  home: 'The Bayes Group | Evidence-driven AI',
-  services: 'Services | The Bayes Group',
-  products: 'Products | The Bayes Group',
-  systems: 'Systems engineering | The Bayes Group',
-  engagements: 'Engagements | The Bayes Group',
-  training: 'Training | The Bayes Group',
-  about: 'About | The Bayes Group',
-  contact: 'Contact | The Bayes Group',
+  home: 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group',
+  services: 'AI Consulting Services | The Bayes Group',
+  products: 'Posterra: Open-Source AI Control Plane | The Bayes Group',
+  systems: 'Agentic AI Systems Engineering | The Bayes Group',
+  engagements: 'AI Consulting Engagements for SMBs and Enterprise | The Bayes Group',
+  training: 'AI Training for Executives and Teams | The Bayes Group',
+  about: 'About The Bayes Group | Milwaukee AI Consultancy',
+  contact: 'Contact The Bayes Group | Book an AI Consultation',
+  insights: 'AI Insights for Business Leaders | The Bayes Group',
   notFound: 'Page not found | The Bayes Group',
 };
 
@@ -33,6 +35,8 @@ function normalizePath(pathname: string): string {
   // Ensure trailing slash removal
   return base.endsWith('/') && base !== '/' ? base.slice(0, -1) : base;
 }
+
+import { getArticle } from './insights';
 
 export function getPageTitle(pathname: string): string {
   const path = normalizePath(pathname);
@@ -53,7 +57,15 @@ export function getPageTitle(pathname: string): string {
       return PAGE_TITLES.contact;
     case '/products':
       return PAGE_TITLES.products;
+    case '/insights':
+      return PAGE_TITLES.insights;
     default:
+      // check article
+      if (path.startsWith('/insights/')) {
+        const slug = path.slice('/insights/'.length);
+        const article = getArticle(slug);
+        if (article) return `${article.title} | The Bayes Group`;
+      }
       return PAGE_TITLES.notFound;
   }
 }
