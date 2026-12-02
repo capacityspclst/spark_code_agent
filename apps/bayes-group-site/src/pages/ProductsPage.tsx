@@ -1,9 +1,10 @@
 import * as React from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { CTA } from '../content/site';
-import { Link } from 'react-router-dom';
-import { Wordmark } from '../components/Wordmark';
+import { POSTERRA, AUDIENCE, INSIDE, GALLERY, RUNS } from '../content/products';
+import { SYSTEMS_CTA } from '../content/systems';
+import { CheckIcon } from '../components/Icons';
 import { BellCurveMotif } from '../components/Motifs';
 
 export default function ProductsPage() {
@@ -21,40 +22,111 @@ export default function ProductsPage() {
           <p className="lead">Software we build, run and release as open source.</p>
         </div>
       </section>
-      {/* Minimal content placeholder */}
+
+      {/* Posterra intro */}
       <section className="section" id="posterra">
-        <div className="container">
-          <span className="tag">Open source · Apache-2.0</span>
-          <h2>Posterra</h2>
-          <p className="muted">The control plane for all AI use</p>
-          <p>Most organizations already use AI in dozens of places: sanctioned chatbots, shadow SaaS apps, scripts calling model APIs directly, and agents built by enthusiastic citizen developers. Few can say what it all costs, who owns which agent, or what data it touches.</p>
-          <p>Posterra gives people a safe place to build, and gives IT one place to run all of it.</p>
-          <div className="button-group">
-            <a
-              className="btn btn-primary"
-              href="https://github.com/capacityspclst/posterra"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              View Posterra on GitHub<span className="visually-hidden"> (opens in a new tab)</span>
-            </a>
-            <Link to="/contact" className="btn btn-secondary">Talk to us about Posterra</Link>
+        <div className="container posterra-panel">
+          <div className="posterra-text">
+            <span className="tag">{POSTERRA.tag}</span>
+            <h2>{POSTERRA.name}</h2>
+            <p className="muted">{POSTERRA.subtitle}</p>
+            <p>{POSTERRA.description}</p>
+            <p>{POSTERRA.description2}</p>
+            <div className="button-group">
+              <a
+                className="btn btn-primary"
+                href={POSTERRA.github.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {POSTERRA.github.label}<span className="visually-hidden"> (opens in a new tab)</span>
+              </a>
+              <Link to="/contact" className="btn btn-secondary">Talk to us about Posterra</Link>
+            </div>
           </div>
           <img
-            src="/images/posterra-ai-ledger.png"
-            width="1300"
-            height="1000"
-            alt="Posterra AI ledger: every AI cost charged to a cost center"
+            src={POSTERRA.image.src}
+            width={POSTERRA.image.width}
+            height={POSTERRA.image.height}
+            alt={POSTERRA.image.alt}
             loading="lazy"
           />
         </div>
       </section>
-      {/* Closing CTA band reusing Systems CTA */}
-      <section className="cta-band band-navy-deep">
-        <div className="container band-content">
+
+      {/* Audience cards */}
+      <section className="section" id="audience">
+        <div className="container">
+          <div className="card-grid">
+            {AUDIENCE.map((group) => (
+              <div key={group.title} className="card">
+                <h3>{group.title}</h3>
+                <ul className="icon-list">
+                  {group.items.map((it, i) => (
+                    <li key={i}>
+                      <span className="icon-bullet"><CheckIcon size={20} /></span>
+                      <span>{it}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* What's inside */}
+      <section className="section" id="inside">
+        <div className="container">
+          <p className="eyebrow">WHAT'S INSIDE</p>
+          <h2>Build, see and govern in one platform</h2>
+          <div className="inside-grid">
+            {INSIDE.map((col) => (
+              <div key={col.heading} className="card">
+                <h3>{col.heading}</h3>
+                <ul className="icon-list">
+                  {col.items.map((it, i) => (
+                    <li key={i}>
+                      <strong>{it.name}</strong> {it.text}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Gallery */}
+      <section className="section" id="gallery">
+        <div className="container">
+          <h2>A look inside</h2>
+          <div className="gallery-grid">
+            {GALLERY.map((fig, i) => (
+              <figure key={i}>
+                <img src={fig.src} width={fig.width} height={fig.height} alt={fig.alt} loading="lazy" />
+                <figcaption>{fig.caption}</figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Runs where you do */}
+      <section className="section section-surface" id="runs">
+        <div className="container">
+          <h2>{RUNS.heading}</h2>
+          <p>{RUNS.text}</p>
+          <p className="monospace muted">{RUNS.builtOn}</p>
+        </div>
+      </section>
+
+      {/* Closing CTA band */}
+      <section className="cta-band cta-light">
+        <div className="container">
           <p className="eyebrow">Next step</p>
-          <h2>{CTA.label}</h2>
-          <Link to={CTA.to} className="btn btn-on-dark">{CTA.label}</Link>
+          <h2>{SYSTEMS_CTA.heading}</h2>
+          <Link to={SYSTEMS_CTA.button.to} className="btn btn-primary">{SYSTEMS_CTA.button.label}</Link>
         </div>
       </section>
     </div>
