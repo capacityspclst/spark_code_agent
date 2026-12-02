@@ -60,6 +60,15 @@ export default function AboutPage() {
                   ))}
                 </ul>
                 {Array.isArray(f.bio) ? f.bio.map((p, i) => (<p key={i}>{p}</p>)) : <p>{f.bio}</p>}
+                {f.project && (
+                  <p className="founder-project">
+                    {f.project.text}{' '}
+                    <a href={f.project.link.href} target="_blank" rel="noopener noreferrer">
+                      {f.project.link.label}
+                      <span className="visually-hidden"> (opens in a new tab)</span>
+                    </a>
+                  </p>
+                )}
               </div>
             ))}
           </div>

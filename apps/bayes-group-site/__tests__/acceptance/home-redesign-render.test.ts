@@ -300,11 +300,11 @@ describe('home page redesign rendering', () => {
     const order: Element[] = [
       within(main).getByRole('heading', { level: 1 }),
       within(main).getAllByText('Founder-led, credentialed')[0],
+      within(main).getByRole('heading', { name: NEW_HEADING }),
       within(main).getAllByText('Small and medium-sized businesses')[0],
       within(main).getByRole('heading', { name: 'Systems built to be observed and sustained' }),
       within(main).getAllByText('AI Enablement')[0],
       within(main).getByRole('heading', { name: 'How we work' }),
-      within(main).getByRole('heading', { name: NEW_HEADING }),
       within(main).getByRole('heading', { name: 'Why The Bayes Group' }),
       within(main).getByRole('heading', { name: 'Ready to put AI to work?' }),
     ];
@@ -312,5 +312,33 @@ describe('home page redesign rendering', () => {
     const text = norm(main.textContent);
     expect(text).not.toMatch(/testimonial/i);
     expect(text).not.toContain('What clients say');
+  });
+});
+
+describe('Posterra prominence', () => {
+  test('hero links to the Posterra panel, which follows the credibility strip', () => {
+    renderAt('/');
+    const main = screen.getByRole('main');
+    const h1 = within(main).getByRole('heading', { level: 1 });
+    const link = within(main).getByRole('link', { name: 'Creators of Posterra, the open-source control plane for all AI use' });
+    expect(link.getAttribute('href')).toBe('#posterra');
+    expect(follows(h1, link)).toBe(true);
+    const panel = main.querySelector('#posterra');
+    expect(panel).not.toBeNull();
+    expect(norm(panel!.textContent)).toContain('Posterra');
+    expect(follows(within(main).getAllByText('Founder-led, credentialed')[0], panel!)).toBe(true);
+    expect(follows(panel!, within(main).getAllByText('Small and medium-sized businesses')[0])).toBe(true);
+  });
+
+  test('About founder card names Posterra with a GitHub link', () => {
+    renderAt('/about');
+    const main = screen.getByRole('main');
+    const line = Array.from(main.querySelectorAll('p.founder-project'));
+    expect(line).toHaveLength(1);
+    expect(norm(line[0].textContent)).toContain('Creator of Posterra, the open-source control plane for all AI use.');
+    const a = line[0].querySelector('a')!;
+    expect(a.getAttribute('href')).toBe('https://github.com/capacityspclst/posterra');
+    expect(a.getAttribute('target')).toBe('_blank');
+    expect(a.getAttribute('rel')).toContain('noopener');
   });
 });
