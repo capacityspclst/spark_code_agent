@@ -25,13 +25,16 @@ afterEach(() => cleanup());
 
 const normD = (d: string | null) => (d || '').replace(/[\s,]+/g, ' ').trim();
 
-test('404 page has a canonical link to the site URL plus its path', () => {
+test('404 page has no canonical link and a robots noindex meta tag', () => {
   const doc = new DOMParser().parseFromString(buildPageHtml(TEMPLATE, '/404'), 'text/html');
   const links = Array.from(doc.querySelectorAll('link')).filter((l) =>
     (l.getAttribute('rel') || '').split(/\s+/).includes('canonical'),
   );
-  expect(links).toHaveLength(1);
-  expect(links[0].getAttribute('href')).toBe('https://thebayesgroup.com/404');
+  expect(links).toHaveLength(0);
+  const robots = Array.from(doc.querySelectorAll('meta'))
+    .filter((m) => m.getAttribute('name') === 'robots')
+    .map((m) => m.getAttribute('content') || '');
+  expect(robots).toEqual(['noindex']);
 });
 
 test('favicon.svg contains the bell-curve path from the wordmark, stroked teal', () => {
