@@ -29,7 +29,7 @@ export default function ProductsPage() {
           <p className="muted">The control plane for all AI use</p>
           <p>Most organizations already use AI in dozens of places: sanctioned chatbots, shadow SaaS apps, scripts calling model APIs directly, and agents built by enthusiastic citizen developers. Few can say what it all costs, who owns which agent, or what data it touches.</p>
           <p>Posterra gives people a safe place to build, and gives IT one place to run all of it.</p>
-          <div className="button-group" style={{ display: 'flex', gap: 'var(--space-3)', flexWrap: 'wrap' }}>
+          <div className="button-group">
             <a
               className="btn btn-primary"
               href="https://github.com/capacityspclst/posterra"
