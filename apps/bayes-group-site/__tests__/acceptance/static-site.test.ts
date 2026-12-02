@@ -29,25 +29,13 @@ describe('public files', () => {
     expect(lines).toContain('Sitemap: https://thebayesgroup.com/sitemap.xml');
   });
 
+  // The sitemap is no longer a static public file: the prerender step writes dist/sitemap.xml
+  // (its contents are checked against the build in m-seo-build.test.ts).
   test('sitemap.xml lists the eight pages', () => {
-    const xml = readRootFile('public/sitemap.xml');
-    expect(xml).toMatch(/<urlset[^>]*xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9"/);
-    const locs: string[] = [];
-    const re = /<loc>\s*([^<]+?)\s*<\/loc>/g;
-    let m: RegExpExecArray | null;
-    while ((m = re.exec(xml))) locs.push(m[1]);
-    expect(locs.sort()).toEqual(
-      [
-        'https://thebayesgroup.com/',
-        'https://thebayesgroup.com/services',
-        'https://thebayesgroup.com/products',
-        'https://thebayesgroup.com/systems',
-        'https://thebayesgroup.com/training',
-        'https://thebayesgroup.com/engagements',
-        'https://thebayesgroup.com/about',
-        'https://thebayesgroup.com/contact',
-      ].sort(),
-    );
+    expect(fs.existsSync(path.join(ROOT, 'public', 'sitemap.xml'))).toBe(false);
+    const script = readRootFile('scripts/prerender.mjs');
+    expect(script).toContain('sitemap.xml');
+    expect(script).toContain('https://thebayesgroup.com');
   });
 });
 
