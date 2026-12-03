@@ -202,7 +202,14 @@ function weight(tok: string): { n: number; unit: string } | null {
 }
 
 // ---------- 1. Footer ----------
-const SERVICES_LINKS = ['AI Enablement', 'Training', 'Custom Development', 'Systems engineering', 'Engagements'];
+const SERVICES_LINKS = [
+  'AI Enablement',
+  'Training',
+  'Custom Development',
+  'AI Operations',
+  'Systems engineering',
+  'Engagements',
+];
 const COMPANY_LINKS = ['About', 'Contact'];
 // Links placed in one of the two columns (Products and the new Insights link), each exactly once.
 const PLACED: Array<[string, string]> = [
@@ -264,6 +271,8 @@ describe('footer has exactly three groups', () => {
     if (JSON.stringify(companyOthers) !== JSON.stringify(COMPANY_LINKS)) {
       throw new Error(`Company column links on ${p}: ${JSON.stringify(linkLabels(company))}, expected ${JSON.stringify(COMPANY_LINKS)} (plus Products/Insights)`);
     }
+    const ops = Array.from(services.querySelectorAll('a')).find((a) => norm(a.textContent) === 'AI Operations');
+    expect(ops && ops.getAttribute('href')).toBe('/services#ai-operations');
 
     expect(brand).not.toBe(footer);
     expect(brand.contains(services)).toBe(false);

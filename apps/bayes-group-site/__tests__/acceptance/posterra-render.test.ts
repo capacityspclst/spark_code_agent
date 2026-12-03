@@ -46,6 +46,7 @@ const BUILT_ON = 'Built on Langflow, LiteLLM, Open Policy Agent, Keycloak, OpenT
 const HREF = 'https://github.com/capacityspclst/posterra';
 const ALT = 'Posterra AI ledger: every AI cost charged to a cost center';
 const HEADING = 'Systems we design, build and run';
+const SHOT = '/images/posterra-ai-ledger-2026-12.png';
 const EX: any[] = EXAMPLES as any[];
 
 // ---------- CSS helpers ----------
@@ -173,8 +174,8 @@ function whatWeBuild() {
   }
   const section = regions[0];
   const h3 = within(section).getByRole('heading', { level: 3, name: 'Posterra' });
-  const img = section.querySelector('img[src="/images/posterra-ai-ledger.png"]') as HTMLImageElement | null;
-  if (!img) throw new Error('No <img src="/images/posterra-ai-ledger.png"> in the What we build section');
+  const img = section.querySelector(`img[src="${SHOT}"]`) as HTMLImageElement | null;
+  if (!img) throw new Error(`No <img src="${SHOT}"> in the What we build section`);
   let panel: Element = h3;
   while (
     panel.parentElement &&
@@ -197,7 +198,7 @@ describe('POSTERRA content (src/content/home.ts)', () => {
     expect(p.highlights).toEqual(HIGHLIGHTS);
     expect(p.builtOn).toBe(BUILT_ON);
     expect(p.link).toEqual({ label: 'View Posterra on GitHub', href: HREF });
-    expect(p.image).toEqual({ src: '/images/posterra-ai-ledger.png', width: 1300, height: 1000, alt: ALT });
+    expect(p.image).toEqual({ src: SHOT, width: 1300, height: 813, alt: ALT });
   });
 });
 
@@ -273,16 +274,16 @@ describe('Home What we build section', () => {
   test('screenshot attributes', () => {
     const { img } = whatWeBuild();
     expect(img.getAttribute('width')).toBe('1300');
-    expect(img.getAttribute('height')).toBe('1000');
+    expect(img.getAttribute('height')).toBe('813');
     expect(img.getAttribute('loading')).toBe('lazy');
     expect(img.getAttribute('alt')).toBe(ALT);
   });
 
-  test('screenshot file is unchanged at 1300x1000', () => {
-    const buf = fs.readFileSync(path.join(ROOT, 'public', 'images', 'posterra-ai-ledger.png'));
+  test('screenshot file is present at 1300x813', () => {
+    const buf = fs.readFileSync(path.join(ROOT, 'public', 'images', 'posterra-ai-ledger-2026-12.png'));
     expect(buf.slice(1, 4).toString('ascii')).toBe('PNG');
     expect(buf.readUInt32BE(16)).toBe(1300);
-    expect(buf.readUInt32BE(20)).toBe(1000);
+    expect(buf.readUInt32BE(20)).toBe(813);
   });
 
   test('CSS: panel in card style, image border and radius', () => {
