@@ -7,16 +7,18 @@ import type { IconName } from '../components/Icons';
 import Photo from '../components/Photo';
 import { DataGridMotif } from '../components/Motifs';
 
-const ITEM_ICONS: Record<string, IconName[]> = {
+export const ITEM_ICONS: Record<string, IconName[]> = {
   enablement: ['gauge', 'target', 'compass', 'scale'],
   training: ['users', 'book', 'code', 'doc'],
   'custom-development': ['database', 'agent', 'chart', 'layers', 'network', 'flow'],
+  'ai-operations': ['eye', 'chart', 'shield', 'gauge', 'doc', 'refresh'],
 };
 
-const SECTION_EYEBROWS: Record<string, string> = {
+export const SECTION_EYEBROWS: Record<string, string> = {
   enablement: 'Strategy and roadmap',
   training: 'Capability building',
   'custom-development': 'Engineering and delivery',
+  'ai-operations': 'Run and govern',
 };
 
 const PHOTO_ALTS: Record<string, string> = {
@@ -48,7 +50,7 @@ export default function ServicesPage() {
         <div className="container band-content">
           <p className="eyebrow">What we do</p>
           <h1>Services</h1>
-          <p className="services-intro lead">Three ways we help, from first strategy to production systems.</p>
+          <p className="services-intro lead">Four ways we help, from first strategy and custom systems to running all the AI you already use.</p>
         </div>
       </section>
       {SERVICE_SECTIONS.map((section, idx) => (
@@ -59,12 +61,23 @@ export default function ServicesPage() {
         >
           <div className="container">
             <div className="service-layout">
-              <Photo
-                name={section.photo || section.id}
-                alt={PHOTO_ALTS[section.id]}
-                sizes="(min-width: 1024px) 40vw, 100vw"
-                className="service-photo"
-              />
+              {section.id === 'ai-operations' ? (
+                <img
+                  src="/images/posterra-ai-ledger-2026-12.png"
+                  width="1300"
+                  height="813"
+                  loading="lazy"
+                  alt="An AI spend report with every AI cost charged to a team"
+                  className="service-screenshot"
+                />
+              ) : (
+                <Photo
+                  name={section.photo || section.id}
+                  alt={PHOTO_ALTS[section.id]}
+                  sizes="(min-width: 1024px) 40vw, 100vw"
+                  className="service-photo"
+                />
+              )}
               <div className="service-head">
                 <p className="eyebrow">{SECTION_EYEBROWS[section.id] ?? 'Services'}</p>
                 <h2>{section.title}</h2>

@@ -116,7 +116,7 @@ describe('dist/products/index.html', () => {
 
   test('screenshots are copied to dist/images', () => {
     if (buildError) throw buildError;
-    for (const f of ['posterra-ai-ledger.png', 'posterra-policies.png', 'posterra-savings.png']) {
+    for (const f of ['posterra-ai-ledger-2026-12.png', 'posterra-policies-2026-12.png', 'posterra-savings-2026-12.png']) {
       expect([f, fs.existsSync(path.join(tmp, 'dist', 'images', f))]).toEqual([f, true]);
     }
   });

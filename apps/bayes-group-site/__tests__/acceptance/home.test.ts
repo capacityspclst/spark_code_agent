@@ -4,17 +4,18 @@ describe('home content', () => {
   test('hero', () => {
     expect(HERO.title).toBe('Evidence-driven AI, built for your business.');
     expect(HERO.valueProp).toBe(
-      'We design, build and run AI systems for small and medium-sized businesses, from single agents to multi-system architectures, with enterprise-grade rigor and a senior data scientist leading every engagement.',
+      'We build custom AI systems for small and medium-sized businesses, and we help you see, control and cut the cost of all the AI you already use. A senior data scientist leads every engagement.',
     );
     expect(HERO.primary).toEqual({ label: 'Book a consultation', to: '/contact' });
     expect(HERO.secondary).toEqual({ label: 'See how we build', to: '/systems' });
   });
 
-  test('three pillars link to service sections', () => {
+  test('four pillars link to service sections', () => {
     expect(PILLARS.map((p) => [p.title, p.href])).toEqual([
       ['AI Enablement', '/services#enablement'],
       ['Training', '/services#training'],
       ['Custom Development', '/services#custom-development'],
+      ['AI Operations', '/services#ai-operations'],
     ]);
     for (const p of PILLARS) {
       expect(p.description.trim().length).toBeGreaterThan(0);

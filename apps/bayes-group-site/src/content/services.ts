@@ -67,4 +67,18 @@ export const SERVICE_SECTIONS: ServiceSection[] = [
     ],
     typicalEngagement: '2 to 6 weeks',
   },
+  {
+    id: 'ai-operations',
+    title: 'AI Operations',
+    intro: "See, control and cut what your organization spends on AI. We find every AI tool, agent and API key in use, put an owner and a budget on each, and keep sensitive data out of prompts. We run it on Posterra, our open-source control plane, or on the tools you already have.",
+    items: [
+      { name: 'AI inventory and ownership', description: 'We find every AI tool, agent and API key in use, sanctioned or not, and give each one an owner.' },
+      { name: 'AI spend tracking and chargeback', description: 'One monthly report of every AI cost, from seats and add-ons to API calls and GPUs, charged to the teams that use them.' },
+      { name: 'Data-protection policies', description: 'Rules that block or redact customer data before a model ever sees the prompt.' },
+      { name: 'Cost reduction', description: 'We shadow-test cheaper or local models on real calls and switch only when the answers hold up.' },
+      { name: 'Compliance evidence', description: 'Evidence for the EU AI Act, ISO/IEC 42001 and the NIST AI RMF, drawn from what actually ran.' },
+      { name: 'Setup or ongoing management', description: 'A one-time setup that hands the dashboards and runbooks to your team, or a monthly managed service with a spend review each month.', link: { label: 'See Posterra', to: '/products' } },
+    ],
+    typicalEngagement: '2 to 4 weeks to set up, then optional monthly management',
+  }
 ];

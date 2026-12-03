@@ -123,7 +123,12 @@ export default function HomePage() {
                 {POSTERRA.link.label}
                 <span className="visually-hidden"> (opens in a new tab)</span>
               </a>
-              <Link to="/products" className="text-link">More about Posterra</Link>
+              <div className="posterra-links">
+                <Link to="/products" className="text-link">More about Posterra</Link>
+                <Link to="/services#ai-operations" className="text-link">
+                  Have us run it for you <ArrowIcon />
+                </Link>
+              </div>
             </div>
             <img
               src={POSTERRA.image.src}
@@ -203,19 +208,30 @@ export default function HomePage() {
       <section className="section section-surface" aria-label="What we do">
         <div className="container">
           <p className="eyebrow">What we do</p>
-          <h2>Three ways we help</h2>
+          <h2>Four ways we help</h2>
           <div className="pillars">
             {PILLARS.map((p, i) => (
               <div key={p.title} className="card pillar-card">
-                <Photo name={PILLAR_PHOTOS[i]} alt={PILLAR_ALTS[i]} sizes="(min-width: 1024px) 33vw, 100vw" className="strip-photo" />
-                <div className="pillar-body">
-                  <PillarIcon kind={i} />
-                  <h3 className="pillar-title">{p.title}</h3>
-                  <p>{p.description}</p>
-                  <Link to={p.href} className="text-link">
-                    Learn more<span className="visually-hidden"> about {p.title}</span> <ArrowIcon />
-                  </Link>
-                </div>
+                {PILLAR_PHOTOS[i] ? (
+                  <Photo name={PILLAR_PHOTOS[i]} alt={PILLAR_ALTS[i]} sizes="(min-width: 1024px) 50vw, 100vw" className="strip-photo" />
+                ) : (
+                  <div className="strip-photo">
+                    <img
+                      src="/images/posterra-ai-ledger-2026-12.png"
+                      width="1300"
+                      height="813"
+                      loading="lazy"
+                      alt="An AI spend report with every AI cost charged to a team"
+                      className="pillar-strip-screenshot"
+                    />
+                  </div>
+                )}
+                <PillarIcon kind={i} />
+                <h3 className="pillar-title">{p.title}</h3>
+                <p>{p.description}</p>
+                <Link to={p.href} className="text-link">
+                  Learn more<span className="visually-hidden"> about {p.title}</span> <ArrowIcon />
+                </Link>
               </div>
             ))}
           </div>

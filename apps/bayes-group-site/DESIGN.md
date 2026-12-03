@@ -1,157 +1,138 @@
 # DESIGN.md: The Bayes Group marketing site (prerendered static)
 
-> **Scope of the current change: SEO, link sharing and an Insights section.**
-> - New page titles and descriptions (below). Page h1s do not change.
-> - A location line, "Based in Milwaukee, Wisconsin. Working with clients across the US.", appears in two places:
->   - the footer, under the tagline;
->   - the Contact page, under the contact details.
-> - New head tags on every prerendered page: og:image, Twitter card, og:type, icons and theme-color.
-> - One JSON-LD `@graph` per page. 404 gets `noindex` and no canonical. `sitemap.xml` is generated at build. Images and icons get cache headers.
-> - Home **Learn more** links get visually hidden card names.
-> - New **Insights** section:
->   - `/insights` and three article pages at `/insights/<slug>`;
->   - an **Insights** menu item after Engagements;
->   - a Home "Latest insights" section.
-> - The desktop nav breakpoint moves from 1200px to **1280px**.
-> - Posterra live demo link: a primary button **Try the live demo** (`btn btn-primary`, `POSTERRA_DEMO_URL` = https://demo.thebayesgroup.com/ in `src/content/products.ts`) sits directly before **View Posterra on GitHub** on the Home Posterra panel and on the Products page. It opens in a new tab (`target="_blank" rel="noopener noreferrer"`, with the visually hidden text " (opens in a new tab)") and wraps cleanly on a 390px phone.
-> - The firm voice is "we". The founder's employers are never named. The firm is based in Milwaukee, Wisconsin.
->
-> Layout, tokens, photos and all other copy stay as they are.
+> **Scope of the current change: a fourth service, AI Operations, and current Posterra screenshots.**
+> - **Services page:**
+>   - New lead: "Four ways we help, from first strategy and custom systems to running all the AI you already use."
+>   - New fourth section `id="ai-operations"` with the eyebrow "Run and govern", six items and an AI spend report screenshot where the other sections show a photo.
+> - **Home page:**
+>   - New hero value prop.
+>   - "Four ways we help" with a fourth pillar, **AI Operations**, in a 2 × 2 grid.
+>   - A second text link, **Have us run it for you**, in the Posterra panel.
+> - **Products page:** a text link **Have us run it for you** below the Posterra intro button row.
+> - **Contact form:** new topic "AI Operations".
+> - **Footer:** new link **AI Operations** and a new footer line.
+> - **Insights:** the last paragraph of "where-does-your-ai-money-go" is replaced.
+> - **Search metadata:** new `/` and `/services` descriptions. `knowsAbout` gains "AI operations" and "AI cost management".
+> - **Screenshots:**
+>   - Every Posterra screenshot now uses `posterra-ai-ledger-2026-12.png`, `posterra-policies-2026-12.png` and `posterra-savings-2026-12.png`. Each is 1300 × 813 and has `width="1300" height="813"`.
+>   - The three older Posterra screenshot files are deleted and referenced nowhere.
+> - **New accessible name:** "Learn more about AI Operations".
+> - **Unchanged:** the firm voice is "we", and the founder's employers are never named. Layout, tokens, photos, titles, header behavior, the sitemap, the page list and all other copy stay as they are.
 
 ## Users and goal
-**Users:** owners, operations leaders and technical managers at small and medium-sized businesses (first), plus enterprise leaders. They arrive from search, referrals or shared links (now with a rich preview card), often on a phone, and they distrust AI hype. Insights readers arrive from search with a concrete problem: ROI, AI spend, or an AI policy.
+**Users:** owners, operations leaders and technical managers at small and medium-sized businesses (first), plus enterprise leaders. They arrive from search, referrals or shared links, often on a phone, and they distrust AI hype. A growing group already pays for many AI tools and wants that spend under control.
 
-**The one job:** see within a minute that a credentialed, senior data scientist builds specific, measurable AI at the right size for them, then book a consultation.
+**The one job:** see within a minute two things, then book a consultation:
+- a senior data scientist builds specific, measurable AI;
+- we can also see, control and cut what they already spend on AI, once or every month.
 
 **Success feels like:**
 - "They have built this before, and here is the code."
-- "This article answered my question in plain words, and these people can help me do it."
+- "They can tell me where my AI money goes and run it for me."
 
 ## Primary flow
-1. Land on Home (`/`). The hero shows the h1, the value proposition, **Book a consultation** and **See how we build**.
-2. Press **Book a consultation** (hero, header, Menu panel or any CTA band). This opens `/contact`, scrolls to the top and focuses `<main>`.
-3. Fill in **Name**, **Email** and **Message**. The other fields are optional.
-4. Press **Send message**. The mailto link opens, the form clears, and the green success banner shows (unchanged).
+1. **Land on Home (`/`).** The hero shows the h1, the value prop, **Book a consultation** and **See how we build**.
+2. **Press Book a consultation** (in the hero, header, Menu panel or any CTA band). This opens `/contact`, scrolls to the top and focuses `<main>`.
+3. **Fill in Name, Email and Message.** The topic select (now including "AI Operations") is optional.
+4. **Press Send message.** The mailto link opens with the topic in the subject and body, the form clears, and the green success banner shows.
 
 **Secondary paths**
-- Header **Insights** → `/insights` → an article title → article → **Book a consultation** (CTA band) → `/contact`.
-- Home "Latest insights" → an article card title → article.
-- Home "Latest insights" → **All insights** → `/insights`.
-- Article → **More insights** link → another article.
-- Article breadcrumb **Insights** → `/insights`.
-- Inline article links **book a consultation** → `/contact`, and **Posterra** → `/products`.
-- Existing paths are unchanged: Products, Systems, Engagements.
+- **From Home to the new section:** Home pillar **Learn more** (AI Operations) → `/services#ai-operations`, scrolled to the section → **Book a consultation**.
+- **Have us run it for you:** this link on the Home Posterra panel or the Products page → `/services#ai-operations`.
+- **Footer:** **AI Operations** → `/services#ai-operations`.
+- **Within the AI Operations section:** the item link **See Posterra** → `/products`.
+- **Insights article:** inline links **Posterra**, **AI Operations** and **book a consultation**.
+- **Existing paths are unchanged:** Insights, Products, Systems and Engagements.
 
-The header (all eight links, or the Menu button below 1280px), the CTA and the footer are on every page, so no page is a dead end.
+The header (eight links, or the Menu button below 1280px), the CTA and the footer are on every page, so no page is a dead end.
 
 ## Screens and states
-**Static site**
-- There is no loading state or spinner. React hydrates the prerendered HTML.
-- Long words wrap with `overflow-wrap:anywhere`. Images reserve their space.
+**Static site.** There is no loading spinner: React hydrates the prerendered HTML. Long words wrap with `overflow-wrap:anywhere`, and images reserve their space through their width and height attributes.
 
-**Pages**
+**Pages (unchanged)**
 - `/`, `/services`, `/products`, `/systems`, `/training`, `/engagements`, `/about`, `/contact`.
-- `/insights` and `/insights/measure-ai-roi-before-you-build`, `/insights/where-does-your-ai-money-go`, `/insights/ai-use-policy-small-business`.
+- `/insights` and its three articles.
 - `404.html`.
-- Generated files: `sitemap.xml` (12 URLs) and `robots.txt` (unchanged).
+- `sitemap.xml` (12 URLs) and `robots.txt`.
 
-**Navigation**
-- The Menu panel lists all eight links plus **Book a consultation**.
-- **Insights** has `aria-current="page"` on `/insights` and on every article page.
+**Services page (`/services`)**
+1. **Page band:** the lead is exactly "Four ways we help, from first strategy and custom systems to running all the AI you already use."
+2. **Sections, in order:** AI Enablement, Training, Custom Development, **AI Operations**.
+3. **The AI Operations section** has the same markup as the others:
+   - eyebrow "Run and govern";
+   - h2 "AI Operations";
+   - the intro;
+   - typical engagement "2 to 4 weeks to set up, then optional monthly management";
+   - the item list with line icons eye, chart, shield, gauge, doc and refresh;
+   - the last item ends with the text link **See Posterra** (to `/products`).
+4. **Screenshot:** in the photo position and column, an `<img class="service-screenshot">` with:
+   - `src="/images/posterra-ai-ledger-2026-12.png"`, `width="1300" height="813"`, `loading="lazy"`;
+   - alt "An AI spend report with every AI cost charged to a team".
+5. **Anchor:** `/services#ai-operations` scrolls the section heading below the sticky header (existing `scroll-margin-top`).
 
-**Insights page (`/insights`)**
-1. Page band [navy], the same markup as About and Contact:
-   - eyebrow "INSIGHTS";
-   - h1 "Insights";
-   - lead "Practical, evidence-driven thinking on putting AI to work."
-2. Article list [pale `#F2F7F7`]: one white card per article, in ARTICLES order. Each card has:
-   - the date, e.g. "December 2, 2026";
-   - an h2 title linking to the article;
-   - the description;
-   - "N min read".
-3. Shared `CtaBand` [navy-deep], identical to the Systems page.
+**Home page (`/`)**
+- **Hero value prop:** the new text. The title, the buttons and the Posterra hero link are unchanged.
+- **Pillars:**
+  - h2 "Four ways we help";
+  - four cards; the fourth is AI Operations, with the screenshot strip, the gauge icon tile and **Learn more**.
+- **Posterra panel:**
+  - the screenshot is `posterra-ai-ledger-2026-12.png` (1300 × 813, same alt);
+  - the buttons are unchanged;
+  - after **More about Posterra** comes **Have us run it for you**.
 
-**Article page (`/insights/<slug>`), on a white section**
-1. Breadcrumb: "Home / Insights / <title>".
-2. h1 title.
-3. Byline: "By John Platais · December 2, 2026 · N min read".
-4. Body blocks (h2, p, ul), with inline links rendered as `<Link>`. No `[` or `](` ever shows.
-5. "More insights" h2 with links to the other two articles.
-6. `CtaBand`.
+**Products page**
+- The intro screenshot and the two gallery figures use the 2026-12 files, with the same alts and captions.
+- **Have us run it for you** sits below the button row.
 
-**Home section "Latest insights"**
-- Placed directly before Home's closing CTA band ("Ready to put AI to work?").
-- Contents: eyebrow "INSIGHTS", h2 "Latest insights", the same three cards (titles as h3), then the text link **All insights**.
+**Home Posterra panel (the "What we build" section)**
+- The "What we build" section holds the Posterra panel: tag, name, subtitle, description, four highlights, the Built on line in the mono font, the two buttons and the text links, with the screenshot beside the text at 1024px and up.
+- The About page keeps its "Leadership" eyebrow above Founder.
 
 **Edge states**
-- Long titles wrap on cards, in the breadcrumb and in the h1. The breadcrumb's last item wraps; it is never truncated.
-- Many articles: the grid adds rows; card footers stay aligned with `margin-top:auto`.
-- Unknown slug: shows the existing Not found page (h1 "Page not found", **Back to home**, **View services**). The document title is the 404 title.
+- Long item names wrap.
+- The pillar card copy differs in length; cards in a row stay equal height, and **Learn more** is pinned to the bottom with `margin-top:auto`.
+- A screenshot that fails to load keeps its 1300:813 box and border, and its alt text shows.
+- Unknown slugs show the existing Not found page.
 
-**Location line**
-- Footer: a muted `<p>` under the tagline.
-- Contact: a muted `<p>` under the contact details.
-
-**Contact form states:** unchanged:
-- "Please enter your name."
-- "Please enter a valid email address."
-- "Please enter a message."
-
-Focus moves to the first invalid field, and the submit button is never disabled.
-
-**Products, Systems and the other pages:** as now.
+**Contact form states (unchanged)**
+- Error messages: "Please enter your name.", "Please enter a valid email address.", "Please enter a message."
+- Focus moves to the first invalid field.
+- The submit button is never disabled.
 
 ## Layout
 **Global (as now)**
-- Container max-width 1200px. Side padding 24px (phone) / 40px (≥1024px).
-- `html, body { overflow-x:hidden }`. Grid children get `min-width:0`.
-- Section padding 64px (phone) / 96px (desktop).
-- Breakpoints: <768 phone, 768–1023 tablet, ≥1024 desktop, **≥1280 desktop nav**.
+- Container max-width 1200px.
+- Side padding 24px on phones, 40px from 1024px.
+- Section padding 64px on phones, 96px from 1024px.
+- `html, body { overflow-x:hidden }`, and grid children get `min-width:0`.
+- Breakpoints: below 768 is phone, 768–1023 is tablet, 1024 and up is desktop, and the desktop nav starts at 1280.
+- **Header:** unchanged. It is one row with `flex-wrap:nowrap`, and nothing wraps or clips from 1200px to 1440px.
 
-**Header:** one row, `flex-wrap:nowrap`.
-- Below 1280px: logo, **Book a consultation** (≥768px) and **Menu**.
-- ≥1280px: logo, eight links and the button.
-  - Links use `white-space:nowrap` and keep their font size.
-  - The nav gap drops from 24px to 20px (16px if the measurement at 1280px still overflows).
-  - The Menu button hides at the same width.
-- From 1280px to 1440px nothing wraps, overlaps or is clipped.
+**Pillar grid (changed)**
+- `display:grid; gap:24px; align-items:stretch`.
+- One column below 768px.
+- `repeat(2, minmax(0,1fr))` from 768px, and the same 2 × 2 grid at 1024px and up, with a 32px gap. The three-column rule is removed.
+- Cards use `display:flex; flex-direction:column`, so every card in a row is the same width and height.
+- At 1280px the grid is two cards per row, each about 568px wide. It is not a stretched phone column.
 
-**Article card grid**
-- `display:grid; gap:24px`.
-- One column on phones. `repeat(3, minmax(0,1fr))`, gap 32px, from 1024px. Tablet stays one column.
-- Cards stretch to equal height.
-- Card padding is 24px (phone) / 32px (≥768px), using `display:flex; flex-direction:column`. The stack inside the card:
-  - date;
-  - 8px gap, title;
-  - 12px gap, description;
-  - 24px gap, "N min read", pushed to the bottom with `margin-top:auto`.
+**Pillar strip**
+- The strip keeps its existing height and crop (`object-fit:cover`).
+- `.pillar-strip-screenshot { object-position:left top; }`.
 
-**Insights page**
-- Page band as About.
-- List section padding 64/96px.
+**Services AI Operations section**
+- The same two-column grid as the other sections: text in one column, the screenshot in the photo column. It stacks on phones with the screenshot in the photo's position.
+- `.service-screenshot { display:block; width:100%; height:auto; border:1px solid var(--color-hairline); border-radius:var(--radius-md); }`.
 
-**Home "Latest insights"**
-- White section with a 1px hairline top border.
-- Eyebrow 12px above the h2; the h2 sits 48px above the grid.
-- **All insights** sits 32px below the grid: left-aligned on phones, right-aligned from 1024px.
-
-**Article page**
-- Section padding-top 48px (phone) / 64px (desktop), padding-bottom 64/96px.
-- One column, `max-width:720px; margin-inline:auto`. It holds the breadcrumb, h1, byline, body and More insights, so their left edges align.
-- Vertical rhythm:
-  - breadcrumb, then 24px, h1, then 16px, byline, then 48px, body;
-  - body h2 margin 48px top, 16px bottom;
-  - p margin-bottom 24px;
-  - ul padding-left 24px, items 8px apart, 24px below the list.
-- More insights: 64px margin-top, 48px padding-top, 1px hairline top border.
-- At 1280px the column is centered in the container: 720px of text, never stretched.
+**Text links "Have us run it for you"**
+- **Home Posterra panel:** placed inline after **More about Posterra**. The two links sit in a flex-wrap row with a 24px gap and wrap onto two lines at 390px.
+- **Products page:** 24px below the button row.
 
 Nothing scrolls sideways at 390px.
 
 ## Design tokens
-**Approach:** plain CSS. Tokens live in `src/styles/theme.css` (mirrored in `src/theme/tokens.ts`). Component classes live in `global.css`.
+**Approach:** plain CSS. Tokens live in `src/styles/theme.css` (mirrored in `src/theme/tokens.ts`), and component classes live in `global.css`.
 - System fonts only. No dark theme. No new tokens.
-- No `style=` attributes and no inline scripts, except the single build-written `<script type="application/ld+json">` data block.
+- No `style=` attributes and no inline scripts, except the build-written JSON-LD data block.
 
 ```css
 :root {
@@ -174,56 +155,51 @@ Nothing scrolls sideways at 390px.
   --shadow-card-hover:0 2px 4px rgba(11,31,58,.08),0 16px 32px rgba(11,31,58,.12);
   --focus-ring:3px solid var(--color-accent-strong); --header-h:72px;
 }
-.visually-hidden { position:absolute; width:1px; height:1px; margin:-1px; padding:0;
-  overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0; }
 ```
 
-**Type scale at ≥1024px**
-- hero 64/70, h1 48/56, h2 42/50, h3 22/30 (serif 600).
-- lead 21, body 18 (line-height 1.6), small 15.
+**Type scale at 1024px and up**
+- Hero 64/70, h1 48/56, h2 42/50, h3 22/30 (serif 600).
+- Lead 21, body 18 (line-height 1.6), small 15.
 
-**New uses of the scale**
-- Card title (h2 or h3): 22/30 serif 600.
-- Article body h2 and the "More insights" h2: `.article-body h2` 28/36 serif 600 on all sizes.
-- Article p and li: `--text-body` with line-height 1.6 (18px desktop, 17px phone).
-- Date, byline, breadcrumb and "N min read": `--text-small`, muted.
+**Theme color:** `#0B1F3A`.
 
-**Theme color meta:** `#0B1F3A`.
+The screenshot border (`#E3E8EF`) is decorative, not a UI part. The image carries its own alt text.
 
 **Contrast pairs**
 
 | foreground hex | background hex | use | size (normal, large or ui) |
 |---|---|---|---|
-| #0B1F3A | #FFFFFF | headings, nav links, card titles (article card title links), article h1 and h2, More insights h2 | normal |
-| #0B1F3A | #F2F7F7 | headings on pale | normal |
-| #2B3645 | #FFFFFF | body, input text, card descriptions, article paragraphs and list items | normal |
-| #2B3645 | #F2F7F7 | body on pale | normal |
-| #556275 | #FFFFFF | muted text, placeholder, Required tag, card date, N min read, byline, breadcrumb separators and current title, Contact location line | normal |
-| #556275 | #F2F7F7 | muted on pale, Built on mono line | normal |
+| #0B1F3A | #FFFFFF | headings, nav links, card titles, pillar titles incl. AI Operations | normal |
+| #0B1F3A | #F2F7F7 | headings on pale, AI Operations h2 and item names on pale | normal |
+| #2B3645 | #FFFFFF | body, input text, pillar descriptions, service items, topic select text | normal |
+| #2B3645 | #F2F7F7 | body on pale, service intro and items on pale | normal |
+| #556275 | #FFFFFF | muted text, placeholder, Required tag, typical engagement, dates, byline | normal |
+| #556275 | #F2F7F7 | muted on pale, typical engagement on pale | normal |
 | #556275 | #E6EBF1 | disabled button text | normal |
-| #17696A | #FFFFFF | links, eyebrows (INSIGHTS on Home), secondary button label and border, breadcrumb links, article inline links, More insights links, All insights, card title hover | normal |
-| #115455 | #FFFFFF | link hover in article and breadcrumb | normal |
-| #17696A | #F2F7F7 | links and eyebrows on pale | normal |
-| #17696A | #FFFFFF | check icons, focus ring, focused input border, nav current underline, All insights arrow icon | ui |
-| #17696A | #E6F2F2 | Open source tag, icon tiles, secondary button hover | normal |
+| #17696A | #FFFFFF | links, eyebrows ("Run and govern"), Learn more, Have us run it for you, See Posterra, secondary button label | normal |
+| #115455 | #FFFFFF | link hover | normal |
+| #17696A | #F2F7F7 | links and eyebrows on pale, Have us run it for you on pale | normal |
+| #115455 | #F2F7F7 | link hover on pale | normal |
+| #17696A | #FFFFFF | check icons, arrow icons, focus ring, focused input border, nav current underline | ui |
+| #17696A | #E6F2F2 | icon tiles incl. gauge, eye, chart, shield, doc, refresh; Open source tag; secondary hover | normal |
 | #FFFFFF | #17696A | primary button label, step numerals | normal |
 | #FFFFFF | #115455 | primary button label hover | normal |
 | #1F8A8A | #FFFFFF | diagram arrows, step line | ui |
 | #1F8A8A | #F2F7F7 | diagram arrows on pale | ui |
 | #1F8A8A | #0B1F3A | diagram arrows on navy | ui |
-| #7A8699 | #FFFFFF | form control and filter borders | ui |
+| #7A8699 | #FFFFFF | form control and filter borders, topic select border | ui |
 | #17696A | #F2F7F7 | focus ring on pale | ui |
-| #FFFFFF | #0B1F3A | page-band h1 (Insights), navy body, selected filter | normal |
+| #FFFFFF | #0B1F3A | page-band h1, navy body, selected filter | normal |
 | #FFFFFF | #071528 | CTA band, footer text | normal |
 | #FFFFFF | #102A4C | dark diagram labels, deliverable cards | normal |
 | #FFFFFF | #304158 | hero h1 over photo | large |
 | #B8C4D6 | #304158 | hero value prop over photo | normal |
 | #5FC4C4 | #304158 | hero eyebrow over photo | normal |
-| #B8C4D6 | #0B1F3A | page-band lead (Insights lead) | normal |
-| #B8C4D6 | #071528 | footer tagline, footer location line, copyright | normal |
+| #B8C4D6 | #0B1F3A | page-band lead (Services lead) | normal |
+| #B8C4D6 | #071528 | footer line, location line, copyright | normal |
 | #B8C4D6 | #102A4C | capability descriptions | normal |
-| #5FC4C4 | #0B1F3A | page-band eyebrow INSIGHTS and PRODUCTS, links on navy | normal |
-| #5FC4C4 | #071528 | footer headings, footer links (incl. Insights) | normal |
+| #5FC4C4 | #0B1F3A | page-band eyebrow, links on navy | normal |
+| #5FC4C4 | #071528 | footer headings, footer links incl. AI Operations | normal |
 | #5FC4C4 | #102A4C | dark diagram group labels | normal |
 | #5FC4C4 | #0B1F3A | focus ring on navy | ui |
 | #5FC4C4 | #071528 | focus ring in CTA band and footer | ui |
@@ -235,96 +211,107 @@ Nothing scrolls sideways at 390px.
 
 ## Components
 **General**
-- Touch targets are at least 44×44px.
+- Touch targets are at least 44 × 44px.
 - Focus-visible uses `--focus-ring` with a 2px offset (`#5FC4C4` on navy).
 - Transitions are 200ms ease-out.
 
-**Buttons, header, page band, form, footer, CtaBand, Products components:** as now.
+**Unchanged:** buttons, header, page band, form, footer, CtaBand, ArticleCard and the Products components.
 
-**ArticleCard** (`.card .article-card`)
-- Existing card style: white, 1px `#E3E8EF` border, radius 12px, `--shadow-card`.
-- Contents:
-  - `<time dateTime="2026-12-02">` date;
-  - the title heading (prop `level`: h2 on `/insights`, h3 on Home) wrapping a `<Link>`;
-  - `<p>` description;
-  - `<p>` "N min read".
-- Title link states:
-  - default navy, no underline;
-  - hover: `#17696A`, underlined, and the card gets `--shadow-card-hover`;
-  - focus-visible: focus ring on the link;
+**Pillar card (`.card .pillar-card`), four instances**
+- **Contents:** the strip image, the icon tile, an h3 title, the description, and **Learn more** with `<span class="visually-hidden"> about {title}</span>` and an arrow icon.
+- **States:**
+  - hover: `--shadow-card-hover`, link color `#115455`;
+  - focus-visible: ring on the link;
   - active: `#115455`.
-- The link's hit area is padded to at least 44px tall.
 - No disabled or loading state.
+- **The AI Operations card:**
+  - strip `img.pillar-strip-screenshot` with `width="1300" height="813"`;
+  - the gauge icon (24 × 24 stroke, `aria-hidden`) in a 48px `#E6F2F2` tile with `--radius-md`.
 
-**Text link (All insights, More insights items, breadcrumb links, article inline links)**
-- `#17696A`, underlined, hover `#115455`, focus-visible ring.
-- Inline-flex, min-height 44px; inline body links rely on line-height 1.6.
-- **All insights** has a trailing 16px arrow icon (`aria-hidden`).
+**Service section (shared)**
+- Contents: eyebrow, h2, intro, typical engagement, and an item list with an icon tile per item.
+- An optional item `link` renders as a `<Link>` text link.
 
-**Breadcrumb**
-- `<nav aria-label="Breadcrumb"><ol>` inline flex-wrap, 8px gap. The `/` separators are `aria-hidden`.
-- The last item is a span with `aria-current="page"`.
+**Service screenshot (`.service-screenshot`)**
+- A static image with a 1px hairline border and a 12px radius.
+- No interactive states.
 
-**Byline:** `<p class="byline">`, muted small, with U+00B7 separators.
+**Text link (`.text-link`), used for Have us run it for you, See Posterra, More about Posterra and All insights**
+- `#17696A`, underlined, inline-flex, min-height 44px.
+- A trailing 16px arrow icon (`aria-hidden`).
+- Hover `#115455`; focus-visible ring; active `#115455`.
 
-**ArticleBody:** renders h2, p and ul blocks, and splits `[words](path)` into `<Link>`. No `dangerouslySetInnerHTML`.
-
-**More insights:** `<ul>` with no bullets, items 16px apart. Each item is the title link followed by the muted date on the next line.
-
-**Pillar "Learn more" link:** visible "Learn more", plus `<span className="visually-hidden"> about {title}</span>`.
+**Icons:** line icons named eye, chart, shield, gauge, doc and refresh exist in `Icons.tsx`. Each uses a 24 × 24 viewBox, stroke `currentColor` at 1.75, and `aria-hidden="true"`.
 
 ## Accessibility
-- **Landmarks:** skip link, `<header>`, `<nav aria-label="Main">`, `<main id="main" tabIndex=-1>`, `<footer>`. The breadcrumb is a second `<nav aria-label="Breadcrumb">`.
-- **Headings (one h1 per page, nothing skipped)**
-  - `/insights`: h1 "Insights", an h2 per card title, the CTA band h2.
-  - Article: h1 title, body h2s, h2 "More insights", the CTA band h2.
-  - Home: h2 "Latest insights" with h3 card titles, then the CTA band h2.
-- **Accessible names:** "Learn more about AI Enablement", "Learn more about Training", "Learn more about Custom Development".
-- **Current page:** the current nav item has `aria-current="page"` and an underline, so it does not rely on color alone. Body links are underlined.
-- **Dates:** in `<time>` elements.
-- **Icons:** `aria-hidden`.
-- **Keyboard:** tab order follows the visual order. The Menu button is a `<button aria-expanded>` and Escape closes it.
-- **Motion:** `prefers-reduced-motion` removes transitions and transforms.
-- **Language:** `<html lang="en">`.
-- **Banned words:** "example", "examples" and "illustrative" must not appear in UI copy, aria-labels, alt text, titles or meta descriptions. Exempt: the article bodies, copied verbatim from the task.
+**Landmarks:** a skip link, `<header>`, `<nav aria-label="Main">`, `<main id="main" tabIndex=-1>` and `<footer>`.
+
+**Headings:** one h1 per page, with nothing skipped.
+- `/services`: the h1, then four section h2s (the last is "AI Operations"), then the CTA band h2.
+- Home: the h2 "Four ways we help", with four h3 pillar titles.
+
+**Accessible names**
+- "Learn more about AI Enablement", "Learn more about Training", "Learn more about Custom Development", "Learn more about AI Operations".
+- The two **Have us run it for you** links share a name and a destination, which is allowed.
+
+**Alt text**
+- AI Operations screenshot and pillar strip: "An AI spend report with every AI cost charged to a team".
+- Products and Home Posterra images: their alts are unchanged.
+
+**Icons:** all `aria-hidden`. Every meaning is carried by text.
+
+**Keyboard:** tab order follows visual order. The `#ai-operations` anchor moves focus and scroll to the section.
+
+**Motion:** `prefers-reduced-motion` removes transitions and smooth scrolling.
+
+**Color:** body links are underlined, and the current nav item has an underline. Nothing relies on color alone.
+
+**Banned words:** "example", "examples" and "illustrative" must not appear in UI copy, alt text, titles or descriptions. The article bodies are exempt.
 
 ## Content and microcopy
-**Menu:** Services, Products, Systems, Training, Engagements, Insights, About, Contact; button **Book a consultation**. The footer uses the same order.
+**Home**
+- **Hero value prop:** "We build custom AI systems for small and medium-sized businesses, and we help you see, control and cut the cost of all the AI you already use. A senior data scientist leads every engagement."
+- **Pillars heading:** "Four ways we help".
+- **Fourth pillar:**
+  - title "AI Operations";
+  - description "We help you see, control and cut what you spend on AI: one inventory of every tool and agent, one monthly bill charged to teams, and policies that keep customer data out of prompts. Set up once, or run by us every month.";
+  - link **Learn more**.
 
-**Location line:** "Based in Milwaukee, Wisconsin. Working with clients across the US."
+**Text links**
+- **Have us run it for you** → `/services#ai-operations`, on the Home Posterra panel and the Products page.
+- **See Posterra** → `/products`.
 
-**Insights copy**
-- Page band: eyebrow "INSIGHTS", h1 "Insights", lead "Practical, evidence-driven thinking on putting AI to work."
-- Home section: eyebrow "INSIGHTS", h2 "Latest insights", link **All insights**.
-- Card: "December 2, 2026", the title, the description, "N min read".
-- Article: breadcrumb "Home / Insights / <title>", byline "By John Platais · December 2, 2026 · N min read", h2 "More insights".
-- Article texts: exactly as in the task, stored in `src/content/insights.ts`.
-- Reading time: `ceil(words/220)`.
+**AI Operations section**
+- Eyebrow "Run and govern"; title "AI Operations".
+- Typical engagement: "2 to 4 weeks to set up, then optional monthly management".
+- Intro: "See, control and cut what your organization spends on AI. We find every AI tool, agent and API key in use, put an owner and a budget on each, and keep sensitive data out of prompts. We run it on Posterra, our open-source control plane, or on the tools you already have."
+- Items, in this order:
 
-**Titles (description unchanged unless given)**
+| Item | Description |
+|---|---|
+| AI inventory and ownership | "We find every AI tool, agent and API key in use, sanctioned or not, and give each one an owner." |
+| AI spend tracking and chargeback | "One monthly report of every AI cost, from seats and add-ons to API calls and GPUs, charged to the teams that use them." |
+| Data-protection policies | "Rules that block or redact customer data before a model ever sees the prompt." |
+| Cost reduction | "We shadow-test cheaper or local models on real calls and switch only when the answers hold up." |
+| Compliance evidence | "Evidence for the EU AI Act, ISO/IEC 42001 and the NIST AI RMF, drawn from what actually ran." |
+| Setup or ongoing management | "A one-time setup that hands the dashboards and runbooks to your team, or a monthly managed service with a spend review each month." |
+
+**Contact topics:** AI Enablement, Training, Custom Development, AI Operations, Not sure yet.
+
+**Footer**
+- Services links: AI Enablement, Training, Custom Development, AI Operations.
+- Footer line: "AI enablement, training, custom development and AI operations."
+
+**Insights:** the last paragraph of "where-does-your-ai-money-go" is exactly the text given in the task, with the links [Posterra](/products), [AI Operations](/services#ai-operations) and [book a consultation](/contact). All other article text is unchanged.
+
+**Search metadata:** titles are unchanged. Descriptions apply to the meta description, og:description and twitter:description.
+
 | Page | Title | Description |
 |---|---|---|
-| `/` | "Milwaukee AI Consulting & Custom AI Development \| The Bayes Group" | "Evidence-driven AI consulting, training and custom development for businesses in Milwaukee and across the US, led by a credentialed data scientist." |
-| `/services` | "AI Consulting Services \| The Bayes Group" | unchanged |
-| `/systems` | "Agentic AI Systems Engineering \| The Bayes Group" | unchanged |
-| `/training` | "AI Training for Executives and Teams \| The Bayes Group" | unchanged |
-| `/engagements` | "AI Consulting Engagements for SMBs and Enterprise \| The Bayes Group" | unchanged |
-| `/about` | "About The Bayes Group \| Milwaukee AI Consultancy" | "Meet the founder of The Bayes Group, an AI consultancy based in Milwaukee, Wisconsin, and the values that guide our work." |
-| `/contact` | "Contact The Bayes Group \| Book an AI Consultation" | "Book a consultation with The Bayes Group in Milwaukee, Wisconsin, or remotely, and get a reply within one business day." |
-| `/products` | "Posterra: Open-Source AI Control Plane \| The Bayes Group" | unchanged |
-| `/insights` | "AI Insights for Business Leaders \| The Bayes Group" | "Practical, evidence-driven articles on putting AI to work: measuring ROI, controlling AI spend and writing an AI policy your team will follow." |
-| Article | "<article title> \| The Bayes Group" | the article description |
-| 404 | unchanged | unchanged |
+| `/` | "Milwaukee AI Consulting & Custom AI Development \| The Bayes Group" | "AI consulting, custom development and AI operations in Milwaukee and across the US: we build AI systems and help you track, govern and cut AI spend." |
+| `/services` | "AI Consulting Services \| The Bayes Group" | "AI enablement, team training, custom AI development and AI operations that deliver measurable results for your business." |
+| all others | unchanged | unchanged |
 
-**Head tags on every prerendered page**
-- og:image `https://thebayesgroup.com/images/og-card.png` (1200×630), og:image:alt "The Bayes Group: evidence-driven AI, built for your business".
-- twitter:card `summary_large_image`. twitter:title, twitter:description and twitter:image mirror the og values.
-- og:type `article` on articles, `website` elsewhere.
-- Icons: favicon.svg, favicon.ico (48x48) and apple-touch-icon.png.
-- theme-color `#0B1F3A`.
-- 404: `<meta name="robots" content="noindex">` and no canonical.
+The JSON-LD Organization/ProfessionalService description uses the `/` description. `knowsAbout` ends with "AI operations" and "AI cost management".
 
-**Everything else** (Products, Systems, About, Contact form and all other copy) is unchanged. In particular:
-- The Home page keeps its Posterra panel (tag "Open source", name "Posterra", highlights, GitHub button, **More about Posterra** link and screenshot) in the "What we build" section.
-- The About page keeps the "Leadership" eyebrow above the Founder heading.
-- The contact email stays info@thebayesgroup.com (Contact band, footer and mailto).
+**Everything else is unchanged.** This includes the menu order, the location line, the Insights copy, the og:image and the head tags, and the contact email info@thebayesgroup.com.

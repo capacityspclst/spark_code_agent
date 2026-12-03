@@ -11,9 +11,9 @@ export const POSTERRA = {
     label: 'View Posterra on GitHub',
   },
   image: {
-    src: '/images/posterra-ai-ledger.png',
+    src: '/images/posterra-ai-ledger-2026-12.png',
     width: 1300,
-    height: 1000,
+    height: 813,
     alt: 'Posterra AI ledger: every AI cost charged to a cost center',
   },
 };
@@ -68,16 +68,16 @@ export const INSIDE = [
 
 export const GALLERY = [
   {
-    src: '/images/posterra-policies.png',
+    src: '/images/posterra-policies-2026-12.png',
     width: 1300,
-    height: 730,
+    height: 813,
     alt: 'Posterra policies: rules checked before every model call and connector action',
     caption: 'Policies: block, redact or log, and replay each policy on past calls first.',
   },
   {
-    src: '/images/posterra-savings.png',
+    src: '/images/posterra-savings-2026-12.png',
     width: 1300,
-    height: 1000,
+    height: 813,
     alt: 'Posterra savings: shadow tests of cheaper models on real calls',
     caption: 'Savings: shadow-test a cheaper or local model on real calls before switching.',
   },

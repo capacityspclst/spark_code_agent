@@ -110,7 +110,7 @@ export function IconTile({ name, className }: { name: IconName; className?: stri
   );
 }
 
-const PILLAR_ICONS: IconName[] = ['compass', 'graduation', 'code'];
+const PILLAR_ICONS: IconName[] = ['compass', 'graduation', 'code', 'gauge'];
 
 export function PillarIcon({ kind }: { kind: number; size?: number }) {
   return <IconTile name={PILLAR_ICONS[kind % PILLAR_ICONS.length]} />;

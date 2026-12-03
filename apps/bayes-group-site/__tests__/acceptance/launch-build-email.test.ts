@@ -11,7 +11,7 @@ const { getPageMeta } = require('../../src/seo');
 const ROOT = path.resolve(__dirname, '..', '..');
 
 const HOME_D =
-  'Evidence-driven AI consulting, training and custom development for businesses in Milwaukee and across the US, led by a credentialed data scientist.';
+  'AI consulting, custom development and AI operations in Milwaukee and across the US: we build AI systems and help you track, govern and cut AI spend.';
 const TRAINING_D = 'Practical AI courses for executives, managers and technical teams, taught by a working data scientist.';
 const ABOUT_D =
   'Meet the founder of The Bayes Group, an AI consultancy based in Milwaukee, Wisconsin, and the values that guide our work.';

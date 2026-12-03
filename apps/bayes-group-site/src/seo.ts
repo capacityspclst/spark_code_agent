@@ -10,8 +10,8 @@ export interface PageMeta {
 import { getArticle } from './content/insights';
 
 export const PAGES: PageMeta[] = [
-  { path: '/', title: 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group', description: 'Evidence-driven AI consulting, training and custom development for businesses in Milwaukee and across the US, led by a credentialed data scientist.' },
-  { path: '/services', title: 'AI Consulting Services | The Bayes Group', description: 'AI enablement, team training and custom AI development that deliver measurable results for your business.' },
+  { path: '/', title: 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group', description: 'AI consulting, custom development and AI operations in Milwaukee and across the US: we build AI systems and help you track, govern and cut AI spend.' },
+  { path: '/services', title: 'AI Consulting Services | The Bayes Group', description: 'AI enablement, team training, custom AI development and AI operations that deliver measurable results for your business.' },
   { path: '/systems', title: 'Agentic AI Systems Engineering | The Bayes Group', description: 'Agentic and multi-system AI, designed to be observable from day one and built to be sustained by your team.' },
   { path: '/training', title: 'AI Training for Executives and Teams | The Bayes Group', description: 'Practical AI courses for executives, managers and technical teams, taught by a working data scientist.' },
   { path: '/engagements', title: 'AI Consulting Engagements for SMBs and Enterprise | The Bayes Group', description: 'Right-sized AI engagements for small and medium-sized businesses, and a premium tier for enterprise.' },
@@ -52,7 +52,7 @@ export function buildJsonLd(pathname: string): string {
         { '@type': 'Country', name: 'United States' },
       ],
       founder: { '@id': FOUNDER_ID },
-      knowsAbout: ['Artificial intelligence', 'Machine learning', 'Data science', 'AI governance', 'AI training', 'Agentic AI'],
+      knowsAbout: ['Artificial intelligence', 'Machine learning', 'Data science', 'AI governance', 'AI training', 'Agentic AI', 'AI operations', 'AI cost management'],
     },
     {
       '@type': 'WebSite',
