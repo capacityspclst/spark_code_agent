@@ -87,9 +87,11 @@ describe('home page rendering', () => {
       ['AI Enablement', '/services#enablement'],
       ['Training', '/services#training'],
       ['Custom Development', '/services#custom-development'],
+      ['AI Operations', '/services#ai-operations'],
     ];
     for (const [title, href] of expected) {
       const p = PILLARS.find((x) => x.title === title)!;
+      expect(p).toBeTruthy();
       const card = pillarCard(main, title, p.description);
       const learn = Array.from(card.querySelectorAll('a')).find((a) =>
         /Learn more/.test(a.textContent || ''),

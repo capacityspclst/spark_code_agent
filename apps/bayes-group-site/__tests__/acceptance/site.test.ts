@@ -14,7 +14,7 @@ describe('site constants', () => {
   test('brand strings', () => {
     expect(SITE_NAME).toBe('The Bayes Group');
     expect(TAGLINE).toBe('Evidence-driven AI, built for your business.');
-    expect(FOOTER_LINE).toBe('AI enablement, training and custom development.');
+    expect(FOOTER_LINE).toBe('AI enablement, training, custom development and AI operations.');
     expect(COPYRIGHT).toBe('\u00a9 2026 The Bayes Group');
     expect(CONTACT_EMAIL).toBe('info@thebayesgroup.com');
   });
@@ -68,6 +68,7 @@ describe('page titles', () => {
     ['/services', SERVICES],
     ['/services/', SERVICES],
     ['/services#training', SERVICES],
+    ['/services#ai-operations', SERVICES],
     ['/products', PRODUCTS],
     ['/products#posterra', PRODUCTS],
     ['/systems', SYSTEMS],

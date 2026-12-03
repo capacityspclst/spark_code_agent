@@ -41,6 +41,7 @@ const FOOTER_LINK_LABELS = [
   'AI Enablement',
   'Training',
   'Custom Development',
+  'AI Operations',
   'Systems engineering',
   'Engagements',
   'About',
@@ -104,7 +105,7 @@ describe.each(ROUTES)('page %s', (path, title, h1Text) => {
     expect(footer.querySelector('svg')).not.toBeNull();
     const text = norm(footer.textContent);
     expect(text).toContain('The Bayes Group');
-    expect(text).toContain('AI enablement, training and custom development.');
+    expect(text).toContain('AI enablement, training, custom development and AI operations.');
     expect(text).toContain('\u00a9 2026 The Bayes Group');
     const pageLinks = Array.from(footer.querySelectorAll('a')).filter((a) => {
       const href = a.getAttribute('href') || '';
@@ -133,6 +134,7 @@ describe.each(ROUTES)('page %s', (path, title, h1Text) => {
     expect(hrefOf('Contact')).toBe('/contact');
     expect(hrefOf('Systems engineering')).toBe('/systems');
     expect(hrefOf('Engagements')).toBe('/engagements');
+    expect(hrefOf('AI Operations')).toBe('/services#ai-operations');
   });
 });
 

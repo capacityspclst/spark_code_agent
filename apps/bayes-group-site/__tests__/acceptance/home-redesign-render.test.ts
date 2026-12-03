@@ -77,7 +77,7 @@ const CAPS: any[] = CAPABILITIES as any[];
 const PANELS: any[] = AUDIENCE_PANELS as any[];
 
 const VALUE_PROP =
-  'We design, build and run AI systems for small and medium-sized businesses, from single agents to multi-system architectures, with enterprise-grade rigor and a senior data scientist leading every engagement.';
+  'We build custom AI systems for small and medium-sized businesses, and we help you see, control and cut the cost of all the AI you already use. A senior data scientist leads every engagement.';
 const ENTERPRISE_TEXT =
   'Founder-led delivery for multi-system and agentic programs across your organization. Governance, security reviews and responsible-AI policy come built in.';
 const NEW_HEADING = 'Systems we design, build and run';

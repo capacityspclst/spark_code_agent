@@ -8,6 +8,7 @@ describe('services content', () => {
       'enablement',
       'training',
       'custom-development',
+      'ai-operations',
     ]);
   });
 
@@ -47,6 +48,18 @@ describe('services content', () => {
         'Agentic systems and multi-system integration',
       ]),
     );
+  });
+
+  test('ai operations items', () => {
+    const s = SERVICE_SECTIONS.find((x) => x.id === 'ai-operations')!;
+    expect(s.items.map((i) => i.name)).toEqual([
+      'AI inventory and ownership',
+      'AI spend tracking and chargeback',
+      'Data-protection policies',
+      'Cost reduction',
+      'Compliance evidence',
+      'Setup or ongoing management',
+    ]);
   });
 
   test('every item has a description and every section a typical engagement', () => {

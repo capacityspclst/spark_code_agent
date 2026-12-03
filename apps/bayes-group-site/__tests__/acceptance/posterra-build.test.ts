@@ -77,13 +77,15 @@ describe('built site', () => {
     );
     if (!a) throw new Error('No GitHub link in dist/index.html');
     expect(a.getAttribute('target')).toBe('_blank');
-    const img = root.querySelector('img[src="/images/posterra-ai-ledger.png"]');
+    const panel = root.querySelector('#posterra');
+    if (!panel) throw new Error('No #posterra panel in dist/index.html');
+    const img = panel.querySelector('img[src="/images/posterra-ai-ledger-2026-12.png"]');
     if (!img) throw new Error('No Posterra screenshot in dist/index.html');
     expect(img.getAttribute('width')).toBe('1300');
-    expect(img.getAttribute('height')).toBe('1000');
+    expect(img.getAttribute('height')).toBe('813');
     expect(img.getAttribute('loading')).toBe('lazy');
     expect(img.getAttribute('alt')).toBe('Posterra AI ledger: every AI cost charged to a cost center');
-    expect(fs.existsSync(path.join(tmp, 'dist', 'images', 'posterra-ai-ledger.png'))).toBe(true);
+    expect(fs.existsSync(path.join(tmp, 'dist', 'images', 'posterra-ai-ledger-2026-12.png'))).toBe(true);
   });
 
   test('dist/about/index.html shows the Leadership eyebrow', () => {

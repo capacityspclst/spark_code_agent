@@ -18,7 +18,7 @@ const TEMPLATE = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const SITE = 'https://thebayesgroup.com';
 const OG_IMAGE = 'https://thebayesgroup.com/images/og-card.png';
 const HOME_D =
-  'Evidence-driven AI consulting, training and custom development for businesses in Milwaukee and across the US, led by a credentialed data scientist.';
+  'AI consulting, custom development and AI operations in Milwaukee and across the US: we build AI systems and help you track, govern and cut AI spend.';
 
 const ARTS: any[] = ARTICLES as any[];
 const ARTICLE_PATHS = ARTS.map((a) => `/insights/${a.slug}`);
@@ -83,7 +83,16 @@ const ORG = {
     { '@type': 'Country', name: 'United States' },
   ],
   founder: { '@id': 'https://thebayesgroup.com/about#founder' },
-  knowsAbout: ['Artificial intelligence', 'Machine learning', 'Data science', 'AI governance', 'AI training', 'Agentic AI'],
+  knowsAbout: [
+    'Artificial intelligence',
+    'Machine learning',
+    'Data science',
+    'AI governance',
+    'AI training',
+    'Agentic AI',
+    'AI operations',
+    'AI cost management',
+  ],
 };
 const WEBSITE = {
   '@type': 'WebSite',
