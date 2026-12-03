@@ -49,6 +49,7 @@ const P1 =
 const P2 = 'Posterra gives people a safe place to build, and gives IT one place to run all of it.';
 const HREF = 'https://github.com/capacityspclst/posterra';
 const LEDGER_ALT = 'Posterra AI ledger: every AI cost charged to a cost center';
+const LEDGER_SRC = '/images/posterra-ai-ledger-2026-12.png';
 const BUILDERS = [
   'Drag-and-drop agents in Posterra Studio, a locked-down Langflow',
   'Approved components, templates and connectors only',
@@ -89,16 +90,16 @@ const INSIDE: Array<[string, Array<[string, string]>]> = [
 ];
 const GALLERY = [
   {
-    src: '/images/posterra-policies.png',
+    src: '/images/posterra-policies-2026-12.png',
     width: '1300',
-    height: '730',
+    height: '813',
     alt: 'Posterra policies: rules checked before every model call and connector action',
     caption: 'Policies: block, redact or log, and replay each policy on past calls first.',
   },
   {
-    src: '/images/posterra-savings.png',
+    src: '/images/posterra-savings-2026-12.png',
     width: '1300',
-    height: '1000',
+    height: '813',
     alt: 'Posterra savings: shadow tests of cheaper models on real calls',
     caption: 'Savings: shadow-test a cheaper or local model on real calls before switching.',
   },
@@ -508,10 +509,10 @@ describe('Posterra introduction', () => {
   test('ledger screenshot beside the text at 1024px+, below it on phones', () => {
     const main = productsMain();
     const section = posterraSection(main);
-    const img = section.querySelector('img[src="/images/posterra-ai-ledger.png"]');
+    const img = section.querySelector(`img[src="${LEDGER_SRC}"]`);
     if (!img) throw new Error('No ledger screenshot in #posterra');
     expect(img.getAttribute('width')).toBe('1300');
-    expect(img.getAttribute('height')).toBe('1000');
+    expect(img.getAttribute('height')).toBe('813');
     expect(img.getAttribute('alt')).toBe(LEDGER_ALT);
     const h2 = section.querySelector('h2')!;
     expect(follows(h2, img)).toBe(true);
@@ -684,9 +685,9 @@ describe('screenshot gallery', () => {
 
   test('screenshot files are present at their sizes', () => {
     const sizes: Array<[string, number, number]> = [
-      ['posterra-ai-ledger.png', 1300, 1000],
-      ['posterra-policies.png', 1300, 730],
-      ['posterra-savings.png', 1300, 1000],
+      ['posterra-ai-ledger-2026-12.png', 1300, 813],
+      ['posterra-policies-2026-12.png', 1300, 813],
+      ['posterra-savings-2026-12.png', 1300, 813],
     ];
     for (const [f, w, hh] of sizes) {
       const buf = fs.readFileSync(path.join(ROOT, 'public', 'images', f));
