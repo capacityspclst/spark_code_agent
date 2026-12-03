@@ -399,7 +399,7 @@ describe('Home page', () => {
     if (!grid) throw new Error('No common container of the four pillar cards');
     const all = ownClasses(grid);
     if (!all.length) throw new Error('The pillar grid element has no class');
-    const unique = all.filter((c) => main.querySelectorAll(`.${CSS && (CSS as any).escape ? (CSS as any).escape(c) : c}`).length === 1);
+    const unique = all.filter((c) => main.getElementsByClassName(c).length === 1);
     const own = unique.length ? unique : all;
     const css = allCss();
     const tablet = mediaBlocks(css, 600, 1023)
