@@ -1,16 +1,16 @@
 # Security assurance: bayes-group-site
 
-Pipeline run `20261202-184449-61a2`, 2026-12-02. Generated from the run's recorded results.
+Pipeline run `20261203-133459-e358`, 2026-12-03. Generated from the run's recorded results.
 
 ## Verdict
 
 No critical or high security findings remain open, and every blocking scanner check passed.
-The run was approved after 2 round(s).
+The run was approved after 5 round(s).
 
 ## What was checked
 
 - **Semgrep** (1.178.0, 1409 vendored rules: security-audit, OWASP Top 10, secrets, injection, XSS, JWT, insecure transport, language packs). Static analysis of the code.
-- **Trivy** (Version: 0.74.0, vulnerability DB 2026-12-02). Known-vulnerable dependencies in lockfiles, committed secrets, and Terraform/Docker/Kubernetes misconfigurations.
+- **Trivy** (Version: 0.74.0, vulnerability DB 2026-12-03). Known-vulnerable dependencies in lockfiles, committed secrets, and Terraform/Docker/Kubernetes misconfigurations.
 - **Suppression check.** `nosemgrep`, `trivy:ignore` and scanner ignore files are rejected.
 - **Security review** by an AI reviewer each round once tests and scanners passed, against a fixed severity rubric, tracking every finding to fixed or open.
 - **Isolation.** All generated code, tests and scanners ran in a sandbox container with no secrets.
@@ -34,20 +34,22 @@ Blocking rules: any secret; high/critical dependency vulnerabilities with a fix 
 
 | ID | Severity | Fixed in | Status | Found in round | File | Issue |
 |---|---|---|---|---|---|---|
-| react-router-info-disclosure | medium | code | open | 2 | `package-lock.json` | react-router 6.30.6 (used by the app through react-router-dom) is vulnerable to CVE-2026-53666: information disclosure via client-side constructor execution. The vulnerable version is locked in the project and cannot cur |
-| react-router-open-redirect | medium | code | open | 2 | `package-lock.json` | react-router 6.30.6 is vulnerable to CVE-2026-53669: open redirect via backslashes in navigation components (and related tab-character redirect issue CVE-2026-139997). An attacker could craft malicious links that cause c |
-| missing-security-headers | low | deployment | open | 2 | `DEPLOYMENT.md` | The deployment documentation does not guarantee that the required security response headers (Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, Strict-Transport-Security) are actually enforced on the produ |
+| js-dependency-vulnerability-react-router | medium | code | open | 5 | `package-lock.json` | react‑router 6.30.6 is vulnerable to CVE‑2026‑53666 (information disclosure) and CVE‑2026‑53669 (open redirect) as reported by the scanner. The site is a static SPA; a malicious link could cause an open redirect to an ex |
+| hardcoded-image-paths | low | code | open | 5 | `src/pages/ServicesPage.tsx` | New image paths are hard‑coded to `/images/posterra‑ai‑ledger‑2026‑12.png`. These files are part of the static assets and cannot be overridden by user input, so no injection risk. However, hard‑coding paths can lead to b |
+| mail-to-subject-injection | low | code | open | 5 | `src/lib/contactForm.ts` | The new topic "AI Operations" is added to HELP_OPTIONS. The mailto link is built by concatenating the selected topic into the subject line. If the topic string ever contains characters that are not URL‑encoded, it could  |
+| missing-security-headers-deployment | low | deployment | open | 5 | `DEPLOYMENT.md` | DEPLOYMENT.md does not guarantee that the required security response headers (Content‑Security‑Policy, X‑Content‑Type‑Options, Referrer‑Policy, Strict‑Transport‑Security) are enforced on the production host. The static s |
 
 ## Required before go-live (hosting and infrastructure)
 
 These can't be fixed in the app's code; configure them where the app is deployed. DEPLOYMENT.md shows how for the recommended hosts.
 
-- [ ] **low** missing-security-headers: The deployment documentation does not guarantee that the required security response headers (Content-Security-Policy, X-Content-Type-Options, Referrer-Policy, Strict-Transport-Security) are actually enforced on the production host. While public/_headers defines them for Cloudflare Workers, the host configuration must be set accordingly. How: Configure the static hosting environment (e.g., Cloudflare Workers, CDN, or any web server) to serve the security headers as specified in public/_headers. Ensure the deployment process includes these headers for all responses, confirming they are active in production.
+- [ ] **low** missing-security-headers-deployment: DEPLOYMENT.md does not guarantee that the required security response headers (Content‑Security‑Policy, X‑Content‑Type‑Options, Referrer‑Policy, Strict‑Transport‑Security) are enforced on the production host. The static site relies on the host to set these headers. How: Update DEPLOYMENT.md to explicitly state that the hosting environment must configure the listed security headers, and ensure the CI/CD pipeline verifies their presence.
 
 ## Residual risk in the code (accepted, open)
 
-- **medium** react-router-info-disclosure: react-router 6.30.6 (used by the app through react-router-dom) is vulnerable to CVE-2026-53666: information disclosure via client-side constructor execution. The vulnerable version is locked in the project and cannot currently be upgraded without a compatible react-router-dom release, leaving the client potentially exposed to data leakage. Recommended fix: Upgrade react-router and react-router-dom to a version >= 7.18.0 (or any version where the CVE is fixed) when it becomes compatible, or apply an upstream patch/backport that mitigates the information-disclosure flaw. Verify all navigation components still function after the upgrade.
-- **medium** react-router-open-redirect: react-router 6.30.6 is vulnerable to CVE-2026-53669: open redirect via backslashes in navigation components (and related tab-character redirect issue CVE-2026-139997). An attacker could craft malicious links that cause client-side navigation to an external site, facilitating phishing attacks. Recommended fix: Upgrade react-router and react-router-dom to a version >= 7.18.0 (or a version where the open-redirect issue is fixed), or apply an upstream patch. Review any custom redirects or navigation logic to ensure they properly validate target URLs.
+- **medium** js-dependency-vulnerability-react-router: react‑router 6.30.6 is vulnerable to CVE‑2026‑53666 (information disclosure) and CVE‑2026‑53669 (open redirect) as reported by the scanner. The site is a static SPA; a malicious link could cause an open redirect to an external site, enabling phishing. The information‑disclosure issue could leak internal navigation data. Recommended fix: Upgrade react‑router and react‑router‑dom to a version >=7.18.0 (or any version where the CVEs are fixed) when compatible with the codebase, or apply an upstream patch/backport. Until upgraded, limit any external redirects and validate navigation paths.
+- **low** hardcoded-image-paths: New image paths are hard‑coded to `/images/posterra‑ai‑ledger‑2026‑12.png`. These files are part of the static assets and cannot be overridden by user input, so no injection risk. However, hard‑coding paths can lead to broken links if assets are moved; consider using a central asset map. Recommended fix: Store image paths in a constant or content file and reference that constant to keep image locations in one place.
+- **low** mail-to-subject-injection: The new topic "AI Operations" is added to HELP_OPTIONS. The mailto link is built by concatenating the selected topic into the subject line. If the topic string ever contains characters that are not URL‑encoded, it could break the mailto URL or be used for header injection. Recommended fix: Ensure `buildContactMailto` uses `encodeURIComponent` for the subject and body fields (it already does in the existing code). Verify that the new option does not contain characters requiring special handling.
 
 ## Limits of this assurance
 
