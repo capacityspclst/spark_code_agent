@@ -109,7 +109,7 @@ export const ARTICLES: Article[] = [
       '- Trends by team and by model, so surprises show up early',
       '- A short list of savings to test next month',
       '## How we can help',
-      "We built [Posterra](/products), an open-source platform that does this for every AI call in an organization: one gateway, one ledger with chargeback, budgets, and shadow tests of cheaper models. We also help teams set up the same practices with the tools they already have. To see where your AI money goes, [book a consultation](/contact).",
+      "We built [Posterra](/products), an open-source platform that does this for every AI call in an organization: one gateway, one ledger with chargeback, budgets, and shadow tests of cheaper models. We also set up the same practices with the tools you already have, once or as a monthly managed service: see [AI Operations](/services#ai-operations), or [book a consultation](/contact).",
     ],
   ),
   makeArticle(

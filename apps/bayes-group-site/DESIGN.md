@@ -84,6 +84,10 @@ The header (eight links, or the Menu button below 1280px), the CTA and the foote
 - The intro screenshot and the two gallery figures use the 2026-12 files, with the same alts and captions.
 - **Have us run it for you** sits below the button row.
 
+**Home Posterra panel (the "What we build" section)**
+- The "What we build" section holds the Posterra panel: tag, name, subtitle, description, four highlights, the Built on line in the mono font, the two buttons and the text links, with the screenshot beside the text at 1024px and up.
+- The About page keeps its "Leadership" eyebrow above Founder.
+
 **Edge states**
 - Long item names wrap.
 - The pillar card copy differs in length; cards in a row stay equal height, and **Learn more** is pinned to the bottom with `margin-top:auto`.

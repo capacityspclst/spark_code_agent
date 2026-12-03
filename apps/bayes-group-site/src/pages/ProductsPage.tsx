@@ -4,7 +4,7 @@ import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { CTA } from '../content/site';
 import { POSTERRA, POSTERRA_DEMO_URL, AUDIENCE, INSIDE, GALLERY, RUNS } from '../content/products';
 import { SYSTEMS_CTA } from '../content/systems';
-import { CheckIcon } from '../components/Icons';
+import { ArrowIcon, CheckIcon } from '../components/Icons';
 import { BellCurveMotif } from '../components/Motifs';
 
 export default function ProductsPage() {
@@ -52,6 +52,9 @@ export default function ProductsPage() {
                 </a>
                 <Link to="/contact" className="btn btn-secondary">Talk to us about Posterra</Link>
               </div>
+              <Link to="/services#ai-operations" className="text-link products-run-link">
+                Have us run it for you <ArrowIcon />
+              </Link>
             </div>
             <img
               src={POSTERRA.image.src}

@@ -7,10 +7,10 @@ const SERVICE_LINKS = [
   { label: 'AI Enablement', to: '/services#enablement' },
   { label: 'Training', to: '/services#training' },
   { label: 'Custom Development', to: '/services#custom-development' },
+  { label: 'AI Operations', to: '/services#ai-operations' },
   { label: 'Systems engineering', to: '/systems' },
   { label: 'Engagements', to: '/engagements' },
   { label: 'Products', to: '/products' },
-  { label: 'AI Operations', to: '/services#ai-operations' },
 ];
 
 const COMPANY_LINKS = [

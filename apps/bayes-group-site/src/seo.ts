@@ -52,7 +52,7 @@ export function buildJsonLd(pathname: string): string {
         { '@type': 'Country', name: 'United States' },
       ],
       founder: { '@id': FOUNDER_ID },
-      knowsAbout: ['Artificial intelligence', 'Machine learning', 'Data science', 'AI governance', 'AI training', 'Agentic AI'],
+      knowsAbout: ['Artificial intelligence', 'Machine learning', 'Data science', 'AI governance', 'AI training', 'Agentic AI', 'AI operations', 'AI cost management'],
     },
     {
       '@type': 'WebSite',
