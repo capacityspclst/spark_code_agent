@@ -16,7 +16,7 @@ export const EMPTY_CONTACT_FORM: ContactValues = {
   message: '',
 };
 
-export const HELP_OPTIONS = ['AI Enablement','Training','Custom Development','Not sure yet'] as const;
+export const HELP_OPTIONS = ['AI Enablement','Training','Custom Development','AI Operations','Not sure yet'] as const;
 export const COMPANY_SIZE_OPTIONS = ['1-49 employees','50-249 employees','250-999 employees','1,000+ employees'] as const;
 
 export const ERROR_MESSAGES = {

@@ -68,14 +68,14 @@ export const INSIDE = [
 
 export const GALLERY = [
   {
-    src: '/images/posterra-policies.png',
+    src: '/images/posterra-policies-2026-12.png',
     width: 1300,
     height: 730,
     alt: 'Posterra policies: rules checked before every model call and connector action',
     caption: 'Policies: block, redact or log, and replay each policy on past calls first.',
   },
   {
-    src: '/images/posterra-savings.png',
+    src: '/images/posterra-savings-2026-12.png',
     width: 1300,
     height: 1000,
     alt: 'Posterra savings: shadow tests of cheaper models on real calls',
