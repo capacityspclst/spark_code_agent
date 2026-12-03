@@ -103,16 +103,22 @@ describe('DEPLOYMENT.md prerendered file list matches npm run build', () => {
         `Documented files ${JSON.stringify(documented)} do not match built HTML files ${JSON.stringify(builtHtml)}`,
       );
     }
-    expect(documented).toEqual([
-      'dist/404.html',
-      'dist/about/index.html',
-      'dist/contact/index.html',
-      'dist/engagements/index.html',
-      'dist/index.html',
-      'dist/products/index.html',
-      'dist/services/index.html',
-      'dist/systems/index.html',
-      'dist/training/index.html',
-    ]);
+    expect(documented).toEqual(
+      [
+        'dist/404.html',
+        'dist/about/index.html',
+        'dist/contact/index.html',
+        'dist/engagements/index.html',
+        'dist/index.html',
+        'dist/products/index.html',
+        'dist/services/index.html',
+        'dist/systems/index.html',
+        'dist/training/index.html',
+        'dist/insights/index.html',
+        'dist/insights/measure-ai-roi-before-you-build/index.html',
+        'dist/insights/where-does-your-ai-money-go/index.html',
+        'dist/insights/ai-use-policy-small-business/index.html',
+      ].sort(),
+    );
   });
 });

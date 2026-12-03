@@ -36,7 +36,7 @@ const NAV: Array<[string, string]> = [
 ];
 
 // Footer page links: the Services column, then the Company column, plus one Products link
-// (to /products) placed in one of the columns.
+// (to /products) and one Insights link (to /insights) placed in the columns.
 const FOOTER_LINK_LABELS = [
   'AI Enablement',
   'Training',
@@ -48,13 +48,13 @@ const FOOTER_LINK_LABELS = [
 ];
 
 const ROUTES: Array<[string, string, string]> = [
-  ['/', 'The Bayes Group | Evidence-driven AI', 'Evidence-driven AI, built for your business.'],
-  ['/services', 'Services | The Bayes Group', 'Services'],
-  ['/systems', 'Systems engineering | The Bayes Group', 'Systems engineering'],
-  ['/training', 'Training | The Bayes Group', 'Training'],
-  ['/engagements', 'Engagements | The Bayes Group', 'Engagements'],
-  ['/about', 'About | The Bayes Group', 'About'],
-  ['/contact', 'Contact | The Bayes Group', 'Book a consultation'],
+  ['/', 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group', 'Evidence-driven AI, built for your business.'],
+  ['/services', 'AI Consulting Services | The Bayes Group', 'Services'],
+  ['/systems', 'Agentic AI Systems Engineering | The Bayes Group', 'Systems engineering'],
+  ['/training', 'AI Training for Executives and Teams | The Bayes Group', 'Training'],
+  ['/engagements', 'AI Consulting Engagements for SMBs and Enterprise | The Bayes Group', 'Engagements'],
+  ['/about', 'About The Bayes Group | Milwaukee AI Consultancy', 'About'],
+  ['/contact', 'Contact The Bayes Group | Book an AI Consultation', 'Book a consultation'],
   ['/this-page-does-not-exist', 'Page not found | The Bayes Group', 'Page not found'],
 ];
 
@@ -116,10 +116,15 @@ describe.each(ROUTES)('page %s', (path, title, h1Text) => {
       throw new Error(`Footer on ${path} should have exactly one Products link, got ${JSON.stringify(labels)}`);
     }
     expect(products[0].getAttribute('href')).toBe('/products');
-    const others = labels.filter((l) => l !== 'Products');
+    const insights = pageLinks.filter((a) => norm(a.textContent) === 'Insights');
+    if (insights.length !== 1) {
+      throw new Error(`Footer on ${path} should have exactly one Insights link, got ${JSON.stringify(labels)}`);
+    }
+    expect(insights[0].getAttribute('href')).toBe('/insights');
+    const others = labels.filter((l) => l !== 'Products' && l !== 'Insights');
     if (JSON.stringify(others) !== JSON.stringify(FOOTER_LINK_LABELS)) {
       throw new Error(
-        `Footer page links on ${path} (besides Products) should be exactly ${JSON.stringify(FOOTER_LINK_LABELS)}, got ${JSON.stringify(labels)}`,
+        `Footer page links on ${path} (besides Products and Insights) should be exactly ${JSON.stringify(FOOTER_LINK_LABELS)}, got ${JSON.stringify(labels)}`,
       );
     }
     const hrefOf = (label: string) =>

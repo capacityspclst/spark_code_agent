@@ -40,7 +40,7 @@ afterAll(() => {
   }
 });
 
-const PAGES = [
+const CONTENT_PAGES = [
   'index.html',
   'services/index.html',
   'products/index.html',
@@ -49,8 +49,9 @@ const PAGES = [
   'engagements/index.html',
   'about/index.html',
   'contact/index.html',
-  '404.html',
 ];
+
+const PAGES = [...CONTENT_PAGES, '404.html'];
 
 function doc(rel: string): Document {
   if (buildError) throw buildError;
@@ -60,11 +61,21 @@ function doc(rel: string): Document {
 }
 
 describe('built pages respect the Content-Security-Policy', () => {
-  test.each(PAGES)('dist/%s has no inline scripts', (rel) => {
+  test.each(CONTENT_PAGES)('dist/%s has no inline scripts except exactly one JSON-LD block', (rel) => {
     const d = doc(rel);
     const inline = Array.from(d.querySelectorAll('script')).filter((s) => !s.getAttribute('src'));
+    if (inline.length !== 1 || inline[0].getAttribute('type') !== 'application/ld+json') {
+      throw new Error(
+        `dist/${rel} should have exactly one inline script, a JSON-LD block; found: ${inline.map((s) => s.outerHTML.slice(0, 120)).join(' | ')}`,
+      );
+    }
+  });
+
+  test('dist/404.html has no inline scripts', () => {
+    const d = doc('404.html');
+    const inline = Array.from(d.querySelectorAll('script')).filter((s) => !s.getAttribute('src'));
     if (inline.length) {
-      throw new Error(`dist/${rel} has inline scripts: ${inline.map((s) => s.outerHTML.slice(0, 120)).join(' | ')}`);
+      throw new Error(`dist/404.html has inline scripts: ${inline.map((s) => s.outerHTML.slice(0, 120)).join(' | ')}`);
     }
   });
 

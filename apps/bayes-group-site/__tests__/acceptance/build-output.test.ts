@@ -11,11 +11,11 @@ const DIST = path.join(ROOT, 'dist');
 const norm = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').trim();
 
 const FILES: Array<[string, string, string]> = [
-  ['index.html', 'The Bayes Group | Evidence-driven AI', 'Evidence-driven AI, built for your business.'],
-  ['services/index.html', 'Services | The Bayes Group', 'Services'],
-  ['training/index.html', 'Training | The Bayes Group', 'Training'],
-  ['about/index.html', 'About | The Bayes Group', 'About'],
-  ['contact/index.html', 'Contact | The Bayes Group', 'Book a consultation'],
+  ['index.html', 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group', 'Evidence-driven AI, built for your business.'],
+  ['services/index.html', 'AI Consulting Services | The Bayes Group', 'Services'],
+  ['training/index.html', 'AI Training for Executives and Teams | The Bayes Group', 'Training'],
+  ['about/index.html', 'About The Bayes Group | Milwaukee AI Consultancy', 'About'],
+  ['contact/index.html', 'Contact The Bayes Group | Book an AI Consultation', 'Book a consultation'],
   ['404.html', 'Page not found | The Bayes Group', 'Page not found'],
 ];
 

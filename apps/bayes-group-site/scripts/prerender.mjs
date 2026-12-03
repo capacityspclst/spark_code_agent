@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { buildPageHtml } from '../dist-server/entry-server.js';
+import { buildPageHtml, buildSitemapXml, ARTICLES } from '../dist-server/entry-server.js';
 
 const DIST = path.resolve('dist');
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
@@ -13,9 +13,18 @@ function writePage(route, url) {
 }
 
 writePage('', '/');
-for (const p of ['/services', '/training', '/about', '/contact', '/systems', '/engagements', '/products']) {
+for (const p of ['/services', '/training', '/about', '/contact', '/systems', '/engagements', '/products', '/insights']) {
   writePage(p.slice(1), p);
 }
+for (const a of ARTICLES) {
+  writePage(`insights/${a.slug}`, `/insights/${a.slug}`);
+}
+const SITE_ORIGIN = 'https://thebayesgroup.com';
+const sitemapXml = buildSitemapXml();
+if (!sitemapXml.includes(`<loc>${SITE_ORIGIN}/</loc>`)) {
+  throw new Error(`sitemap.xml must list ${SITE_ORIGIN}/`);
+}
+fs.writeFileSync(path.join(DIST, 'sitemap.xml'), sitemapXml);
 fs.writeFileSync(path.join(DIST, '404.html'), buildPageHtml(template, '/404'));
 
 // React's attribute-name regex source is bundled with literal "\\uXXXX" text.

@@ -10,6 +10,8 @@ import NotFoundPage from './pages/NotFoundPage';
 import SystemsPage from './pages/SystemsPage';
 import EngagementsPage from './pages/EngagementsPage';
 import ProductsPage from './pages/ProductsPage';
+import InsightsPage from './pages/InsightsPage';
+import ArticlePage from './pages/ArticlePage';
 
 export function AppRoutes() {
   return (
@@ -23,6 +25,8 @@ export function AppRoutes() {
         <Route path='/engagements' element={<EngagementsPage />} />
         <Route path='/about' element={<AboutPage />} />
         <Route path='/contact' element={<ContactPage />} />
+        <Route path='/insights' element={<InsightsPage />} />
+        <Route path='/insights/:slug' element={<ArticlePage />} />
         <Route path='*' element={<NotFoundPage />} />
       </Route>
     </Routes>

@@ -21,6 +21,8 @@ type Errors = Partial<Record<FieldKey, string>>;
 
 import Photo from '../components/Photo';
 
+import { LOCATION_LINE } from '../content/site';
+
 export default function ContactPage() {
   const { pathname } = useLocation();
   useDocumentTitle(pathname);
@@ -80,6 +82,7 @@ export default function ContactPage() {
           <h1 id="contact-hero">Book a consultation</h1>
           <p className="lead">Tell us what you're working on and we'll reply within one business day.</p>
           <p className="band-email">Prefer email? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <p className="band-location">{LOCATION_LINE}</p>
         </div>
       </section>
       <section className="section contact-section">

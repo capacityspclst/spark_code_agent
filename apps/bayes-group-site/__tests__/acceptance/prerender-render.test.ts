@@ -29,13 +29,13 @@ const TEMPLATE = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const norm = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').trim();
 
 const PAGES: Array<[string, string, string, string | null]> = [
-  ['/', 'The Bayes Group | Evidence-driven AI', 'Evidence-driven AI, built for your business.', 'https://thebayesgroup.com/'],
-  ['/services', 'Services | The Bayes Group', 'Services', 'https://thebayesgroup.com/services'],
-  ['/systems', 'Systems engineering | The Bayes Group', 'Systems engineering', 'https://thebayesgroup.com/systems'],
-  ['/training', 'Training | The Bayes Group', 'Training', 'https://thebayesgroup.com/training'],
-  ['/engagements', 'Engagements | The Bayes Group', 'Engagements', 'https://thebayesgroup.com/engagements'],
-  ['/about', 'About | The Bayes Group', 'About', 'https://thebayesgroup.com/about'],
-  ['/contact', 'Contact | The Bayes Group', 'Book a consultation', 'https://thebayesgroup.com/contact'],
+  ['/', 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group', 'Evidence-driven AI, built for your business.', 'https://thebayesgroup.com/'],
+  ['/services', 'AI Consulting Services | The Bayes Group', 'Services', 'https://thebayesgroup.com/services'],
+  ['/systems', 'Agentic AI Systems Engineering | The Bayes Group', 'Systems engineering', 'https://thebayesgroup.com/systems'],
+  ['/training', 'AI Training for Executives and Teams | The Bayes Group', 'Training', 'https://thebayesgroup.com/training'],
+  ['/engagements', 'AI Consulting Engagements for SMBs and Enterprise | The Bayes Group', 'Engagements', 'https://thebayesgroup.com/engagements'],
+  ['/about', 'About The Bayes Group | Milwaukee AI Consultancy', 'About', 'https://thebayesgroup.com/about'],
+  ['/contact', 'Contact The Bayes Group | Book an AI Consultation', 'Book a consultation', 'https://thebayesgroup.com/contact'],
   ['/404', 'Page not found | The Bayes Group', 'Page not found', null],
 ];
 
@@ -110,8 +110,16 @@ describe('buildPageHtml produces complete pages', () => {
       const icons = Array.from(doc.querySelectorAll('link')).filter((l) =>
         (l.getAttribute('rel') || '').toLowerCase().split(/\s+/).includes('icon'),
       );
-      expect(icons.length).toBeGreaterThan(0);
-      for (const i of icons) expect(i.getAttribute('href')).toBe('/favicon.svg');
+      const svg = icons.filter(
+        (i) => i.getAttribute('href') === '/favicon.svg' && i.getAttribute('type') === 'image/svg+xml',
+      );
+      expect(svg).toHaveLength(1);
+      for (const i of icons) {
+        const href = i.getAttribute('href');
+        if (href === '/favicon.svg') continue;
+        expect(href).toBe('/favicon.ico');
+        expect(i.getAttribute('sizes')).toBe('48x48');
+      }
     });
 
     test('#root contains the full page: header, one h1, main, footer', () => {

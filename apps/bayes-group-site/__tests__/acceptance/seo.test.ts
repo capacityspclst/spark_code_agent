@@ -1,4 +1,5 @@
 import { SITE_URL, SITE_NAME, PAGES, NOT_FOUND_PAGE, getPageMeta } from '../../src/seo';
+import { ARTICLES } from '../../src/content/insights';
 
 function sentenceCount(s: string): number {
   const m = s.trim().match(/[.!?](?=\s+[A-Z0-9"']|\s*$)/g);
@@ -9,15 +10,21 @@ const PRODUCTS_DESCRIPTION =
   'Posterra by The Bayes Group: the open-source control plane for all AI use. Build AI agents without code, and see, price and govern every AI call, in one Helm chart.';
 
 const EXPECTED_PAGES: Array<[string, string]> = [
-  ['/', 'The Bayes Group | Evidence-driven AI'],
-  ['/services', 'Services | The Bayes Group'],
-  ['/products', 'Products | The Bayes Group'],
-  ['/systems', 'Systems engineering | The Bayes Group'],
-  ['/training', 'Training | The Bayes Group'],
-  ['/engagements', 'Engagements | The Bayes Group'],
-  ['/about', 'About | The Bayes Group'],
-  ['/contact', 'Contact | The Bayes Group'],
+  ['/', 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group'],
+  ['/services', 'AI Consulting Services | The Bayes Group'],
+  ['/products', 'Posterra: Open-Source AI Control Plane | The Bayes Group'],
+  ['/systems', 'Agentic AI Systems Engineering | The Bayes Group'],
+  ['/training', 'AI Training for Executives and Teams | The Bayes Group'],
+  ['/engagements', 'AI Consulting Engagements for SMBs and Enterprise | The Bayes Group'],
+  ['/about', 'About The Bayes Group | Milwaukee AI Consultancy'],
+  ['/contact', 'Contact The Bayes Group | Book an AI Consultation'],
+  ['/insights', 'AI Insights for Business Leaders | The Bayes Group'],
 ];
+
+const ARTICLE_PAGES: Array<[string, string]> = (ARTICLES as any[]).map((a) => [
+  `/insights/${a.slug}`,
+  `${a.title} | The Bayes Group`,
+]);
 
 const key = (p: [string, string]) => `${p[0]} => ${p[1]}`;
 
@@ -28,8 +35,17 @@ describe('seo metadata (src/seo.ts)', () => {
   });
 
   test('PAGES lists the eight pages with their titles', () => {
-    const actual = (PAGES as any[]).map((p) => key([p.path, p.title])).sort();
-    expect(actual).toEqual(EXPECTED_PAGES.map(key).sort());
+    const all = (PAGES as any[]).map((p) => [p.path, p.title] as [string, string]);
+    const articleKeys = ARTICLE_PAGES.map(key);
+    const articlePaths = ARTICLE_PAGES.map((a) => a[0]);
+    // Main pages (eight existing pages plus /insights) with their new titles.
+    const main = all.filter((p) => !p[0].startsWith('/insights/')).map(key).sort();
+    expect(main).toEqual(EXPECTED_PAGES.map(key).sort());
+    // Article entries, if PAGES lists them, carry "<article title> | The Bayes Group".
+    for (const p of all.filter((x) => x[0].startsWith('/insights/'))) {
+      expect(articlePaths).toContain(p[0]);
+      expect(articleKeys).toContain(key(p));
+    }
   });
 
   test('NOT_FOUND_PAGE', () => {

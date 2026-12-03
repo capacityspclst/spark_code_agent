@@ -204,6 +204,12 @@ function weight(tok: string): { n: number; unit: string } | null {
 // ---------- 1. Footer ----------
 const SERVICES_LINKS = ['AI Enablement', 'Training', 'Custom Development', 'Systems engineering', 'Engagements'];
 const COMPANY_LINKS = ['About', 'Contact'];
+// Links placed in one of the two columns (Products and the new Insights link), each exactly once.
+const PLACED: Array<[string, string]> = [
+  ['Products', '/products'],
+  ['Insights', '/insights'],
+];
+const PLACED_LABELS = PLACED.map((p) => p[0]);
 
 function footerGroups(p: string) {
   renderAt(p);
@@ -237,24 +243,26 @@ describe('footer has exactly three groups', () => {
     expect(services.contains(company)).toBe(false);
     expect(company.contains(services)).toBe(false);
 
-    // One Products link to /products, in either the Services or the Company column.
-    const productsLinks = [services, company].flatMap((grp) =>
-      Array.from(grp.querySelectorAll('a')).filter((a) => norm(a.textContent) === 'Products'),
-    );
-    if (productsLinks.length !== 1) {
-      throw new Error(
-        `Footer on ${p} should have exactly one Products link in the Services or Company column; Services: ${JSON.stringify(linkLabels(services))}, Company: ${JSON.stringify(linkLabels(company))}`,
+    // One Products link to /products and one Insights link to /insights, each in the Services or Company column.
+    for (const [label, href] of PLACED) {
+      const found = [services, company].flatMap((grp) =>
+        Array.from(grp.querySelectorAll('a')).filter((a) => norm(a.textContent) === label),
       );
+      if (found.length !== 1) {
+        throw new Error(
+          `Footer on ${p} should have exactly one ${label} link in the Services or Company column; Services: ${JSON.stringify(linkLabels(services))}, Company: ${JSON.stringify(linkLabels(company))}`,
+        );
+      }
+      expect(found[0].getAttribute('href')).toBe(href);
     }
-    expect(productsLinks[0].getAttribute('href')).toBe('/products');
 
-    const servicesOthers = linkLabels(services).filter((l) => l !== 'Products');
-    const companyOthers = linkLabels(company).filter((l) => l !== 'Products');
+    const servicesOthers = linkLabels(services).filter((l) => !PLACED_LABELS.includes(l));
+    const companyOthers = linkLabels(company).filter((l) => !PLACED_LABELS.includes(l));
     if (JSON.stringify(servicesOthers) !== JSON.stringify(SERVICES_LINKS)) {
-      throw new Error(`Services column links on ${p}: ${JSON.stringify(linkLabels(services))}, expected ${JSON.stringify(SERVICES_LINKS)} (plus Products)`);
+      throw new Error(`Services column links on ${p}: ${JSON.stringify(linkLabels(services))}, expected ${JSON.stringify(SERVICES_LINKS)} (plus Products/Insights)`);
     }
     if (JSON.stringify(companyOthers) !== JSON.stringify(COMPANY_LINKS)) {
-      throw new Error(`Company column links on ${p}: ${JSON.stringify(linkLabels(company))}, expected ${JSON.stringify(COMPANY_LINKS)} (plus Products)`);
+      throw new Error(`Company column links on ${p}: ${JSON.stringify(linkLabels(company))}, expected ${JSON.stringify(COMPANY_LINKS)} (plus Products/Insights)`);
     }
 
     expect(brand).not.toBe(footer);

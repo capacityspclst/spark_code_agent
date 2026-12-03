@@ -59,6 +59,9 @@ function doc(rel: string): Document {
   return new DOMParser().parseFromString(fs.readFileSync(p, 'utf8'), 'text/html');
 }
 
+// The Insight article bodies use this wording on purpose (exact texts from the task).
+const ARTICLE_ALLOWED: RegExp[] = [/\bfor example\b/gi, /\bhand-picked examples\b/gi];
+
 describe('built site', () => {
   test('dist/index.html contains the Posterra panel prerendered', () => {
     const d = doc('index.html');
@@ -90,13 +93,14 @@ describe('built site', () => {
     expect(text).not.toMatch(/\bThe team\b/i);
   });
 
-  test('no built page uses example/examples/illustrative in text, names, alt, title or meta', () => {
+  test('no built page uses example/examples/illustrative in text, names, alt, title or meta (article body wording allowed)', () => {
     if (buildError) throw buildError;
     const html = listFiles(path.join(tmp, 'dist')).filter((f) => f.endsWith('.html'));
     expect(html.length).toBeGreaterThan(0);
     const bad = /example|illustrative/i;
     for (const f of html) {
-      const rel = path.relative(path.join(tmp, 'dist'), f);
+      const rel = path.relative(path.join(tmp, 'dist'), f).split(path.sep).join('/');
+      const isArticle = /^insights\/[^/]+\/index\.html$/.test(rel);
       const d = new DOMParser().parseFromString(fs.readFileSync(f, 'utf8'), 'text/html');
       const title = norm(d.querySelector('title') ? d.querySelector('title')!.textContent : '');
       if (bad.test(title)) throw new Error(`dist/${rel} title contains forbidden wording: ${title}`);
@@ -105,7 +109,10 @@ describe('built site', () => {
         if (bad.test(c)) throw new Error(`dist/${rel} meta content contains forbidden wording: ${c}`);
       }
       const root = d.getElementById('root');
-      const text = norm(root ? root.textContent : '');
+      let text = norm(root ? root.textContent : '');
+      if (isArticle) {
+        for (const re of ARTICLE_ALLOWED) text = text.replace(re, ' ');
+      }
       const m = text.match(/.{0,40}(example|illustrative).{0,40}/i);
       if (m) throw new Error(`dist/${rel} visible text contains forbidden wording: "${m[0]}"`);
       for (const el of Array.from(d.querySelectorAll('[aria-label], [alt], [title], [placeholder]'))) {

@@ -38,7 +38,7 @@ const ownClasses = (el: Element) => (el.getAttribute('class') || '').split(/\s+/
 afterEach(() => cleanup());
 
 // ---------- expected texts ----------
-const TITLE = 'Products | The Bayes Group';
+const TITLE = 'Posterra: Open-Source AI Control Plane | The Bayes Group';
 const DESCRIPTION =
   'Posterra by The Bayes Group: the open-source control plane for all AI use. Build AI agents without code, and see, price and govern every AI call, in one Helm chart.';
 const LEAD = 'Software we build, run and release as open source.';
@@ -114,6 +114,7 @@ const NAV_ORDER: Array<[string, string]> = [
   ['Systems', '/systems'],
   ['Training', '/training'],
   ['Engagements', '/engagements'],
+  ['Insights', '/insights'],
   ['About', '/about'],
   ['Contact', '/contact'],
 ];

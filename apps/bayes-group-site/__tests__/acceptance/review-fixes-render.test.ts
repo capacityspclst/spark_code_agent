@@ -7,7 +7,7 @@ import * as React from 'react';
 import { render, screen, within, cleanup } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { PILLARS, STEPS } from '../../src/content/home';
-import { FOOTER_LINE, COPYRIGHT, TAGLINE, CONTACT_EMAIL } from '../../src/content/site';
+import { FOOTER_LINE, COPYRIGHT, TAGLINE, CONTACT_EMAIL, LOCATION_LINE } from '../../src/content/site';
 
 const nodeUtil = require('util');
 const g: any = globalThis as any;
@@ -193,10 +193,14 @@ describe('pillar card titles', () => {
 
 describe('footer content', () => {
   test.each(['/', '/services', '/contact'])('footer on %s shows only wordmark, line, nav and copyright', (p) => {
+    expect(LOCATION_LINE).toBe('Based in Milwaukee, Wisconsin. Working with clients across the US.');
     renderAt(p);
     const footer = screen.getByRole('contentinfo');
     const text = norm(footer.textContent);
     expect(text.split(FOOTER_LINE).length - 1).toBe(1);
+    // The location line appears once, under the footer line.
+    expect(text.split(LOCATION_LINE).length - 1).toBe(1);
+    expect(text.indexOf(FOOTER_LINE)).toBeLessThan(text.indexOf(LOCATION_LINE));
     expect(text).not.toContain(TAGLINE);
     expect(footer.querySelector('nav[aria-label="Footer"]')).not.toBeNull();
     const clone = footer.cloneNode(true) as HTMLElement;
@@ -208,10 +212,11 @@ describe('footer content', () => {
     });
     let rest = norm(clone.textContent);
     rest = norm(rest.replace(FOOTER_LINE, ' '));
+    rest = norm(rest.replace(LOCATION_LINE, ' '));
     rest = norm(rest.replace(COPYRIGHT, ' '));
     rest = norm(rest.replace(CONTACT_EMAIL, ' '));
     if (!(rest === '' || rest === 'The Bayes Group')) {
-      throw new Error(`Footer has extra text besides the wordmark, line, nav and copyright: ${JSON.stringify(rest)}`);
+      throw new Error(`Footer has extra text besides the wordmark, line, location line, nav and copyright: ${JSON.stringify(rest)}`);
     }
   });
 });

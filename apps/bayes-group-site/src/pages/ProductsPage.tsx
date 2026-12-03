@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { CTA } from '../content/site';
-import { POSTERRA, AUDIENCE, INSIDE, GALLERY, RUNS } from '../content/products';
+import { POSTERRA, POSTERRA_DEMO_URL, AUDIENCE, INSIDE, GALLERY, RUNS } from '../content/products';
 import { SYSTEMS_CTA } from '../content/systems';
 import { CheckIcon } from '../components/Icons';
 import { BellCurveMotif } from '../components/Motifs';
@@ -34,6 +34,14 @@ export default function ProductsPage() {
               <p>{POSTERRA.description}</p>
               <p>{POSTERRA.description2}</p>
               <div className="button-group">
+                <a
+                  className="btn btn-primary"
+                  href={POSTERRA_DEMO_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Try the live demo<span className="visually-hidden"> (opens in a new tab)</span>
+                </a>
                 <a
                   className="btn btn-primary"
                   href={POSTERRA.github.href}
