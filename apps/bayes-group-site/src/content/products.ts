@@ -11,7 +11,7 @@ export const POSTERRA = {
     label: 'View Posterra on GitHub',
   },
   image: {
-    src: '/images/posterra-ai-ledger.png',
+    src: '/images/posterra-ai-ledger-2026-12.png',
     width: 1300,
     height: 1000,
     alt: 'Posterra AI ledger: every AI cost charged to a cost center',

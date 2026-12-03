@@ -1,6 +1,6 @@
 export const SITE_NAME = 'The Bayes Group';
 export const TAGLINE = 'Evidence-driven AI, built for your business.';
-export const FOOTER_LINE = 'AI enablement, training and custom development.';
+export const FOOTER_LINE = 'AI enablement, training, custom development and AI operations.';
 export const LOCATION_LINE = 'Based in Milwaukee, Wisconsin. Working with clients across the US.';
 export const COPYRIGHT = '\u00a9 2026 The Bayes Group';
 export const CONTACT_EMAIL = 'info@thebayesgroup.com';

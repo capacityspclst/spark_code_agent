@@ -1,6 +1,6 @@
 export const HERO = {
   title: 'Evidence-driven AI, built for your business.',
-  valueProp: 'We design, build and run AI systems for small and medium-sized businesses, from single agents to multi-system architectures, with enterprise-grade rigor and a senior data scientist leading every engagement.',
+  valueProp: 'We build custom AI systems for small and medium-sized businesses, and we help you see, control and cut the cost of all the AI you already use. A senior data scientist leads every engagement.',
   primary: { label: 'Book a consultation', to: '/contact' },
   secondary: { label: 'See how we build', to: '/systems' },
   posterra: { label: 'Creators of Posterra, the open-source control plane for all AI use', href: '#posterra' },
@@ -21,6 +21,11 @@ export const PILLARS = [
     title: 'Custom Development',
     description: 'We design and deliver production-grade AI solutions, from LLM-powered tools to predictive pipelines, integrated with your existing stack. We ensure seamless integration and knowledge transfer.',
     href: '/services#custom-development',
+  },
+  {
+    title: 'AI Operations',
+    description: 'We help you see, control and cut what you spend on AI: one inventory of every tool and agent, one monthly bill charged to teams, and policies that keep customer data out of prompts. Set up once, or run by us every month.',
+    href: '/services#ai-operations',
   },
 ];
 
@@ -143,7 +148,7 @@ export const POSTERRA = {
   ],
   builtOn: 'Built on Langflow, LiteLLM, Open Policy Agent, Keycloak, OpenTelemetry and Kubernetes',
   link: { label: 'View Posterra on GitHub', href: 'https://github.com/capacityspclst/posterra' },
-  image: { src: '/images/posterra-ai-ledger.png', width: 1300, height: 1000, alt: 'Posterra AI ledger: every AI cost charged to a cost center' },
+  image: { src: '/images/posterra-ai-ledger-2026-12.png', width: 1300, height: 813, alt: 'Posterra AI ledger: every AI cost charged to a cost center' },
 };
 
 

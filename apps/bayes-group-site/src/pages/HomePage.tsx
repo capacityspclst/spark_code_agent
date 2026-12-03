@@ -203,7 +203,7 @@ export default function HomePage() {
       <section className="section section-surface" aria-label="What we do">
         <div className="container">
           <p className="eyebrow">What we do</p>
-          <h2>Three ways we help</h2>
+          <h2>Four ways we help</h2>
           <div className="pillars">
             {PILLARS.map((p, i) => (
               <div key={p.title} className="card pillar-card">

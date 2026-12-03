@@ -10,6 +10,7 @@ const SERVICE_LINKS = [
   { label: 'Systems engineering', to: '/systems' },
   { label: 'Engagements', to: '/engagements' },
   { label: 'Products', to: '/products' },
+  { label: 'AI Operations', to: '/services#ai-operations' },
 ];
 
 const COMPANY_LINKS = [
