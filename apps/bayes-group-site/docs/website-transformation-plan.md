@@ -130,10 +130,10 @@ Everything below is on the live site today or proposed by the brief. Nothing new
 | C13 | Engagement durations (all tiers) and service durations | Services, Engagements | Approve one reconciled set (Phase 3 draft) |
 | C14 | Course list, formats and durations | Training | Confirm which you will deliver |
 | C15 | Posterra: 12 cloud providers; connectors for Entra ID, ServiceNow, Workday, Salesforce; signed evidence packs for EU AI Act, ISO/IEC 42001, NIST AI RMF; runs on laptop, DGX Spark, AKS | Home, Products | Code exists for each (checked against Posterra `9f997ff`). Confirm which were tested against real tenants/clusters, and label Posterra's maturity (0.6.0) |
-| C16 | Three "Systems we design, build and run" examples | Home | **Answered 2026-12-04: real past work.** Phase 2 shows them as "Systems our founder has designed and delivered", attributed to John Platais's work, organizations not named. Confirm the wording and that each description can be published without the organization's permission |
+| C16 | Three "Systems we design, build and run" examples | Home | **Answered 2026-12-04: real past work.** Phase 2 shows them as "Systems our founder has designed and delivered", attributed to John Platais's work, organizations not named. **Confirmed 2026-12-04:** wording approved and the descriptions can be published without naming or asking the organizations |
 | C17 | Founder photo | About | Confirm approved |
-| C18 | "We reply within one business day" | Contact | A service commitment. Confirm you can keep it, or soften it ("We usually reply within a day") |
-| C19 | Home credibility panel: "FinTech and manufacturing: AI and data leadership"; founder paragraph "led machine-learning work in financial technology and enterprise AI and data platforms in manufacturing" | Home | Rewritten in Phase 2 from the About text, without naming employers. Confirm accurate |
+| C18 | "We reply within one business day" | Contact | **Confirmed 2026-12-04:** keep as written |
+| C19 | Home credibility panel: "FinTech and manufacturing: AI and data leadership"; founder paragraph "led machine-learning work in financial technology and enterprise AI and data platforms in manufacturing" | Home | **Confirmed 2026-12-04:** accurate |
 
 ## 6. Proposed information architecture
 
