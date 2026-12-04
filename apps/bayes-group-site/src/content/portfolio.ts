@@ -1,7 +1,6 @@
 // Service portfolio (Phase 3). The four emphasized service lines follow the brief's commercial priorities.
-// DRAFT COMMERCIAL CONTENT: every line, deliverable and engagement link here is a draft commitment awaiting
-// founder approval (docs/service-portfolio.md, decision D4). Nothing here states prices, staffing levels,
-// service levels or guaranteed results.
+// Approved by the founder 2026-12-04 (docs/service-portfolio.md, decision D4); changes need approval again.
+// Nothing here states prices, staffing levels, service levels or guaranteed results.
 import type { IconName } from '../components/Icons';
 
 export type ServiceLine = {

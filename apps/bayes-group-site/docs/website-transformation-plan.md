@@ -5,7 +5,7 @@ The Bayes Group website (thebayesgroup.com). Phase 1 of 10: discovery and baseli
 **Progress (branch `bayes-transformation`, not deployed):**
 - Phase 1 discovery and baseline: done (`28fe176`).
 - Phase 2 brand and design system, new Home and navigation: done (`5377a75`).
-- Phase 3 commercial enablement: built 2026-12-04. Four service-line pages, ten engagement offerings, `/solutions`, `/industries`. Commercial content is **DRAFT pending D4** (`docs/service-portfolio.md`, `docs/commercial-engagements.md`).
+- Phase 3 commercial enablement: built 2026-12-04. Four service-line pages, ten engagement offerings, `/solutions`, `/industries`. Commercial content **approved 2026-12-04** (D4; `docs/service-portfolio.md`, `docs/commercial-engagements.md`).
 
 This file is public, like the rest of this repository. Detailed security findings, the threat model and the attack surface inventory are kept in a private location, as the brief requires. Only a summary appears here.
 
@@ -130,9 +130,9 @@ Everything below is on the live site today or proposed by the brief. Nothing new
 | C8 | ~30 years in technology; ~20 years in leadership | Proposed (brief) | Confirm exact figures |
 | C9 | Master's research on gradient boosting and GNNs for configuration management databases | About | Confirm OK to publish |
 | C10 | Public title: "Founder & Principal" | About, JSON-LD says "Founder" | Choose one |
-| C11 | "Every engagement is led by our founder" / "a senior data scientist leads every engagement" | Home, About ("he leads every engagement personally") | Confirm as a standing commitment. Phase 3 removed the Enterprise tier's "Senior, founder-led delivery" and adds no new instance |
-| C12 | "A senior data scientist on call", "Priority support" | Engagements | **Removed in Phase 3** (branch). Managed AI Engineering replaces Partner without either promise |
-| C13 | Engagement durations (all tiers) and service durations | Services, Engagements | Phase 3 draft: durations now appear only on the ten offerings (`docs/commercial-engagements.md` section 1); the per-service "2 to 6 weeks" is gone. Build (6 to 12 weeks) became the Agentic AI Accelerator at 4 to 8 weeks. Approve with D4 |
+| C11 | "Every engagement is led by our founder" / "a senior data scientist leads every engagement" | Home, About ("he leads every engagement personally") | **Resolved 2026-12-04:** reworded to "he sets the standard every engagement is held to" (in case staffing grows); the Enterprise tier's "Senior, founder-led delivery" removed |
+| C12 | "A senior data scientist on call", "Priority support" | Engagements | **Removed in Phase 3; removal approved 2026-12-04.** Managed AI Engineering replaces Partner without either promise |
+| C13 | Engagement durations (all tiers) and service durations | Services, Engagements | Phase 3 draft: durations now appear only on the ten offerings (`docs/commercial-engagements.md` section 1); the per-service "2 to 6 weeks" is gone. Build (6 to 12 weeks) became the Agentic AI Accelerator at 4 to 8 weeks. **Approved 2026-12-04** |
 | C14 | Course list, formats and durations | Training | Confirm which you will deliver |
 | C15 | Posterra: 12 cloud providers; connectors for Entra ID, ServiceNow, Workday, Salesforce; signed evidence packs for EU AI Act, ISO/IEC 42001, NIST AI RMF; runs on laptop, DGX Spark, AKS | Home, Products | Code exists for each (checked against Posterra `9f997ff`). Confirm which were tested against real tenants/clusters, and label Posterra's maturity (0.6.0) |
 | C16 | Three "Systems we design, build and run" examples | Home | **Answered 2026-12-04: real past work.** Phase 2 shows them as "Systems our founder has designed and delivered", attributed to John Platais's work, organizations not named. **Confirmed 2026-12-04:** wording approved and the descriptions can be published without naming or asking the organizations |
@@ -188,7 +188,7 @@ Order follows the brief's phases. Each phase ends with a commit series on this b
 - **D10.** How the build happens: (a) Claude Code works directly on this feature branch, phase by phase, reusing the pipeline's tests and scanners; or (b) one pipeline run per phase, targeting this branch. Recommended: **(a)** for Phases 2 to 6. These phases are design-heavy and span many files, and the pipeline's one-run-one-PR-to-main flow does not match a long-lived release-gated branch. The pipeline's checks still apply.
 
 **Before Phase 3:**
-- **D4.** Service lines and the four emphasized offerings (including Fractional AI Leadership, which is new); the draft packages and durations will come to you as a table to approve. No prices. **Status 2026-12-04:** built as a draft on the branch; approval tables in `docs/service-portfolio.md` and `docs/commercial-engagements.md` (section 5 lists the decisions).
+- **D4.** Service lines and the four emphasized offerings (including Fractional AI Leadership, which is new); the draft packages and durations will come to you as a table to approve. No prices. **Approved 2026-12-04** as built (four lines, ten offerings, durations, merged assessment, C12 removals); record in `docs/commercial-engagements.md` section 5.
 
 **Before Phase 5:**
 - Claims C1 to C14 and C17 to C19 in section 5.

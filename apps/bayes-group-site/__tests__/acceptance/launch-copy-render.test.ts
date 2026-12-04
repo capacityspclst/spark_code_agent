@@ -96,7 +96,7 @@ describe('home copy', () => {
     const text = norm(screen.getByRole('main').textContent);
     expect(text).toContain('US patents listing our founder as an inventor');
     expect(text).toContain('These are the credentials of our founder, John Platais.');
-    expect(text).toContain('He leads every engagement personally.');
+    expect(text).toContain('He sets the standard every engagement is held to.');
     expect(FOUNDER.text.join(' ')).not.toMatch(/today leads/i);
   });
 

@@ -1,7 +1,7 @@
 # Service portfolio
 
-> **DRAFT. Awaiting founder approval (decision D4 in `website-transformation-plan.md`).**
-> Service lines, their scope and their order are proposed commercial strategy from the brief, sections 10 to 12. Nothing here is a binding commitment. There are no prices, staffing levels, service levels or guaranteed results, and none should be added without founder approval.
+> **Approved by the founder 2026-12-04 (decision D4 in `website-transformation-plan.md`).** Changes to lines, scope or order need approval again.
+> Service lines, their scope and their order follow the brief, sections 10 to 12. There are no prices, staffing levels, service levels or guaranteed results, and none should be added without founder approval.
 
 Phase 3 of the website transformation, 2026-12, branch `bayes-transformation`. Content lives in `src/content/portfolio.ts`; engagement packages are in `commercial-engagements.md`.
 
@@ -44,7 +44,7 @@ Every line page follows the same order, matching the brief's per-service require
 - **The work:** readiness and opportunity assessment; use-case prioritization and business cases; roadmap and operating model; technology and vendor evaluation; governance guidance; delivery oversight.
 - **Engagements:** Executive AI Workshop, AI Opportunity Assessment, AI Strategy Jumpstart, Fractional Chief AI Officer.
 - **Posterra:** not required. Mentioned as one option when governance needs a control plane.
-- **New offering.** The brief lists it as priority 1. Please confirm it is something you want to sell now.
+- **New offering**, priority 1 in the brief; approved 2026-12-04.
 
 ### AI FinOps & Governance
 - **For:** organizations whose AI spend, tools and agents have grown without an owner.
@@ -73,9 +73,9 @@ Every line page follows the same order, matching the brief's per-service require
 - **Sector first:** `/industries` covers manufacturing, financial services, professional services, retail and distribution, and small and mid-sized businesses. It shows applications, the services that fit, and links to real past work. There are no client names, case studies or certifications, and no invented scenarios, so no "hypothetical" labels are needed.
 - **Contact:** topics follow the lines (Fractional AI Leadership, AI FinOps & Governance, Agentic AI Engineering, Posterra Implementation, Training, Not sure yet). Phase 6 makes the topic follow the link that brought the visitor.
 
-## 5. Open items
+## 5. Decisions and open items
 
-- **D4:** approve the four lines, their order and their scope.
-- **C11:** "he leads every engagement personally" (Home founder section, About). Phase 3 adds no new founder-led promise; the Enterprise tier's "Senior, founder-led delivery" was removed.
+- **D4 approved 2026-12-04:** the four lines, their order and their scope.
+- **C11 resolved 2026-12-04:** "he leads every engagement personally" (Home founder section, About) was reworded to "he sets the standard every engagement is held to", so the copy stays true as the team grows. No page promises that the founder personally delivers every engagement.
 - **C14:** Training catalogue and durations (Phase 5).
 - **C15:** Posterra capability and maturity claims (Phase 4).

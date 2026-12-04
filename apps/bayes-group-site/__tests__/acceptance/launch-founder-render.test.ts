@@ -42,7 +42,7 @@ const CREDENTIALS = [
 const BIO1 =
   'John is an enterprise AI and data platform leader. He spent twelve years in financial technology leading machine-learning work and building a data science team, and today leads enterprise AI and data platforms in manufacturing. He is a listed inventor on 35 US patents.';
 const BIO2 =
-  "His master's research applied gradient boosting and graph neural networks to enterprise configuration management databases. He founded The Bayes Group to bring the same rigor to businesses of every size, and he leads every engagement personally.";
+  "His master's research applied gradient boosting and graph neural networks to enterprise configuration management databases. He founded The Bayes Group to bring the same rigor to businesses of every size, and he sets the standard every engagement is held to.";
 
 function headshots(scope: Element): HTMLImageElement[] {
   return Array.from(scope.querySelectorAll('img')).filter(

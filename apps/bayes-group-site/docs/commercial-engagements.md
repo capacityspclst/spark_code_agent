@@ -1,7 +1,7 @@
 # Commercial engagements
 
-> **DRAFT. Awaiting founder approval (decisions D4 and C13 in `website-transformation-plan.md`).**
-> The durations, deliverables and customer responsibilities below are draft commercial commitments (brief section 11). They are shown on `/engagements` as indicative, with "every engagement is scoped with you before it begins". There are no prices, staffing levels, service levels or guaranteed results.
+> **Approved by the founder 2026-12-04 (decisions D4 and C13 in `website-transformation-plan.md`).** Any change to offerings, durations, deliverables or responsibilities needs approval again.
+> The durations, deliverables and customer responsibilities below are commercial commitments (brief section 11). They are shown on `/engagements` as indicative, with "every engagement is scoped with you before it begins". There are no prices, staffing levels, service levels or guaranteed results.
 
 Phase 3 of the website transformation, 2026-12, branch `bayes-transformation`. Content lives in `src/content/engagements.ts`; the service lines are in `service-portfolio.md`.
 
@@ -50,10 +50,10 @@ The acceptance suite `__tests__/acceptance/commercial-pages-2026.test.ts` fails 
 
 `/engagements#jumpstart`, `#build`, `#partner` and `#enterprise` land on their successors through hidden anchors. Every offering also has its own anchor (`/engagements#{id}`), used by the service-line pages, `/services` and `/solutions`.
 
-## 5. Decisions for the founder
+## 5. Founder decisions (2026-12-04)
 
-1. Approve the ten offerings and the Enterprise band, or strike any you will not sell now.
-2. Approve each indicative duration, especially the Accelerator at **4 to 8 weeks** (was Build, 6 to 12).
-3. Approve the merged AI Spend & Governance Assessment, or split it back into the brief's two offerings.
-4. Confirm the customer responsibilities are what you would actually ask of a client.
-5. C11: keep or reword "he leads every engagement personally" on Home and About.
+1. The ten offerings and the Enterprise band: **approved**.
+2. Indicative durations, including the Accelerator at 4 to 8 weeks (was Build, 6 to 12): **approved**.
+3. The merged AI Spend & Governance Assessment: **approved**.
+4. Removing "senior data scientist on call", "Priority support" and "Senior, founder-led delivery": **approved**.
+5. C11: "he leads every engagement personally" **reworded** on Home and About to "he sets the standard every engagement is held to", in case staffing grows.

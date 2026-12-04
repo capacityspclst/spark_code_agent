@@ -3,7 +3,7 @@
 Current-state page spec for the website transformation (2026-12, branch `bayes-transformation`), updated for Phase 3.
 - **Brand and design system** (colour, type, tokens, components, motifs, motion, accessibility rules): `docs/brand-and-design-system.md`.
 - **Plan, claims register and decisions:** `docs/website-transformation-plan.md`.
-- **Service lines and engagements (DRAFT, awaiting founder approval D4):** `docs/service-portfolio.md`, `docs/commercial-engagements.md`.
+- **Service lines and engagements (approved by the founder 2026-12-04, D4):** `docs/service-portfolio.md`, `docs/commercial-engagements.md`.
 
 Phase 2 changed the look of every page, rebuilt Home, and introduced the grouped header and footer. Phase 3 re-cut Services into four service lines with their own pages, rebuilt Engagements around ten offerings, and added Solutions and Industries. Products, Training and About content is unchanged until Phases 4 and 5.
 

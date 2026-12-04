@@ -1,4 +1,4 @@
-// Engagement offerings (Phase 3). DRAFT COMMERCIAL CONTENT awaiting founder approval (docs/commercial-engagements.md).
+// Engagement offerings (Phase 3). Approved by the founder 2026-12-04 (D4, docs/commercial-engagements.md); changes need approval again.
 // Durations are indicative. No prices, staffing levels, service levels or guaranteed results.
 // Reconciles the earlier Jumpstart / Build / Partner / Enterprise tiers with the brief's ten offerings.
 import type { IconName } from '../components/Icons';

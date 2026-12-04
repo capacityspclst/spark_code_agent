@@ -125,6 +125,14 @@ describe('content model', () => {
     expect(text).not.toMatch(/certified|accredited/i);
   });
 
+  test('no page promises the founder personally delivers every engagement (claim C11, reworded 2026-12-04)', () => {
+    const { FOUNDER } = require('../../src/content/home');
+    const about = require('../../src/content/about');
+    const text = allText([FOUNDER, about, OFFERINGS, ENTERPRISE, SERVICE_LINES]);
+    expect(text).not.toMatch(/leads every engagement|every engagement personally|founder-led delivery|led by our founder/i);
+    expect(text).toContain('sets the standard every engagement is held to');
+  });
+
   test('contact topics follow the service lines', () => {
     expect([...HELP_OPTIONS]).toEqual([
       'Fractional AI Leadership',

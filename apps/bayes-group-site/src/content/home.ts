@@ -183,7 +183,7 @@ export const FOUNDER = {
   role: 'Founder & Principal',
   text: [
     'John founded The Bayes Group to bring evidence-driven engineering to organizations of every size.',
-    'He has led machine-learning work in financial technology and enterprise AI and data platforms in manufacturing, is a listed inventor on 35 US patents, and built Posterra. He leads every engagement personally.',
+    'He has led machine-learning work in financial technology and enterprise AI and data platforms in manufacturing, is a listed inventor on 35 US patents, and built Posterra. He sets the standard every engagement is held to.',
   ],
   image: { src: '/images/founder-john-platais.jpg', srcSmall: '/images/founder-john-platais-320.jpg', alt: 'John Platais' },
   link: { label: 'About John and the company', to: '/about' },
