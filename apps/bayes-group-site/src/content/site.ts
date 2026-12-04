@@ -6,7 +6,7 @@ export const COPYRIGHT = '\u00a9 2026 The Bayes Group';
 export const CONTACT_EMAIL = 'info@thebayesgroup.com';
 export type NavItem = { label: string; to: string; children?: { label: string; to: string; description?: string }[]; match?: string[] };
 
-// Primary navigation (Phase 3). Industries sits under Solutions to keep the bar to six items; Posterra moves to /posterra in Phase 4.
+// Primary navigation. Industries sits under Solutions to keep the bar to six items. Posterra lives at /posterra (Phase 4).
 export const NAV: NavItem[] = [
   {
     label: 'Solutions',
@@ -31,7 +31,17 @@ export const NAV: NavItem[] = [
       { label: 'How we build', to: '/systems', description: 'Our engineering approach' },
     ],
   },
-  { label: 'Posterra', to: '/products', match: ['/products', '/posterra'] },
+  {
+    label: 'Posterra',
+    to: '/posterra',
+    match: ['/posterra'],
+    children: [
+      { label: 'Overview', to: '/posterra', description: 'One control plane for your AI ecosystem' },
+      { label: 'Capabilities', to: '/posterra/capabilities', description: 'What ships today, and what is planned' },
+      { label: 'Architecture and deployment', to: '/posterra/architecture', description: 'Where it sits, what it needs, where it runs' },
+      { label: 'Implementation and support', to: '/services/posterra-implementation', description: 'Posterra deployed and run with you' },
+    ],
+  },
   { label: 'Training', to: '/training' },
   { label: 'Insights', to: '/insights' },
   { label: 'About', to: '/about' },
@@ -86,8 +96,6 @@ export function getPageTitle(pathname: string): string {
       return PAGE_TITLES.about;
     case '/contact':
       return PAGE_TITLES.contact;
-    case '/products':
-      return PAGE_TITLES.products;
     case '/insights':
       return PAGE_TITLES.insights;
     default:

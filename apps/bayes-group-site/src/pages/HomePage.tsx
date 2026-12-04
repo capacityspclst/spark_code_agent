@@ -13,7 +13,7 @@ import {
   FOUNDER,
   CLOSING,
 } from '../content/home';
-import { POSTERRA_DEMO_URL } from '../content/products';
+import { POSTERRA_DEMO_URL } from '../content/posterra';
 import { ArrowIcon, CheckIcon, IconTile } from '../components/Icons';
 import type { IconName } from '../components/Icons';
 import ArticleCard from '../components/ArticleCard';

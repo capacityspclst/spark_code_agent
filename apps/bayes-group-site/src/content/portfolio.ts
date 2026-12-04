@@ -119,7 +119,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     ],
     posterra: {
       text: 'Posterra provides the gateway, policies, cost ledger, inventory and evidence packs this service runs on. We can also work with the tools you already have.',
-      link: { label: 'See Posterra', to: '/products' },
+      link: { label: 'See Posterra', to: '/posterra' },
     },
     engagements: ['ai-spend-governance-assessment', 'posterra-implementation', 'managed-ai-operations'],
     related: ['posterra-implementation', 'fractional-ai-leadership'],
@@ -169,7 +169,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     ],
     posterra: {
       text: "Agents we build can run through Posterra's gateway and policies for tracing, cost and control. You don't need Posterra: we build on the stack you have.",
-      link: { label: 'See Posterra', to: '/products' },
+      link: { label: 'See Posterra', to: '/posterra' },
     },
     engagements: ['agentic-ai-accelerator', 'private-ai-deployment', 'managed-ai-engineering'],
     related: ['fractional-ai-leadership', 'ai-finops-governance'],
@@ -218,7 +218,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     ],
     posterra: {
       text: 'Posterra is Apache-2.0 open source, currently at version 0.6. Our support covers what we deploy and agree with you; it is not a vendor service-level agreement.',
-      link: { label: 'See Posterra', to: '/products' },
+      link: { label: 'See Posterra', to: '/posterra' },
     },
     engagements: ['posterra-implementation', 'managed-ai-operations'],
     related: ['ai-finops-governance', 'agentic-ai-engineering'],

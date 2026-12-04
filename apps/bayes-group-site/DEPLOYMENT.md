@@ -18,7 +18,9 @@
 - `dist/engagements/index.html`
 - `dist/about/index.html`
 - `dist/contact/index.html`
-- `dist/products/index.html`
+- `dist/posterra/index.html`
+- `dist/posterra/capabilities/index.html`
+- `dist/posterra/architecture/index.html`
 - `dist/insights/index.html`
 - `dist/insights/measure-ai-roi-before-you-build/index.html`
 - `dist/insights/where-does-your-ai-money-go/index.html`
@@ -51,7 +53,10 @@ The live site runs on Cloudflare Workers static assets, built by Workers Builds 
 `wrangler.jsonc` serves `dist/`, returns `404.html` with status 404 for unknown addresses (`not_found_handling: "404-page"`) and serves pages without a trailing slash (`/services/` redirects to `/services`), matching the canonical links and sitemap. It also turns off the `thebayesgroup.<account>.workers.dev` address and per-version preview URLs (`workers_dev: false`, `preview_urls: false`), so the site is served only on thebayesgroup.com; set in the file because a dashboard toggle is undone by the next deploy. Non-production branch builds still check that the site builds. `public/_headers` sets the security headers below (the CSP allows Cloudflare Web Analytics, which Cloudflare injects at the edge: its script from static.cloudflareinsights.com and its beacon to cloudflareinsights.com) and a long cache on `assets/`. `.node-version` pins Node 24 for the build.
 
 ## SEO files
-`dist/` also contains `robots.txt` (allows everything and points to the sitemap), `sitemap.xml` (generated at build by the prerender step; it lists the eight pages at https://thebayesgroup.com: `/`, `/services`, `/products`, `/systems`, `/training`, `/engagements`, `/about`, `/contact`, plus `/insights` and the three articles `/insights/measure-ai-roi-before-you-build`, `/insights/where-does-your-ai-money-go` and `/insights/ai-use-policy-small-business`), `favicon.svg` (linked from every page), `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `images/og-card.png` (the link-sharing card) and `dist/images/` (holds the site's photos). All of these except `sitemap.xml` are copied from `public/`.
+`dist/` also contains `robots.txt` (allows everything and points to the sitemap), `sitemap.xml` (generated at build by the prerender step; it lists the eight pages at https://thebayesgroup.com: `/`, `/services`, `/posterra`, `/systems`, `/training`, `/engagements`, `/about`, `/contact`, plus `/insights` and the three articles `/insights/measure-ai-roi-before-you-build`, `/insights/where-does-your-ai-money-go` and `/insights/ai-use-policy-small-business`), `favicon.svg` (linked from every page), `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `images/og-card.png` (the link-sharing card) and `dist/images/` (holds the site's photos). All of these except `sitemap.xml` are copied from `public/`.
+
+## Redirects
+`public/_redirects` (copied to `dist/_redirects`) answers `/products` and `/products/` with a 301 to `/posterra`, the Posterra overview's address since Phase 4. The app also sends `/products` to `/posterra` in the browser, for in-app links and local preview servers that ignore `_redirects`. After a deploy, check: `curl -sI https://thebayesgroup.com/products` returns `301` with `location: /posterra`.
 
 ## Security headers
 Set these headers on the host:

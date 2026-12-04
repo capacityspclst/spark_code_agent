@@ -8,7 +8,7 @@ export const HERO = {
   valueProp:
     'The Bayes Group designs, builds and operates intelligent systems that turn AI potential into measurable business value, for growing businesses and enterprise teams alike.',
   primary: { label: 'Explore our services', to: '/services' },
-  secondary: { label: 'Discover Posterra', to: '/products' },
+  secondary: { label: 'Discover Posterra', to: '/posterra' },
   chartCaption: 'Prior belief, new evidence, a sharper answer. Every engagement works this way.',
   legend: [
     { key: 'prior', label: 'What you believe today' },
@@ -109,7 +109,7 @@ export const POSTERRA = {
   github: { label: 'View on GitHub', href: 'https://github.com/capacityspclst/posterra' },
   implement: { label: 'Implementation and support', to: '/services/posterra-implementation' },
   operate: { label: 'Have us run it for you', to: '/engagements#managed-ai-operations' },
-  more: { label: 'More about Posterra', to: '/products' },
+  more: { label: 'More about Posterra', to: '/posterra' },
   diagram: {
     sources: { title: 'Your people and agents', items: ['Builders in Posterra Studio', 'AI agents', 'Apps and scripts'] },
     core: { title: 'Posterra', items: ['Gateway', 'Policies', 'Ledger', 'Inventory', 'Traces'] },

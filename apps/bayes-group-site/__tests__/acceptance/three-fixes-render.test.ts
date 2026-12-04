@@ -226,7 +226,9 @@ const GROUPS: Array<[string, Array<[string, string]>]> = [
   [
     'Posterra',
     [
-      ['Overview', '/products'],
+      ['Overview', '/posterra'],
+      ['Capabilities', '/posterra/capabilities'],
+      ['Architecture', '/posterra/architecture'],
       ['Live demo', 'https://demo.thebayesgroup.com/'],
       ['Source on GitHub', 'https://github.com/capacityspclst/posterra'],
     ],
@@ -248,7 +250,7 @@ function linkName(a: Element): string {
 }
 
 describe('footer: brand column and four link groups', () => {
-  test.each(['/', '/contact', '/systems', '/products'])('footer on %s', (p) => {
+  test.each(['/', '/contact', '/systems', '/posterra'])('footer on %s', (p) => {
     renderAt(p);
     const footer = screen.getByRole('contentinfo');
     const nav = footer.querySelector('nav[aria-label="Footer"]');

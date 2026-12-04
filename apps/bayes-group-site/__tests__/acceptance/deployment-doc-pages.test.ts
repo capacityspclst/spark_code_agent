@@ -59,8 +59,8 @@ describe('DEPLOYMENT.md: SEO files', () => {
       throw new Error(`"## SEO files" should say the sitemap lists the eight pages. Section: ${s}`);
     }
     expect(s).not.toMatch(/\b(five|seven)\s+pages\b/i);
-    if (!/(^|[^\w/])\/products(?![\w/-])/.test(raw)) {
-      throw new Error(`"## SEO files" does not list /products. Section:\n${raw}`);
+    if (!/(^|[^\w/])\/posterra(?![\w/-])/.test(raw)) {
+      throw new Error(`"## SEO files" does not list /posterra. Section:\n${raw}`);
     }
   });
 

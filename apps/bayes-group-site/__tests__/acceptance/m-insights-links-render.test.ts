@@ -83,18 +83,18 @@ describe('article body links', () => {
     expect(links).toHaveLength(1);
   });
 
-  test('the Posterra link is a router link to /products', async () => {
+  test('the Posterra link is a router link to /posterra', async () => {
     const user = userEvent.setup();
     renderAt('/insights/where-does-your-ai-money-go');
     const main = screen.getByRole('main');
     const link = within(main)
       .getAllByRole('link', { name: 'Posterra' })
-      .find((a) => a.getAttribute('href') === '/products');
+      .find((a) => a.getAttribute('href') === '/posterra');
     expect(link).toBeTruthy();
     expect(norm(main.textContent)).not.toContain('[Posterra]');
     await user.click(link!);
     await waitFor(() =>
-      expect(norm(within(screen.getByRole('main')).getByRole('heading', { level: 1 }).textContent)).toBe('Products'),
+      expect(norm(within(screen.getByRole('main')).getByRole('heading', { level: 1 }).textContent)).toBe('One control plane for your AI ecosystem.'),
     );
   });
 

@@ -5,7 +5,7 @@ Current-state page spec for the website transformation (2026-12, branch `bayes-t
 - **Plan, claims register and decisions:** `docs/website-transformation-plan.md`.
 - **Service lines and engagements (approved by the founder 2026-12-04, D4):** `docs/service-portfolio.md`, `docs/commercial-engagements.md`.
 
-Phase 2 changed the look of every page, rebuilt Home, and introduced the grouped header and footer. Phase 3 re-cut Services into four service lines with their own pages, rebuilt Engagements around ten offerings, and added Solutions and Industries. Products, Training and About content is unchanged until Phases 4 and 5.
+Phase 2 changed the look of every page, rebuilt Home, and introduced the grouped header and footer. Phase 3 re-cut Services into four service lines with their own pages, rebuilt Engagements around ten offerings, and added Solutions and Industries. Phase 4 replaced Products with three Posterra pages at `/posterra`. Training and About content is unchanged until Phase 5.
 
 ## Users and goal
 **Users:** owners, operations leaders and technical managers at small and medium-sized businesses, and enterprise leaders. They arrive from search, referrals or shared links, often on a phone, and they distrust AI hype. Many already pay for AI tools and want that spend under control.
@@ -21,7 +21,7 @@ Phase 2 changed the look of every page, rebuilt Home, and introduced the grouped
 **Secondary paths**
 - Outcome links on Home → the service that delivers each outcome.
 - Capability tiles → `/services#…` (the old anchors, which land on the matching service-line card); **All services** → `/services`.
-- Posterra showcase → live demo (new tab), GitHub (new tab), **More about Posterra** (`/products`), **Have us run it for you** (`/engagements#managed-ai-operations`), **Implementation and support** (`/services/posterra-implementation`).
+- Posterra showcase → live demo (new tab), GitHub (new tab), **More about Posterra** (`/posterra`), **Have us run it for you** (`/engagements#managed-ai-operations`), **Implementation and support** (`/services/posterra-implementation`).
 - **Problem first:** Solutions → a problem → its service page, its first engagement (`/engagements#{id}`) or an article.
 - **Sector first:** Industries → a sector → the services that fit, or past work on Home (`/#past-work`).
 - **Service first:** Services → a line page → How to start (engagement cards) → Book a consultation.
@@ -29,8 +29,8 @@ Phase 2 changed the look of every page, rebuilt Home, and introduced the grouped
 - Footer → every section, the Posterra demo and source.
 
 ## Pages
-- `/`, `/solutions`, `/industries`, `/services`, `/services/fractional-ai-leadership`, `/services/ai-finops-governance`, `/services/agentic-ai-engineering`, `/services/posterra-implementation`, `/products` (Posterra; labelled "Posterra" in navigation, URL unchanged until Phase 4), `/systems` ("How we build"), `/training`, `/engagements`, `/about`, `/contact`, `/insights` and three articles, `404.html`. An unknown `/services/{slug}` renders Page not found.
-- Prerendering follows `PAGES` in `src/seo.ts`. `sitemap.xml` (18 URLs) and `robots.txt`.
+- `/`, `/solutions`, `/industries`, `/services`, `/services/fractional-ai-leadership`, `/services/ai-finops-governance`, `/services/agentic-ai-engineering`, `/services/posterra-implementation`, `/posterra`, `/posterra/capabilities`, `/posterra/architecture` (`/products` answers 301 to `/posterra`), `/systems` ("How we build"), `/training`, `/engagements`, `/about`, `/contact`, `/insights` and three articles, `404.html`. An unknown `/services/{slug}` renders Page not found.
+- Prerendering follows `PAGES` in `src/seo.ts`. `sitemap.xml` (20 URLs) and `robots.txt`.
 
 ## Home (`/`)
 Section letters follow the brief. Content lives in `src/content/home.ts`; the page is `src/pages/HomePage.tsx`.
@@ -56,8 +56,8 @@ Section letters follow the brief. Content lives in `src/content/home.ts`; the pa
 - Nothing scrolls sideways at 390px.
 
 ## Header and footer
-- **Header:** wordmark; Solutions and Services (each a link plus a disclosure button for its pages), Posterra, Training, Insights, About; **Book a consultation**. Industries sits under Solutions so the bar keeps six items. Desktop from 1100px; below that, the Menu button and panel with the sub-pages listed under each section. The active section has an amber underline; Solutions is active on `/industries`.
-- **Footer:** brand column (wordmark, "Fractional AI leadership, AI FinOps and governance, agentic AI engineering and training.", location line, email), then Solutions, Services, Posterra and Company groups (two columns from 768px, four from 1024px), then the copyright and "Evidence. Engineering. Impact."
+- **Header:** wordmark; Solutions, Services and Posterra (each a link plus a disclosure button for its pages; Posterra's lists Overview, Capabilities, Architecture and deployment, Implementation and support), Training, Insights, About; **Book a consultation**. Industries sits under Solutions so the bar keeps six items. Desktop from 1100px; below that, the Menu button and panel with the sub-pages listed under each section. The active section has an amber underline; Solutions is active on `/industries`.
+- **Footer:** brand column (wordmark, "Fractional AI leadership, AI FinOps and governance, agentic AI engineering and training.", location line, email), then Solutions, Services, Posterra (Overview, Capabilities, Architecture, Live demo, Source on GitHub) and Company groups (two columns from 768px, four from 1024px), then the copyright and "Evidence. Engineering. Impact."
 
 ## Commercial pages (Phase 3)
 Content: `src/content/portfolio.ts`, `engagements.ts`, `solutions.ts`, `industries.ts`. Every page ends with the navy **ContactBand** (eyebrow "Next step", h2, Book a consultation, one secondary link).
@@ -68,8 +68,14 @@ Content: `src/content/portfolio.ts`, `engagements.ts`, `solutions.ts`, `industri
 - **Solutions (`/solutions`):** h1 "Start from your problem", link to Industries; eight problem cards (two columns from 1024px), each with Service, A way to start (with duration) and Read first.
 - **Industries (`/industries`):** h1 "Where we apply AI", jump links; five sections (manufacturing, financial services, professional services, retail and distribution, small and medium-sized businesses), alternating white and cloud: intro, founder experience or past-work link where true, a note where needed (financial services: not legal or regulatory advice), Where AI helps, Services that fit. No client names, case studies or invented scenarios.
 
+## Posterra pages (Phase 4)
+Content: `src/content/posterra.ts`; positioning and sources: `docs/posterra-product-positioning.md`. Each page's navy hero starts with the Posterra tabs (Overview, Capabilities, Architecture; the current one underlined in amber) and ends with the ContactBand ("Request a demonstration").
+
+- **Overview (`/posterra`):** eyebrow "Posterra · Open source · Apache-2.0", h1 "One control plane for your AI ecosystem.", lead, one sentence, Try the live demo and View source on GitHub (both new tab), version line (0.6.0, December 2026, release notes); the Posterra Home screenshot in a screen frame. Then Why Posterra; five pillar rows (name linking to `/posterra/capabilities#{pillar}`, summary, three capability chips); seven audiences as rows; gallery of eight real screens (two columns from 768px, each opens full size in a new tab, captioned); navy boundary note linking to the architecture page's boundaries; six ways to start.
+- **Capabilities (`/posterra/capabilities`):** breadcrumb, h1 "What Posterra does today", pillar jump links; legend (green "Available in 0.6.0", amber "Roadmap") with the pre-1.0 note; one section per pillar (`#build` … `#optimize`): capability cards (badge, name, one sentence, Documentation link to the Posterra docs, new tab), two columns for pillars with four capabilities, three otherwise; a dashed Roadmap box.
+- **Architecture (`/posterra/architecture`):** breadcrumb, h1 "How Posterra fits into your estate", jump links. `#diagram`: HTML diagram in a cloud panel: people and software (indigo box), AI outside Posterra (dashed box), labelled arrows (dashed where an integration is needed), Posterra's seven parts on navy, then local models, cloud providers, business systems and operations tools; caption explains solid and dashed. `#boundaries`: table (area, what Posterra sees, what it needs) that becomes stacked cards below 768px, plus the boundary sentence. `#deployment`: three cards with "You need". `#integrations`: six groups of chips. `#open-source`: four points, Built on, licence links, and a Releases panel (0.6.0 to 0.1.0).
+
 ## Other pages (look changed, content unchanged)
-- **Products:** Posterra introduction, audiences, what's inside, gallery, Runs where you do, CTA. Rebuilt in Phase 4.
 - **About:** the "Leadership" eyebrow above Founder. The generated office photo is gone.
 - **Training:** the banner photo is replaced by the data-grid motif; the catalog has a visually hidden h2.
 - **Contact:** generated photo removed. Topics now follow the service lines (see below).
@@ -96,7 +102,7 @@ See `docs/brand-and-design-system.md` section 8. Page-specific:
 
 **Contact topics:** Fractional AI Leadership, AI FinOps & Governance, Agentic AI Engineering, Posterra Implementation, Training, Not sure yet.
 
-**Insights:** the last paragraph of "where-does-your-ai-money-go" is exactly the text given in the task, with the links [Posterra](/products), [AI FinOps & Governance](/services/ai-finops-governance) and [book a consultation](/contact). All other article text is unchanged.
+**Insights:** the last paragraph of "where-does-your-ai-money-go" is exactly the text given in the task, with the links [Posterra](/posterra), [AI FinOps & Governance](/services/ai-finops-governance) and [book a consultation](/contact). All other article text is unchanged.
 
 **Search metadata:** titles are unchanged. Descriptions apply to the meta description, og:description and twitter:description.
 

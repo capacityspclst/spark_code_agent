@@ -2,7 +2,7 @@ import * as React from 'react';
 import { Link } from 'react-router-dom';
 import { Wordmark } from './Wordmark';
 import { COPYRIGHT, FOOTER_LINE, CONTACT_EMAIL, LOCATION_LINE } from '../content/site';
-import { POSTERRA_DEMO_URL } from '../content/products';
+import { POSTERRA_DEMO_URL, POSTERRA_REPO } from '../content/posterra';
 
 type FooterLink = { label: string; to?: string; href?: string };
 
@@ -29,9 +29,11 @@ const GROUPS: { title: string; links: FooterLink[] }[] = [
   {
     title: 'Posterra',
     links: [
-      { label: 'Overview', to: '/products' },
+      { label: 'Overview', to: '/posterra' },
+      { label: 'Capabilities', to: '/posterra/capabilities' },
+      { label: 'Architecture', to: '/posterra/architecture' },
       { label: 'Live demo', href: POSTERRA_DEMO_URL },
-      { label: 'Source on GitHub', href: 'https://github.com/capacityspclst/posterra' },
+      { label: 'Source on GitHub', href: POSTERRA_REPO },
     ],
   },
   {

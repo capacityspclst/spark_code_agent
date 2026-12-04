@@ -6,6 +6,7 @@ The Bayes Group website (thebayesgroup.com). Phase 1 of 10: discovery and baseli
 - Phase 1 discovery and baseline: done (`28fe176`).
 - Phase 2 brand and design system, new Home and navigation: done (`5377a75`).
 - Phase 3 commercial enablement: built 2026-12-04. Four service-line pages, ten engagement offerings, `/solutions`, `/industries`. Commercial content **approved 2026-12-04** (D4; `docs/service-portfolio.md`, `docs/commercial-engagements.md`).
+- Phase 4 Posterra product experience: built 2026-12-04. `/posterra`, `/posterra/capabilities`, `/posterra/architecture`; `/products` answers 301. Positioning and sources in `docs/posterra-product-positioning.md`; AI-specific security review in the private location. Open: C20, D11, D12.
 
 This file is public, like the rest of this repository. Detailed security findings, the threat model and the attack surface inventory are kept in a private location, as the brief requires. Only a summary appears here.
 
@@ -134,11 +135,12 @@ Everything below is on the live site today or proposed by the brief. Nothing new
 | C12 | "A senior data scientist on call", "Priority support" | Engagements | **Removed in Phase 3; removal approved 2026-12-04.** Managed AI Engineering replaces Partner without either promise |
 | C13 | Engagement durations (all tiers) and service durations | Services, Engagements | Phase 3 draft: durations now appear only on the ten offerings (`docs/commercial-engagements.md` section 1); the per-service "2 to 6 weeks" is gone. Build (6 to 12 weeks) became the Agentic AI Accelerator at 4 to 8 weeks. **Approved 2026-12-04** |
 | C14 | Course list, formats and durations | Training | Confirm which you will deliver |
-| C15 | Posterra: 12 cloud providers; connectors for Entra ID, ServiceNow, Workday, Salesforce; signed evidence packs for EU AI Act, ISO/IEC 42001, NIST AI RMF; runs on laptop, DGX Spark, AKS | Home, Products | Code exists for each (checked against Posterra `9f997ff`). Confirm which were tested against real tenants/clusters, and label Posterra's maturity (0.6.0) |
+| C15 | Posterra: 12 cloud providers; connectors for Entra ID, ServiceNow, Workday, Salesforce; signed evidence packs for EU AI Act, ISO/IEC 42001, NIST AI RMF; runs on laptop, DGX Spark, AKS | Home, Products | Code exists for each (checked against Posterra `9f997ff`). **Confirmed 2026-12-04: all of them tested against real tenants/clusters.** Maturity label (0.6.0) still shown |
 | C16 | Three "Systems we design, build and run" examples | Home | **Answered 2026-12-04: real past work.** Phase 2 shows them as "Systems our founder has designed and delivered", attributed to John Platais's work, organizations not named. **Confirmed 2026-12-04:** wording approved and the descriptions can be published without naming or asking the organizations |
 | C17 | Founder photo | About | Confirm approved |
 | C18 | "We reply within one business day" | Contact | **Confirmed 2026-12-04:** keep as written |
 | C19 | Home credibility panel: "FinTech and manufacturing: AI and data leadership"; founder paragraph "led machine-learning work in financial technology and enterprise AI and data platforms in manufacturing" | Home | **Confirmed 2026-12-04:** accurate |
+| C20 | Posterra integrations beyond C15 (agent platforms, spend sources such as SAP Concur, Ramp, Brex, observability destinations such as Splunk, Datadog, Dynatrace) | `/posterra/architecture` | Shown as "Supported in 0.6.0" from the Posterra docs. Confirm they were tested, or the page marks the untested ones |
 
 ## 6. Proposed information architecture
 
@@ -148,7 +150,7 @@ Follows the brief's suggested navigation, with fewer new pages: Industries is on
 |---|---|---|---|
 | Solutions | `/solutions` (new) | new | Problem-led: "control AI costs", "automate a process", "need AI leadership", "move a prototype to production"... each pointing to a service, an engagement and a resource |
 | Services | `/services` | existing | Re-cut into service lines (see Phase 3), anchors kept where possible |
-| Posterra | `/posterra` (new) | `/products` | **301 `/products` → `/posterra`**; possibly subpages later (architecture, deployment, implementation) |
+| Posterra | `/posterra` (new) | `/products` | **Built in Phase 4:** overview plus `/posterra/capabilities` and `/posterra/architecture`; `/products` answers 301 (`public/_redirects`) |
 | Training | `/training` | existing | Catalogue by audience |
 | Industries | `/industries` (new) | home examples | Built in Phase 3 without hypothetical scenarios: applications, services that fit, and links to real past work (C16), so no labels are needed. Nested under Solutions in the header to keep six items |
 | Insights | `/insights` | existing | URLs unchanged |
@@ -197,6 +199,11 @@ Order follows the brief's phases. Each phase ends with a commit series on this b
 - **D5.** Keep the `mailto:` contact (no backend, nothing to secure) or add a form backend (a Cloudflare Worker plus Email Routing and Turnstile, all free tiers, but new attack surface and a privacy update)? Recommended: keep `mailto:` and add the copy-address fallback.
 - **D6.** Approve the privacy notice text (and whether to get a legal review).
 
+**From Phase 4:**
+- **D11.** Publish candidate Posterra Enterprise (paid) features? Recommended: not until the open-core licensing proposal in the Posterra repo is decided. Not on the site now.
+- **D12.** Publish the Posterra v0.6.0 GitHub release (signed chart and images) before the website goes live: the site says 0.6.0, while GitHub's latest release is v0.4.0. Posterra repo action.
+- **Posterra security fixes** from the private AI security review (egress policy and the URL component, approval for write actions, output guardrails): Posterra core changes, separate authorization.
+
 **Before Phase 7:**
 - **D7.** DNS and email changes (CAA, DNSSEC, SPF, DMARC reporting and enforcement).
 - **D8.** GitHub settings you control: branch ruleset on `main`, Dependabot alerts.
@@ -209,6 +216,7 @@ Order follows the brief's phases. Each phase ends with a commit series on this b
 | This plan | `docs/website-transformation-plan.md` (here) |
 | Brand and design system | `docs/brand-and-design-system.md` (Phase 2; supersedes `DESIGN.md`) |
 | Service portfolio, engagements | `docs/service-portfolio.md`, `docs/commercial-engagements.md` (Phase 3, DRAFT) |
-| Content strategy, Posterra positioning | `docs/` (Phases 4 and 5) |
+| Posterra positioning | `docs/posterra-product-positioning.md` (Phase 4) |
+| Content strategy | `docs/` (Phase 5) |
 | Architecture, validation, runbook, deployment and rollback, backlog | `docs/` (Phases 7 to 10) |
 | Security documentation (§23.17), SBOM, test results | Private location, outside this public repository |

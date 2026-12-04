@@ -121,7 +121,7 @@ describe('A. Hero', () => {
     const links = Array.from(hero.querySelectorAll('a')).map((a) => [linkName(a), a.getAttribute('href')]);
     expect(links).toEqual([
       ['Explore our services', '/services'],
-      ['Discover Posterra', '/products'],
+      ['Discover Posterra', '/posterra'],
     ]);
   });
 
@@ -237,7 +237,7 @@ describe('E. Posterra showcase', () => {
     const more = within(s).getByRole('link', { name: 'More about Posterra' });
     const run = within(s).getByRole('link', { name: 'Have us run it for you' });
     const talk = within(s).getByRole('link', { name: 'Implementation and support' });
-    expect(more.getAttribute('href')).toBe('/products');
+    expect(more.getAttribute('href')).toBe('/posterra');
     expect(run.getAttribute('href')).toBe('/engagements#managed-ai-operations');
     expect(talk.getAttribute('href')).toBe('/services/posterra-implementation');
     expect(follows(more, run) && follows(run, talk)).toBe(true);
@@ -372,11 +372,11 @@ describe('header navigation', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
   });
 
-  test('the Services section is marked active on its pages, Posterra on /products', () => {
+  test('the Services section is marked active on its pages, Posterra on /posterra', () => {
     for (const [p, active] of [
       ['/engagements', 'Services'],
       ['/systems', 'Services'],
-      ['/products', 'Posterra'],
+      ['/posterra', 'Posterra'],
       ['/training', 'Training'],
     ]) {
       renderAt(p);
@@ -399,6 +399,7 @@ describe('header navigation', () => {
     expect(subs).toEqual([
       ['Industries'],
       ['Fractional AI Leadership', 'AI FinOps & Governance', 'Agentic AI Engineering', 'Posterra Implementation', 'Engagements', 'How we build'],
+      ['Capabilities', 'Architecture and deployment', 'Implementation and support'],
     ]);
     expect(within(panel).getByRole('link', { name: 'Book a consultation' }).getAttribute('href')).toBe('/contact');
     await user.keyboard('{Escape}');
@@ -423,7 +424,7 @@ describe('site-wide rules from the redesign', () => {
     }
   });
 
-  test.each(['/', '/services', '/products', '/training', '/about', '/contact', '/engagements', '/systems'])(
+  test.each(['/', '/services', '/posterra', '/training', '/about', '/contact', '/engagements', '/systems'])(
     '%s renders no inline style attributes and every new-tab link is rel noopener',
     (p) => {
       const { container } = renderAt(p);

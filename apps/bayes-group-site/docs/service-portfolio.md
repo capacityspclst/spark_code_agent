@@ -64,7 +64,7 @@ Every line page follows the same order, matching the brief's per-service require
 - **For:** IT and platform teams adopting Posterra.
 - **The work:** deployment; configuration; integration; dashboards and policies; customization; training and support.
 - **Engagements:** Posterra Implementation, Managed AI Operations.
-- **Guardrails in the copy:** Posterra is v0.6 and Apache-2.0. Support is "not a vendor service-level agreement". The connectors listed are the ones in the Posterra repository; which were tested against real tenants is open as claim C15 (Phase 4).
+- **Guardrails in the copy:** Posterra is v0.6 and Apache-2.0. Support is "not a vendor service-level agreement". The connectors listed are the ones in the Posterra repository, all tested against real tenants (C15, confirmed 2026-12-04).
 
 ## 4. Navigation and conversion paths
 
@@ -78,4 +78,4 @@ Every line page follows the same order, matching the brief's per-service require
 - **D4 approved 2026-12-04:** the four lines, their order and their scope.
 - **C11 resolved 2026-12-04:** "he leads every engagement personally" (Home founder section, About) was reworded to "he sets the standard every engagement is held to", so the copy stays true as the team grows. No page promises that the founder personally delivers every engagement.
 - **C14:** Training catalogue and durations (Phase 5).
-- **C15:** Posterra capability and maturity claims (Phase 4).
+- **C15 confirmed 2026-12-04:** every listed Posterra capability was tested against real tenants or clusters.

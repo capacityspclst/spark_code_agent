@@ -76,7 +76,7 @@ export const SOLUTIONS: Solution[] = [
     icon: 'lock',
     service: 'agentic-ai-engineering',
     engagement: 'private-ai-deployment',
-    resource: { label: 'Posterra: the open-source AI control plane', to: '/products' },
+    resource: { label: 'Posterra: the open-source AI control plane', to: '/posterra' },
   },
   {
     id: 'team-skills',

@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Layout from './components/Layout';
 import HomePage from './pages/HomePage';
 import ServicesPage from './pages/ServicesPage';
@@ -9,7 +9,9 @@ import ContactPage from './pages/ContactPage';
 import NotFoundPage from './pages/NotFoundPage';
 import SystemsPage from './pages/SystemsPage';
 import EngagementsPage from './pages/EngagementsPage';
-import ProductsPage from './pages/ProductsPage';
+import PosterraPage from './pages/PosterraPage';
+import PosterraCapabilitiesPage from './pages/PosterraCapabilitiesPage';
+import PosterraArchitecturePage from './pages/PosterraArchitecturePage';
 import InsightsPage from './pages/InsightsPage';
 import ArticlePage from './pages/ArticlePage';
 import ServiceLinePage from './pages/ServiceLinePage';
@@ -25,7 +27,11 @@ export function AppRoutes() {
         <Route path='/industries' element={<IndustriesPage />} />
         <Route path='/services' element={<ServicesPage />} />
         <Route path='/services/:slug' element={<ServiceLinePage />} />
-        <Route path='/products' element={<ProductsPage />} />
+        <Route path='/posterra' element={<PosterraPage />} />
+        <Route path='/posterra/capabilities' element={<PosterraCapabilitiesPage />} />
+        <Route path='/posterra/architecture' element={<PosterraArchitecturePage />} />
+        {/* Old address: the host answers 301 (public/_redirects); this covers in-app links and local dev. */}
+        <Route path='/products' element={<Navigate to='/posterra' replace />} />
         <Route path='/systems' element={<SystemsPage />} />
         <Route path='/training' element={<TrainingPage />} />
         <Route path='/engagements' element={<EngagementsPage />} />

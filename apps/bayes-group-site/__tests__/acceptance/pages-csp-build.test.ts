@@ -43,7 +43,12 @@ afterAll(() => {
 const CONTENT_PAGES = [
   'index.html',
   'services/index.html',
-  'products/index.html',
+  'posterra/index.html',
+  'posterra/capabilities/index.html',
+  'posterra/architecture/index.html',
+  'solutions/index.html',
+  'industries/index.html',
+  'services/ai-finops-governance/index.html',
   'systems/index.html',
   'training/index.html',
   'engagements/index.html',

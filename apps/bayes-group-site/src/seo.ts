@@ -23,7 +23,9 @@ export const PAGES: PageMeta[] = [
   { path: '/engagements', title: 'AI Consulting Engagements for SMBs and Enterprise | The Bayes Group', description: 'Ways to work with The Bayes Group: workshops and assessments to start, accelerators to build, and monthly leadership and operations to run.' },
   { path: '/about', title: 'About The Bayes Group | Milwaukee AI Consultancy', description: 'Meet the founder of The Bayes Group, an AI consultancy based in Milwaukee, Wisconsin, and the values that guide our work.' },
   { path: '/contact', title: 'Contact The Bayes Group | Book an AI Consultation', description: 'Book a consultation with The Bayes Group in Milwaukee, Wisconsin, or remotely, and get a reply within one business day.' },
-  { path: '/products', title: 'Posterra: Open-Source AI Control Plane | The Bayes Group', description: 'Posterra by The Bayes Group: the open-source control plane for all AI use. Build AI agents without code, and see, price and govern every AI call, in one Helm chart.' },
+  { path: '/posterra', title: 'Posterra: Open-Source AI Control Plane | The Bayes Group', description: 'Posterra is one open-source control plane for your AI ecosystem: build agents, connect local and cloud models, and observe, govern and optimize AI in one Helm chart.' },
+  { path: '/posterra/capabilities', title: 'Posterra Capabilities: Build, Connect, Observe, Govern, Optimize | The Bayes Group', description: 'Every Posterra capability that ships today, from the agent builder and AI gateway to policies, the AI ledger and compliance evidence, with its documentation and roadmap.' },
+  { path: '/posterra/architecture', title: 'Posterra Architecture, Deployment and Integrations | The Bayes Group', description: 'How Posterra sits between your people, models and systems, what it needs to see each part, where it runs, and what it connects to.' },
   { path: '/insights', title: 'AI Insights for Business Leaders | The Bayes Group', description: 'Practical, evidence-driven articles on putting AI to work: measuring ROI, controlling AI spend and writing an AI policy your team will follow.' },
 ];
 export const NOT_FOUND_PAGE: PageMeta = {
@@ -78,12 +80,13 @@ export function buildJsonLd(pathname: string): string {
       image: `${SITE_URL}/images/founder-john-platais.jpg`,
       url: `${SITE_URL}/about`,
     });
-  } else if (meta.path === '/products') {
+  } else if (meta.path === '/posterra') {
     graph.push({
       '@type': 'SoftwareApplication',
       name: 'Posterra',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Kubernetes',
+      softwareVersion: '0.6.0',
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       url: 'https://github.com/capacityspclst/posterra',
       description: meta.description,

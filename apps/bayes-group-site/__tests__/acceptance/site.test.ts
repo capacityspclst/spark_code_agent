@@ -30,7 +30,10 @@ describe('site constants', () => {
       { label: 'Posterra Implementation', to: '/services/posterra-implementation' },
       { label: 'Engagements', to: '/engagements' },
       { label: 'How we build', to: '/systems' },
-      { label: 'Posterra', to: '/products' },
+      { label: 'Posterra', to: '/posterra' },
+      { label: 'Capabilities', to: '/posterra/capabilities' },
+      { label: 'Architecture and deployment', to: '/posterra/architecture' },
+      { label: 'Implementation and support', to: '/services/posterra-implementation' },
       { label: 'Training', to: '/training' },
       { label: 'Insights', to: '/insights' },
       { label: 'About', to: '/about' },
@@ -74,8 +77,8 @@ describe('page titles', () => {
     ['/services/', SERVICES],
     ['/services#training', SERVICES],
     ['/services#ai-operations', SERVICES],
-    ['/products', PRODUCTS],
-    ['/products#posterra', PRODUCTS],
+    ['/posterra', PRODUCTS],
+    ['/posterra#posterra', PRODUCTS],
     ['/systems', SYSTEMS],
     ['/systems#agentic', SYSTEMS],
     ['/training?x=1', TRAINING],
@@ -86,7 +89,7 @@ describe('page titles', () => {
     ['/insights', INSIGHTS],
     ['/does-not-exist', NOT_FOUND],
     ['/services/extra', NOT_FOUND],
-    ['/products/extra', NOT_FOUND],
+    ['/posterra/extra', NOT_FOUND],
   ])('getPageTitle(%s) -> %s', (pathname, expected) => {
     expect(getPageTitle(pathname)).toBe(expected);
   });

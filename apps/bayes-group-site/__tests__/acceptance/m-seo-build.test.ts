@@ -69,7 +69,9 @@ const INSIGHTS_D =
 const PAGE_FILES = [
   'index.html',
   'services/index.html',
-  'products/index.html',
+  'posterra/index.html',
+  'posterra/capabilities/index.html',
+  'posterra/architecture/index.html',
   'systems/index.html',
   'training/index.html',
   'engagements/index.html',
@@ -160,7 +162,9 @@ describe('generated sitemap', () => {
       [
         'https://thebayesgroup.com/',
         'https://thebayesgroup.com/services',
-        'https://thebayesgroup.com/products',
+        'https://thebayesgroup.com/posterra',
+        'https://thebayesgroup.com/posterra/capabilities',
+        'https://thebayesgroup.com/posterra/architecture',
         'https://thebayesgroup.com/systems',
         'https://thebayesgroup.com/training',
         'https://thebayesgroup.com/engagements',
