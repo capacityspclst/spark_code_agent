@@ -123,10 +123,13 @@ describe('new page descriptions', () => {
 describe('NAV_LINKS', () => {
   test('flat list: sections, then their pages', () => {
     expect(NAV_LINKS.map((l: any) => ({ label: l.label, to: l.to }))).toEqual([
+      { label: 'Solutions', to: '/solutions' },
+      { label: 'Industries', to: '/industries' },
       { label: 'Services', to: '/services' },
-      { label: 'AI Operations', to: '/services#ai-operations' },
-      { label: 'Custom Development', to: '/services#custom-development' },
-      { label: 'AI Enablement', to: '/services#enablement' },
+      { label: 'Fractional AI Leadership', to: '/services/fractional-ai-leadership' },
+      { label: 'AI FinOps & Governance', to: '/services/ai-finops-governance' },
+      { label: 'Agentic AI Engineering', to: '/services/agentic-ai-engineering' },
+      { label: 'Posterra Implementation', to: '/services/posterra-implementation' },
       { label: 'Engagements', to: '/engagements' },
       { label: 'How we build', to: '/systems' },
       { label: 'Posterra', to: '/products' },

@@ -6,6 +6,7 @@ import { getPageMeta, NOT_FOUND_PAGE, buildJsonLd, buildSitemapXml } from './seo
 import { ARTICLES } from './content/insights';
 
 export { buildSitemapXml, ARTICLES };
+export { PAGES } from './seo';
 
 export function render(url: string): string {
   return renderToString(

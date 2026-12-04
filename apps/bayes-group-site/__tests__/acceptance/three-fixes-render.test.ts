@@ -202,15 +202,23 @@ function weight(tok: string): { n: number; unit: string } | null {
 }
 
 // ---------- 1. Footer ----------
-// Phase 2 (2026-12): brand column, then a footer nav with three groups: Services, Posterra, Company.
+// Phase 3 (2026-12): brand column, then a footer nav with four groups: Solutions, Services, Posterra, Company.
 const GROUPS: Array<[string, Array<[string, string]>]> = [
+  [
+    'Solutions',
+    [
+      ['By problem', '/solutions'],
+      ['Industries', '/industries'],
+      ['Training', '/training'],
+    ],
+  ],
   [
     'Services',
     [
-      ['AI Operations', '/services#ai-operations'],
-      ['Custom Development', '/services#custom-development'],
-      ['AI Enablement', '/services#enablement'],
-      ['Training', '/training'],
+      ['Fractional AI Leadership', '/services/fractional-ai-leadership'],
+      ['AI FinOps & Governance', '/services/ai-finops-governance'],
+      ['Agentic AI Engineering', '/services/agentic-ai-engineering'],
+      ['Posterra Implementation', '/services/posterra-implementation'],
       ['Engagements', '/engagements'],
       ['How we build', '/systems'],
     ],
@@ -239,7 +247,7 @@ function linkName(a: Element): string {
   return norm(clone.textContent);
 }
 
-describe('footer: brand column and three link groups', () => {
+describe('footer: brand column and four link groups', () => {
   test.each(['/', '/contact', '/systems', '/products'])('footer on %s', (p) => {
     renderAt(p);
     const footer = screen.getByRole('contentinfo');

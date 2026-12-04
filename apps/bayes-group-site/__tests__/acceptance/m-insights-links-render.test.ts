@@ -30,9 +30,10 @@ afterEach(() => cleanup());
 
 describe('Home Learn more links name their card', () => {
   test.each([
-    ['AI Enablement', '/services#enablement'],
-    ['Training', '/services#training'],
-    ['Custom Development', '/services#custom-development'],
+    ['AI FinOps & Governance', '/services/ai-finops-governance'],
+    ['Agentic AI Engineering', '/services/agentic-ai-engineering'],
+    ['Fractional AI Leadership', '/services/fractional-ai-leadership'],
+    ['Training', '/training'],
   ])('Learn more about %s', (title, href) => {
     renderAt('/');
     const main = screen.getByRole('main');

@@ -100,15 +100,15 @@ describe('route change scroll and focus', () => {
     renderAt('/');
     const main = screen.getByRole('main');
     const learn = Array.from(main.querySelectorAll('a')).find(
-      (a) => a.getAttribute('href') === '/services#training',
+      (a) => a.getAttribute('href') === '/services/agentic-ai-engineering#supporting',
     );
     expect(learn).toBeTruthy();
     await user.click(learn!);
-    await waitFor(() => expect(document.getElementById('training')).not.toBeNull());
+    await waitFor(() => expect(document.getElementById('supporting')).not.toBeNull());
     await waitFor(() => {
       const ids = intoView.map((e) => e.id);
-      if (!ids.includes('training')) {
-        throw new Error(`Expected scrollIntoView on #training, got calls on: ${JSON.stringify(ids)}`);
+      if (!ids.includes('supporting')) {
+        throw new Error(`Expected scrollIntoView on #supporting, got calls on: ${JSON.stringify(ids)}`);
       }
     });
   });

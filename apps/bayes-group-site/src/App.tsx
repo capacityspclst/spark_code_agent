@@ -12,13 +12,19 @@ import EngagementsPage from './pages/EngagementsPage';
 import ProductsPage from './pages/ProductsPage';
 import InsightsPage from './pages/InsightsPage';
 import ArticlePage from './pages/ArticlePage';
+import ServiceLinePage from './pages/ServiceLinePage';
+import SolutionsPage from './pages/SolutionsPage';
+import IndustriesPage from './pages/IndustriesPage';
 
 export function AppRoutes() {
   return (
     <Routes>
       <Route element={<Layout />}>
         <Route path='/' element={<HomePage />} />
+        <Route path='/solutions' element={<SolutionsPage />} />
+        <Route path='/industries' element={<IndustriesPage />} />
         <Route path='/services' element={<ServicesPage />} />
+        <Route path='/services/:slug' element={<ServiceLinePage />} />
         <Route path='/products' element={<ProductsPage />} />
         <Route path='/systems' element={<SystemsPage />} />
         <Route path='/training' element={<TrainingPage />} />

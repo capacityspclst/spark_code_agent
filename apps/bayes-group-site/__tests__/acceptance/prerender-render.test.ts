@@ -162,10 +162,10 @@ describe('buildPageHtml produces complete pages', () => {
     for (const c of COURSES as any[]) expect(text).toContain(norm(c.title));
   });
 
-  test('services page HTML contains the three sections', () => {
+  test('services page HTML keeps the old section anchors', () => {
     const root = parse(buildPageHtml(TEMPLATE, '/services')).getElementById('root')!;
-    const ids = Array.from(root.querySelectorAll('#enablement, #training, #custom-development')).map((e) => e.id);
-    expect(ids).toEqual(['enablement', 'training', 'custom-development']);
+    const ids = Array.from(root.querySelectorAll('#enablement, #ai-operations, #custom-development, #training')).map((e) => e.id);
+    expect(ids.sort()).toEqual(['ai-operations', 'custom-development', 'enablement', 'training']);
   });
 
   test('systems page HTML contains the four sections and the diagram', () => {

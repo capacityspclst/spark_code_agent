@@ -19,6 +19,13 @@ const EXPECTED_PAGES: Array<[string, string]> = [
   ['/about', 'About The Bayes Group | Milwaukee AI Consultancy'],
   ['/contact', 'Contact The Bayes Group | Book an AI Consultation'],
   ['/insights', 'AI Insights for Business Leaders | The Bayes Group'],
+  // Phase 3 pages
+  ['/solutions', 'AI Solutions by Business Problem | The Bayes Group'],
+  ['/industries', 'AI for Manufacturing, Financial and Professional Services | The Bayes Group'],
+  ['/services/fractional-ai-leadership', 'Fractional Chief AI Officer and AI Strategy | The Bayes Group'],
+  ['/services/ai-finops-governance', 'AI FinOps and AI Governance Services | The Bayes Group'],
+  ['/services/agentic-ai-engineering', 'Agentic AI Engineering and Automation | The Bayes Group'],
+  ['/services/posterra-implementation', 'Posterra Implementation and Support | The Bayes Group'],
 ];
 
 const ARTICLE_PAGES: Array<[string, string]> = (ARTICLES as any[]).map((a) => [
@@ -34,7 +41,7 @@ describe('seo metadata (src/seo.ts)', () => {
     expect(SITE_NAME).toBe('The Bayes Group');
   });
 
-  test('PAGES lists the eight pages with their titles', () => {
+  test('PAGES lists every page with its title', () => {
     const all = (PAGES as any[]).map((p) => [p.path, p.title] as [string, string]);
     const articleKeys = ARTICLE_PAGES.map(key);
     const articlePaths = ARTICLE_PAGES.map((a) => a[0]);

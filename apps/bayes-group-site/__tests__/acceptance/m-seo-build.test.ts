@@ -167,6 +167,12 @@ describe('generated sitemap', () => {
         'https://thebayesgroup.com/about',
         'https://thebayesgroup.com/contact',
         'https://thebayesgroup.com/insights',
+        'https://thebayesgroup.com/solutions',
+        'https://thebayesgroup.com/industries',
+        'https://thebayesgroup.com/services/fractional-ai-leadership',
+        'https://thebayesgroup.com/services/ai-finops-governance',
+        'https://thebayesgroup.com/services/agentic-ai-engineering',
+        'https://thebayesgroup.com/services/posterra-implementation',
         ...ARTS.map((a) => `https://thebayesgroup.com/insights/${a.slug}`),
       ].sort(),
     );

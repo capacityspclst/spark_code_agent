@@ -3,10 +3,16 @@
 ## Static deployment
 
 **Contact email:** info@thebayesgroup.com
-`npm run build` runs `vite build`, bundles the server renderer and then prerenders one HTML file per page into `dist/`:
+`npm run build` runs `vite build`, bundles the server renderer and then prerenders one HTML file per page listed in `src/seo.ts` (`PAGES`), plus each article, into `dist/`:
 
 - `dist/index.html` (/)
 - `dist/services/index.html`
+- `dist/services/fractional-ai-leadership/index.html`
+- `dist/services/ai-finops-governance/index.html`
+- `dist/services/agentic-ai-engineering/index.html`
+- `dist/services/posterra-implementation/index.html`
+- `dist/solutions/index.html`
+- `dist/industries/index.html`
 - `dist/systems/index.html`
 - `dist/training/index.html`
 - `dist/engagements/index.html`

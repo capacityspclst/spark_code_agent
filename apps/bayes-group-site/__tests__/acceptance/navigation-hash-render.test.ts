@@ -39,10 +39,10 @@ test('a link with a hash scrolls to the section and not to the top', async () =>
   render(React.createElement(MemoryRouter, { initialEntries: ['/'] }, React.createElement(AppRoutes)));
   const main = screen.getByRole('main');
   const learn = Array.from(main.querySelectorAll('a')).find(
-    (a) => a.getAttribute('href') === '/services#training',
+    (a) => a.getAttribute('href') === '/services/agentic-ai-engineering#supporting',
   );
   expect(learn).toBeTruthy();
   await user.click(learn!);
-  await waitFor(() => expect(intoView.map((e) => e.id)).toContain('training'));
+  await waitFor(() => expect(intoView.map((e) => e.id)).toContain('supporting'));
   expect(scrolledToTop((window as any).scrollTo)).toBe(false);
 });

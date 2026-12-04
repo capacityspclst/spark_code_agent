@@ -171,14 +171,14 @@ describe('C. Outcomes', () => {
 });
 
 describe('D. Capabilities', () => {
-  test('four tiles, AI Operations featured, each with a Learn more link named for its service', () => {
+  test('four tiles, AI FinOps & Governance featured, each with a Learn more link named for its service', () => {
     const main = home();
     const s = sectionOf(h2(main, CAPABILITIES.heading));
     const tiles = Array.from(s.querySelectorAll('article.bento__tile'));
     expect(tiles.map((t) => norm(t.querySelector('h3')!.textContent))).toEqual([
-      'AI Operations',
-      'Custom Development',
-      'AI Enablement',
+      'AI FinOps & Governance',
+      'Agentic AI Engineering',
+      'Fractional AI Leadership',
       'Training',
     ]);
     expect(tiles[0].classList.contains('is-feature')).toBe(true);
@@ -194,7 +194,7 @@ describe('D. Capabilities', () => {
     expect(s.querySelector('a[href="/services"]')).not.toBeNull();
   });
 
-  test('the AI Operations tile shows a Posterra screenshot different from the showcase', () => {
+  test('the AI FinOps & Governance tile shows a Posterra screenshot different from the showcase', () => {
     const main = home();
     const tile = main.querySelector('.bento__tile--ai-operations')!;
     const img = tile.querySelector('img')!;
@@ -236,10 +236,10 @@ describe('E. Posterra showcase', () => {
     }
     const more = within(s).getByRole('link', { name: 'More about Posterra' });
     const run = within(s).getByRole('link', { name: 'Have us run it for you' });
-    const talk = within(s).getByRole('link', { name: 'Talk about implementation' });
+    const talk = within(s).getByRole('link', { name: 'Implementation and support' });
     expect(more.getAttribute('href')).toBe('/products');
-    expect(run.getAttribute('href')).toBe('/services#ai-operations');
-    expect(talk.getAttribute('href')).toBe('/contact');
+    expect(run.getAttribute('href')).toBe('/engagements#managed-ai-operations');
+    expect(talk.getAttribute('href')).toBe('/services/posterra-implementation');
     expect(follows(more, run) && follows(run, talk)).toBe(true);
   });
 
@@ -321,7 +321,7 @@ describe('H-K. Collaboration, founder, insights and closing', () => {
     expect(links).toEqual([
       ['Book a consultation', '/contact'],
       ['Try the Posterra demo', 'https://demo.thebayesgroup.com/'],
-      ['Explore services', '/services'],
+      ['Start from your problem', '/solutions'],
       ['See training', '/training'],
     ]);
     const demo = Array.from(s.querySelectorAll('a')).find((a) => a.getAttribute('target') === '_blank')!;
@@ -343,12 +343,17 @@ describe('header navigation', () => {
     expect(menu.hidden).toBe(false);
     expect(within(menu).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
       '/services',
-      '/services#ai-operations',
-      '/services#custom-development',
-      '/services#enablement',
+      '/services/fractional-ai-leadership',
+      '/services/ai-finops-governance',
+      '/services/agentic-ai-engineering',
+      '/services/posterra-implementation',
       '/engagements',
       '/systems',
     ]);
+    // Each submenu link is named by its label and described by its one-line description.
+    const first = within(menu).getAllByRole('link')[1];
+    expect(first.getAttribute('aria-label')).toBe('Fractional AI Leadership');
+    expect(document.getElementById(first.getAttribute('aria-describedby')!)).not.toBeNull();
     menu.querySelector('a')!.focus();
     await user.keyboard('{Escape}');
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
@@ -388,13 +393,12 @@ describe('header navigation', () => {
     const btn = within(screen.getByRole('banner')).getByRole('button', { name: /menu/i });
     await user.click(btn);
     const panel = document.getElementById(btn.getAttribute('aria-controls')!)!;
-    const sub = panel.querySelector('.nav-mobile__sub')!;
-    expect(Array.from(sub.querySelectorAll('a')).map((a) => norm(a.textContent))).toEqual([
-      'AI Operations',
-      'Custom Development',
-      'AI Enablement',
-      'Engagements',
-      'How we build',
+    const subs = Array.from(panel.querySelectorAll('.nav-mobile__sub')).map((u) =>
+      Array.from(u.querySelectorAll('a')).map((a) => norm(a.textContent)),
+    );
+    expect(subs).toEqual([
+      ['Industries'],
+      ['Fractional AI Leadership', 'AI FinOps & Governance', 'Agentic AI Engineering', 'Posterra Implementation', 'Engagements', 'How we build'],
     ]);
     expect(within(panel).getByRole('link', { name: 'Book a consultation' }).getAttribute('href')).toBe('/contact');
     await user.keyboard('{Escape}');

@@ -1,10 +1,11 @@
 # DESIGN.md: The Bayes Group marketing site (prerendered static)
 
-Current-state page spec, rewritten for Phase 2 of the website transformation (2026-12, branch `bayes-transformation`).
+Current-state page spec for the website transformation (2026-12, branch `bayes-transformation`), updated for Phase 3.
 - **Brand and design system** (colour, type, tokens, components, motifs, motion, accessibility rules): `docs/brand-and-design-system.md`.
 - **Plan, claims register and decisions:** `docs/website-transformation-plan.md`.
+- **Service lines and engagements (DRAFT, awaiting founder approval D4):** `docs/service-portfolio.md`, `docs/commercial-engagements.md`.
 
-Phase 2 changed the look of every page, rebuilt Home, and introduced the grouped header and footer. Page content outside Home is unchanged until Phases 3 to 5.
+Phase 2 changed the look of every page, rebuilt Home, and introduced the grouped header and footer. Phase 3 re-cut Services into four service lines with their own pages, rebuilt Engagements around ten offerings, and added Solutions and Industries. Products, Training and About content is unchanged until Phases 4 and 5.
 
 ## Users and goal
 **Users:** owners, operations leaders and technical managers at small and medium-sized businesses, and enterprise leaders. They arrive from search, referrals or shared links, often on a phone, and they distrust AI hype. Many already pay for AI tools and want that spend under control.
@@ -19,14 +20,17 @@ Phase 2 changed the look of every page, rebuilt Home, and introduced the grouped
 
 **Secondary paths**
 - Outcome links on Home → the service that delivers each outcome.
-- Capability tiles → `/services#…`; **All services** → `/services`.
-- Posterra showcase → live demo (new tab), GitHub (new tab), **More about Posterra** (`/products`), **Have us run it for you** (`/services#ai-operations`), **Talk about implementation** (`/contact`).
-- Header Services disclosure → All services, AI Operations, Custom Development, AI Enablement, Engagements, How we build.
+- Capability tiles → `/services#…` (the old anchors, which land on the matching service-line card); **All services** → `/services`.
+- Posterra showcase → live demo (new tab), GitHub (new tab), **More about Posterra** (`/products`), **Have us run it for you** (`/engagements#managed-ai-operations`), **Implementation and support** (`/services/posterra-implementation`).
+- **Problem first:** Solutions → a problem → its service page, its first engagement (`/engagements#{id}`) or an article.
+- **Sector first:** Industries → a sector → the services that fit, or past work on Home (`/#past-work`).
+- **Service first:** Services → a line page → How to start (engagement cards) → Book a consultation.
+- Header Solutions disclosure → By problem, Industries. Header Services disclosure → All services, the four service lines, Engagements, How we build.
 - Footer → every section, the Posterra demo and source.
 
 ## Pages
-- `/`, `/services`, `/products` (Posterra; labelled "Posterra" in navigation, URL unchanged until Phase 4), `/systems` ("How we build"), `/training`, `/engagements`, `/about`, `/contact`, `/insights` and three articles, `404.html`.
-- `sitemap.xml` (12 URLs) and `robots.txt`.
+- `/`, `/solutions`, `/industries`, `/services`, `/services/fractional-ai-leadership`, `/services/ai-finops-governance`, `/services/agentic-ai-engineering`, `/services/posterra-implementation`, `/products` (Posterra; labelled "Posterra" in navigation, URL unchanged until Phase 4), `/systems` ("How we build"), `/training`, `/engagements`, `/about`, `/contact`, `/insights` and three articles, `404.html`. An unknown `/services/{slug}` renders Page not found.
+- Prerendering follows `PAGES` in `src/seo.ts`. `sitemap.xml` (18 URLs) and `robots.txt`.
 
 ## Home (`/`)
 Section letters follow the brief. Content lives in `src/content/home.ts`; the page is `src/pages/HomePage.tsx`.
@@ -35,15 +39,15 @@ Section letters follow the brief. Content lives in `src/content/home.ts`; the pa
 |---|---|---|---|
 | A | Hero | Navy | Eyebrow "Evidence. Engineering. Impact.", h1 "AI that works. Evidence that proves it.", value proposition, two buttons, the evidence-update chart in an instrument frame with a text legend and caption |
 | B | Credibility | White panel overlapping the hero | Four founder credentials (35 US patents, MS Data Science, FinTech and manufacturing leadership, Posterra), with "These are the credentials of our founder, John Platais." |
-| C | Outcomes | White | Eight outcome links, each naming the service that delivers it |
-| D | Capabilities | Cloud | Bento: AI Operations (feature tile, Posterra savings screenshot), Custom Development (network illustration from 768px), AI Enablement, Training |
+| C | Outcomes | White | Eight outcome links, each naming the service page that delivers it |
+| D | Capabilities | Cloud | Bento: AI FinOps & Governance (feature tile, Posterra savings screenshot), Agentic AI Engineering (network illustration from 768px), Fractional AI Leadership, Training |
 | E | Posterra showcase | Navy, `id="posterra"` | Tag, h2, subtitle, description, demo and GitHub buttons, three text links, ledger screenshot in a screen frame, five pillars (Build, Connect, Observe, Govern, Optimize), a flow diagram, and the boundary note |
-| F | Past work | White | Three real systems from the founder's work, organizations not named: problem, system, how it is sustained |
+| F | Past work | White, `id="past-work"` | Three real systems from the founder's work, organizations not named: problem, system, how it is sustained |
 | G | Method | Cloud | Eyebrow "How we work": six steps (Assess → Improve) and what runs through every stage |
 | H | Collaboration | White | What people bring and what AI brings, around the collaboration loop |
 | I | Founder | Cloud | Portrait, role, two paragraphs, link to About |
 | J | Insights | White | Three latest articles |
-| K | Closing | Navy-deep | "Let's turn your AI opportunity into something that works.", Book a consultation, three other paths |
+| K | Closing | Navy-deep | "Let's turn your AI opportunity into something that works.", Book a consultation, three other paths (including Start from your problem → `/solutions`) |
 
 **Edge states**
 - Long words wrap (`overflow-wrap: anywhere`); grid children have `min-width: 0`.
@@ -52,15 +56,23 @@ Section letters follow the brief. Content lives in `src/content/home.ts`; the pa
 - Nothing scrolls sideways at 390px.
 
 ## Header and footer
-- **Header:** wordmark; Services (link plus a disclosure button for its pages), Posterra, Training, Insights, About; **Book a consultation**. Desktop from 1100px; below that, the Menu button and panel. The active section has an amber underline.
-- **Footer:** brand column (wordmark, "AI enablement, training, custom development and AI operations.", location line, email), then Services, Posterra and Company groups, then the copyright and "Evidence. Engineering. Impact."
+- **Header:** wordmark; Solutions and Services (each a link plus a disclosure button for its pages), Posterra, Training, Insights, About; **Book a consultation**. Industries sits under Solutions so the bar keeps six items. Desktop from 1100px; below that, the Menu button and panel with the sub-pages listed under each section. The active section has an amber underline; Solutions is active on `/industries`.
+- **Footer:** brand column (wordmark, "Fractional AI leadership, AI FinOps and governance, agentic AI engineering and training.", location line, email), then Solutions, Services, Posterra and Company groups (two columns from 768px, four from 1024px), then the copyright and "Evidence. Engineering. Impact."
+
+## Commercial pages (Phase 3)
+Content: `src/content/portfolio.ts`, `engagements.ts`, `solutions.ts`, `industries.ts`. Every page ends with the navy **ContactBand** (eyebrow "Next step", h2, Book a consultation, one secondary link).
+
+- **Services (`/services`):** hero with the intro line; four service-line cards (icon, eyebrow, stretched title link, one line, three deliverables, aria-hidden "Explore …"), each card `id` = its slug, with hidden alias anchors `#enablement`, `#ai-operations`, `#custom-development`; "Also in our practice" (three supporting capabilities and Training, `id="training"`, linking `/training`); "Start small, build, then run" strip listing all ten offerings with durations under Start, Build and Run.
+- **Service line (`/services/{slug}`):** navy hero with breadcrumb (Services › line), problem, Book a consultation and Ways to engage; the media slot shows the ledger screenshot (FinOps), the policies screenshot (Posterra) or a brand illustration (the other two). Then What we hear (problem and audience panel), The work (six capabilities; Agentic adds the supporting capabilities, `id="supporting"`), Deliverables and outcomes (deliverable chips, outcomes, situations; Agentic links past work), Where Posterra fits / About Posterra (navy note), How to start (`id="ways-to-engage"`, engagement mini-cards with durations), Related services.
+- **Engagements (`/engagements`):** hero with Start / Build / Run jump links; one section per stage (`#stage-start` and so on) of offering cards (`article#{id}`): icon, duration, name, For, problem, What you receive, and a closed **Scope and next step** disclosure holding scope, Your part, outcome and next step. Cards in a row share a height, with the disclosure at the bottom. Hidden alias anchors `#jumpstart`, `#build`, `#partner`; Enterprise programs band `#enterprise`; Not sure which fits.
+- **Solutions (`/solutions`):** h1 "Start from your problem", link to Industries; eight problem cards (two columns from 1024px), each with Service, A way to start (with duration) and Read first.
+- **Industries (`/industries`):** h1 "Where we apply AI", jump links; five sections (manufacturing, financial services, professional services, retail and distribution, small and medium-sized businesses), alternating white and cloud: intro, founder experience or past-work link where true, a note where needed (financial services: not legal or regulatory advice), Where AI helps, Services that fit. No client names, case studies or invented scenarios.
 
 ## Other pages (look changed, content unchanged)
-- **Services:** four sections (AI Enablement, Training, Custom Development, AI Operations). Each shows a brand illustration in the media slot; AI Operations shows the Posterra ledger screenshot there.
 - **Products:** Posterra introduction, audiences, what's inside, gallery, Runs where you do, CTA. Rebuilt in Phase 4.
 - **About:** the "Leadership" eyebrow above Founder. The generated office photo is gone.
 - **Training:** the banner photo is replaced by the data-grid motif; the catalog has a visually hidden h2.
-- **Engagements, Contact:** generated photos removed. The Enterprise tier is still marked Premium.
+- **Contact:** generated photo removed. Topics now follow the service lines (see below).
 
 ## Accessibility
 See `docs/brand-and-design-system.md` section 8. Page-specific:
@@ -71,11 +83,7 @@ See `docs/brand-and-design-system.md` section 8. Page-specific:
 
 ## Content kept from earlier changes
 
-**AI Operations section**
-- Eyebrow "Run and govern"; title "AI Operations".
-- Typical engagement: "2 to 4 weeks to set up, then optional monthly management".
-- Intro: "See, control and cut what your organization spends on AI. We find every AI tool, agent and API key in use, put an owner and a budget on each, and keep sensitive data out of prompts. We run it on Posterra, our open-source control plane, or on the tools you already have."
-- Items, in this order:
+**AI Operations section** (now the AI FinOps & Governance line, `/services/ai-finops-governance`; Phase 3 kept these items, inserted "Model cost benchmarking and routing" in place of "Cost reduction" and widened "Compliance evidence" to "Risk and compliance readiness"). The original items were:
 
 | Item | Description |
 |---|---|
@@ -86,16 +94,18 @@ See `docs/brand-and-design-system.md` section 8. Page-specific:
 | Compliance evidence | "Evidence for the EU AI Act, ISO/IEC 42001 and the NIST AI RMF, drawn from what actually ran." |
 | Setup or ongoing management | "A one-time setup that hands the dashboards and runbooks to your team, or a monthly managed service with a spend review each month." |
 
-**Contact topics:** AI Enablement, Training, Custom Development, AI Operations, Not sure yet.
+**Contact topics:** Fractional AI Leadership, AI FinOps & Governance, Agentic AI Engineering, Posterra Implementation, Training, Not sure yet.
 
-**Insights:** the last paragraph of "where-does-your-ai-money-go" is exactly the text given in the task, with the links [Posterra](/products), [AI Operations](/services#ai-operations) and [book a consultation](/contact). All other article text is unchanged.
+**Insights:** the last paragraph of "where-does-your-ai-money-go" is exactly the text given in the task, with the links [Posterra](/products), [AI FinOps & Governance](/services/ai-finops-governance) and [book a consultation](/contact). All other article text is unchanged.
 
 **Search metadata:** titles are unchanged. Descriptions apply to the meta description, og:description and twitter:description.
 
 | Page | Title | Description |
 |---|---|---|
 | `/` | "Milwaukee AI Consulting & Custom AI Development \| The Bayes Group" | "AI consulting, custom development and AI operations in Milwaukee and across the US: we build AI systems and help you track, govern and cut AI spend." |
-| `/services` | "AI Consulting Services \| The Bayes Group" | "AI enablement, team training, custom AI development and AI operations that deliver measurable results for your business." |
+| `/services` | "AI Consulting Services \| The Bayes Group" | "Fractional AI leadership, AI FinOps and governance, agentic AI engineering and Posterra implementation, plus AI training for your teams." |
+| `/engagements` | "AI Consulting Engagements for SMBs and Enterprise \| The Bayes Group" | "Ways to work with The Bayes Group: workshops and assessments to start, accelerators to build, and monthly leadership and operations to run." |
+| new Phase 3 pages | see `PAGES` in `src/seo.ts` | one sentence each |
 | all others | unchanged | unchanged |
 
 The JSON-LD Organization/ProfessionalService description uses the `/` description. `knowsAbout` ends with "AI operations" and "AI cost management".

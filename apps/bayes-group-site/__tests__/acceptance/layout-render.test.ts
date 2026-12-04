@@ -28,10 +28,13 @@ afterEach(() => cleanup());
 
 // Header sections and their pages (Phase 2 navigation). Contact is reached through the CTA.
 const NAV: Array<[string, string]> = [
+  ['Solutions', '/solutions'],
+  ['Industries', '/industries'],
   ['Services', '/services'],
-  ['AI Operations', '/services#ai-operations'],
-  ['Custom Development', '/services#custom-development'],
-  ['AI Enablement', '/services#enablement'],
+  ['Fractional AI Leadership', '/services/fractional-ai-leadership'],
+  ['AI FinOps & Governance', '/services/ai-finops-governance'],
+  ['Agentic AI Engineering', '/services/agentic-ai-engineering'],
+  ['Posterra Implementation', '/services/posterra-implementation'],
   ['Engagements', '/engagements'],
   ['How we build', '/systems'],
   ['Posterra', '/products'],
@@ -42,10 +45,13 @@ const NAV: Array<[string, string]> = [
 
 // Footer internal links, in order: Services group, Posterra overview, Company group.
 const FOOTER_LINKS: Array<[string, string]> = [
-  ['AI Operations', '/services#ai-operations'],
-  ['Custom Development', '/services#custom-development'],
-  ['AI Enablement', '/services#enablement'],
+  ['By problem', '/solutions'],
+  ['Industries', '/industries'],
   ['Training', '/training'],
+  ['Fractional AI Leadership', '/services/fractional-ai-leadership'],
+  ['AI FinOps & Governance', '/services/ai-finops-governance'],
+  ['Agentic AI Engineering', '/services/agentic-ai-engineering'],
+  ['Posterra Implementation', '/services/posterra-implementation'],
   ['Engagements', '/engagements'],
   ['How we build', '/systems'],
   ['Overview', '/products'],
@@ -111,7 +117,7 @@ describe.each(ROUTES)('page %s', (path, title, h1Text) => {
     expect(footer.querySelector('svg')).not.toBeNull();
     const text = norm(footer.textContent);
     expect(text).toContain('The Bayes Group');
-    expect(text).toContain('AI enablement, training, custom development and AI operations.');
+    expect(text).toContain('Fractional AI leadership, AI FinOps and governance, agentic AI engineering and training.');
     expect(text).toContain('\u00a9 2026 The Bayes Group');
     const internal = Array.from(footer.querySelectorAll('a'))
       .map((a) => [norm(a.textContent), a.getAttribute('href') || ''])

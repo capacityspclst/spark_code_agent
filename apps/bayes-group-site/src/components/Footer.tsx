@@ -8,12 +8,20 @@ type FooterLink = { label: string; to?: string; href?: string };
 
 const GROUPS: { title: string; links: FooterLink[] }[] = [
   {
+    title: 'Solutions',
+    links: [
+      { label: 'By problem', to: '/solutions' },
+      { label: 'Industries', to: '/industries' },
+      { label: 'Training', to: '/training' },
+    ],
+  },
+  {
     title: 'Services',
     links: [
-      { label: 'AI Operations', to: '/services#ai-operations' },
-      { label: 'Custom Development', to: '/services#custom-development' },
-      { label: 'AI Enablement', to: '/services#enablement' },
-      { label: 'Training', to: '/training' },
+      { label: 'Fractional AI Leadership', to: '/services/fractional-ai-leadership' },
+      { label: 'AI FinOps & Governance', to: '/services/ai-finops-governance' },
+      { label: 'Agentic AI Engineering', to: '/services/agentic-ai-engineering' },
+      { label: 'Posterra Implementation', to: '/services/posterra-implementation' },
       { label: 'Engagements', to: '/engagements' },
       { label: 'How we build', to: '/systems' },
     ],

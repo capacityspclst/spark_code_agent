@@ -52,7 +52,7 @@ export default function ProductsPage() {
                 </a>
                 <Link to="/contact" className="btn btn-secondary">Talk to us about Posterra</Link>
               </div>
-              <Link to="/services#ai-operations" className="text-link products-run-link">
+              <Link to="/engagements#managed-ai-operations" className="text-link products-run-link">
                 Have us run it for you <ArrowIcon />
               </Link>
             </div>

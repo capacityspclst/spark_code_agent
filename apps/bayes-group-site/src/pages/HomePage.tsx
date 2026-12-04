@@ -236,7 +236,7 @@ export default function HomePage() {
       </section>
 
       {/* F. Past work */}
-      <section className="section" aria-labelledby="past-work-title">
+      <section className="section" id="past-work" aria-labelledby="past-work-title">
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">{PAST_WORK.eyebrow}</p>

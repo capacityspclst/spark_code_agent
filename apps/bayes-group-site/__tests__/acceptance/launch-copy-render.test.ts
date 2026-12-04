@@ -100,8 +100,8 @@ describe('home copy', () => {
     expect(FOUNDER.text.join(' ')).not.toMatch(/today leads/i);
   });
 
-  test('Custom Development card wording has no team claim', () => {
-    const c = CAPABILITIES.items.find((x) => x.title === 'Custom Development')!;
+  test('Agentic AI Engineering card wording has no team claim', () => {
+    const c = CAPABILITIES.items.find((x) => x.title === 'Agentic AI Engineering')!;
     expect(c.text).toContain('handed over with the knowledge to own them');
     renderAt('/');
     const text = norm(screen.getByRole('main').textContent);

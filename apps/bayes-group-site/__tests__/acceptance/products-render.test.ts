@@ -110,10 +110,13 @@ const BUILT_ON = 'Built on Langflow, LiteLLM, Open Policy Agent, Keycloak, OpenT
 const CTA_HEADING = 'Have a system in mind?';
 
 const NAV_ORDER: Array<[string, string]> = [
+  ['Solutions', '/solutions'],
+  ['Industries', '/industries'],
   ['Services', '/services'],
-  ['AI Operations', '/services#ai-operations'],
-  ['Custom Development', '/services#custom-development'],
-  ['AI Enablement', '/services#enablement'],
+  ['Fractional AI Leadership', '/services/fractional-ai-leadership'],
+  ['AI FinOps & Governance', '/services/ai-finops-governance'],
+  ['Agentic AI Engineering', '/services/agentic-ai-engineering'],
+  ['Posterra Implementation', '/services/posterra-implementation'],
   ['Engagements', '/engagements'],
   ['How we build', '/systems'],
   ['Posterra', '/products'],

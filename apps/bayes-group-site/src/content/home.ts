@@ -35,45 +35,45 @@ export const OUTCOMES = {
   eyebrow: 'What we help you do',
   heading: 'Start from the outcome, not the technology',
   items: [
-    { title: 'Decide where AI pays off', text: 'Prioritized use cases with a business case before anything is built.', to: '/services#enablement', service: 'AI Enablement' },
-    { title: 'Automate repetitive work', text: 'Agents and workflows that take the routine and hand exceptions to people.', to: '/services#custom-development', service: 'Custom Development' },
-    { title: 'Make better decisions with your data', text: 'Forecasts, classification and decision support from the data you already have.', to: '/services#custom-development', service: 'Custom Development' },
-    { title: 'Control what you spend on AI', text: 'One view of every AI cost, charged to the teams that use it.', to: '/services#ai-operations', service: 'AI Operations' },
-    { title: 'Reduce AI risk', text: 'Policies that keep sensitive data out of prompts, and an owner for every agent.', to: '/services#ai-operations', service: 'AI Operations' },
+    { title: 'Decide where AI pays off', text: 'Prioritized use cases with a business case before anything is built.', to: '/services/fractional-ai-leadership', service: 'Fractional AI Leadership' },
+    { title: 'Automate repetitive work', text: 'Agents and workflows that take the routine and hand exceptions to people.', to: '/services/agentic-ai-engineering', service: 'Agentic AI Engineering' },
+    { title: 'Make better decisions with your data', text: 'Forecasts, classification and decision support from the data you already have.', to: '/services/agentic-ai-engineering#supporting', service: 'Agentic AI Engineering' },
+    { title: 'Control what you spend on AI', text: 'One view of every AI cost, charged to the teams that use it.', to: '/services/ai-finops-governance', service: 'AI FinOps & Governance' },
+    { title: 'Reduce AI risk', text: 'Policies that keep sensitive data out of prompts, and an owner for every agent.', to: '/services/ai-finops-governance', service: 'AI FinOps & Governance' },
     { title: 'Move prototypes into production', text: 'Evaluation, tracing and runbooks so a pilot survives real users.', to: '/systems', service: 'How we build' },
-    { title: "Build your team's AI capability", text: 'Training for executives, managers and engineers, built for the room.', to: '/services#training', service: 'Training' },
+    { title: "Build your team's AI capability", text: 'Training for executives, managers and engineers, built for the room.', to: '/training', service: 'Training' },
     { title: 'Reduce vendor dependence', text: 'Provider-neutral designs that run on local or cloud models.', to: '/systems', service: 'How we build' },
   ],
 };
 
-// D. Core capabilities (the current four service lines; Phase 3 re-cuts the portfolio)
+// D. Core capabilities: the service lines (Phase 3). Ids stay as the bento layout classes.
 export const CAPABILITIES = {
   eyebrow: 'Services',
   heading: 'Four ways we help',
   items: [
     {
       id: 'ai-operations',
-      title: 'AI Operations',
+      title: 'AI FinOps & Governance',
       text: 'See, control and cut what you spend on AI: one inventory of every tool and agent, one monthly bill charged to teams, and policies that keep customer data out of prompts. Set up once, or run by us every month.',
       tags: ['Spend and chargeback', 'Data-protection policies', 'AI inventory'],
-      to: '/services#ai-operations',
+      to: '/services/ai-finops-governance',
       feature: true,
       image: { src: '/images/posterra-savings-2026-12.png', width: 1300, height: 813, alt: 'Posterra savings report: a cheaper model shadow-tested on real calls' },
     },
     {
       id: 'custom-development',
-      title: 'Custom Development',
-      text: 'Production AI systems, from retrieval-augmented assistants and agents to predictive pipelines, connected to the systems you already run and handed over with the knowledge to own them.',
-      tags: ['Agents', 'RAG', 'Predictive models'],
-      to: '/services#custom-development',
+      title: 'Agentic AI Engineering',
+      text: 'Working agents, automated workflows and assistants over your knowledge, connected to the systems you already run, evaluated, and handed over with the knowledge to own them.',
+      tags: ['Agents', 'Automation', 'Integration'],
+      to: '/services/agentic-ai-engineering',
       feature: false,
     },
     {
       id: 'enablement',
-      title: 'AI Enablement',
-      text: 'Readiness assessment, use-case discovery and a roadmap, with the governance to follow it.',
-      tags: ['Readiness', 'Roadmap', 'Governance'],
-      to: '/services#enablement',
+      title: 'Fractional AI Leadership',
+      text: 'Senior AI leadership without a full-time hire: priorities, roadmap, vendor choices and governance.',
+      tags: ['Strategy', 'Roadmap', 'Oversight'],
+      to: '/services/fractional-ai-leadership',
       feature: false,
     },
     {
@@ -81,7 +81,7 @@ export const CAPABILITIES = {
       title: 'Training',
       text: 'Executive briefings, team workshops and hands-on technical training.',
       tags: ['Executives', 'Teams', 'Engineers'],
-      to: '/services#training',
+      to: '/training',
       feature: false,
     },
   ],
@@ -107,8 +107,8 @@ export const POSTERRA = {
     'Posterra sees the AI calls routed through its gateway and the tools it is connected to. Compliance evidence packs (EU AI Act, ISO/IEC 42001, NIST AI RMF) support an audit; they are not a certification.',
   image: { src: '/images/posterra-ai-ledger-2026-12.png', width: 1300, height: 813, alt: 'Posterra AI ledger: every AI cost charged to a cost center' },
   github: { label: 'View on GitHub', href: 'https://github.com/capacityspclst/posterra' },
-  implement: { label: 'Talk about implementation', to: '/contact' },
-  operate: { label: 'Have us run it for you', to: '/services#ai-operations' },
+  implement: { label: 'Implementation and support', to: '/services/posterra-implementation' },
+  operate: { label: 'Have us run it for you', to: '/engagements#managed-ai-operations' },
   more: { label: 'More about Posterra', to: '/products' },
   diagram: {
     sources: { title: 'Your people and agents', items: ['Builders in Posterra Studio', 'AI agents', 'Apps and scripts'] },
@@ -195,7 +195,7 @@ export const CLOSING = {
   primary: { label: 'Book a consultation', to: '/contact' },
   paths: [
     { label: 'Try the Posterra demo', href: 'https://demo.thebayesgroup.com/', external: true },
-    { label: 'Explore services', to: '/services' },
+    { label: 'Start from your problem', to: '/solutions' },
     { label: 'See training', to: '/training' },
   ],
 };

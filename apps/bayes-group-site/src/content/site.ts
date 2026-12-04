@@ -1,23 +1,33 @@
 export const SITE_NAME = 'The Bayes Group';
 export const TAGLINE = 'Evidence-driven AI, built for your business.';
-export const FOOTER_LINE = 'AI enablement, training, custom development and AI operations.';
+export const FOOTER_LINE = 'Fractional AI leadership, AI FinOps and governance, agentic AI engineering and training.';
 export const LOCATION_LINE = 'Based in Milwaukee, Wisconsin. Working with clients across the US.';
 export const COPYRIGHT = '\u00a9 2026 The Bayes Group';
 export const CONTACT_EMAIL = 'info@thebayesgroup.com';
 export type NavItem = { label: string; to: string; children?: { label: string; to: string; description?: string }[]; match?: string[] };
 
-// Primary navigation. Solutions and Industries join in Phase 3; Posterra moves to /posterra in Phase 4.
+// Primary navigation (Phase 3). Industries sits under Solutions to keep the bar to six items; Posterra moves to /posterra in Phase 4.
 export const NAV: NavItem[] = [
+  {
+    label: 'Solutions',
+    to: '/solutions',
+    match: ['/solutions', '/industries'],
+    children: [
+      { label: 'By problem', to: '/solutions', description: 'Start from what is in front of you' },
+      { label: 'Industries', to: '/industries', description: 'Manufacturing, financial, professional services and more' },
+    ],
+  },
   {
     label: 'Services',
     to: '/services',
     match: ['/services', '/engagements', '/systems'],
     children: [
-      { label: 'All services', to: '/services', description: 'The four ways we help' },
-      { label: 'AI Operations', to: '/services#ai-operations', description: 'See, control and cut AI spend' },
-      { label: 'Custom Development', to: '/services#custom-development', description: 'Agents, RAG and predictive systems' },
-      { label: 'AI Enablement', to: '/services#enablement', description: 'Readiness, use cases, roadmap' },
-      { label: 'Engagements', to: '/engagements', description: 'How to work with us' },
+      { label: 'All services', to: '/services', description: 'Four service lines and how they connect' },
+      { label: 'Fractional AI Leadership', to: '/services/fractional-ai-leadership', description: 'Senior AI leadership, without a full-time hire' },
+      { label: 'AI FinOps & Governance', to: '/services/ai-finops-governance', description: 'See, control and cut AI spend' },
+      { label: 'Agentic AI Engineering', to: '/services/agentic-ai-engineering', description: 'Agents and automation that reach production' },
+      { label: 'Posterra Implementation', to: '/services/posterra-implementation', description: 'Posterra deployed, connected and supported' },
+      { label: 'Engagements', to: '/engagements', description: 'Ways to start, build and run' },
       { label: 'How we build', to: '/systems', description: 'Our engineering approach' },
     ],
   },
@@ -57,6 +67,7 @@ function normalizePath(pathname: string): string {
 }
 
 import { getArticle } from './insights';
+import { getPageMeta } from '../seo';
 
 export function getPageTitle(pathname: string): string {
   const path = normalizePath(pathname);
@@ -86,6 +97,7 @@ export function getPageTitle(pathname: string): string {
         const article = getArticle(slug);
         if (article) return `${article.title} | The Bayes Group`;
       }
-      return PAGE_TITLES.notFound;
+      // Pages added from Phase 3 on are listed only in seo.ts PAGES.
+      return getPageMeta(path).title;
   }
 }
