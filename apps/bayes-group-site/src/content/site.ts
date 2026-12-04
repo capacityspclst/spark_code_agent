@@ -4,16 +4,35 @@ export const FOOTER_LINE = 'AI enablement, training, custom development and AI o
 export const LOCATION_LINE = 'Based in Milwaukee, Wisconsin. Working with clients across the US.';
 export const COPYRIGHT = '\u00a9 2026 The Bayes Group';
 export const CONTACT_EMAIL = 'info@thebayesgroup.com';
-export const NAV_LINKS = [
-  { label: 'Services', to: '/services' },
-  { label: 'Products', to: '/products' },
-  { label: 'Systems', to: '/systems' },
+export type NavItem = { label: string; to: string; children?: { label: string; to: string; description?: string }[]; match?: string[] };
+
+// Primary navigation. Solutions and Industries join in Phase 3; Posterra moves to /posterra in Phase 4.
+export const NAV: NavItem[] = [
+  {
+    label: 'Services',
+    to: '/services',
+    match: ['/services', '/engagements', '/systems'],
+    children: [
+      { label: 'All services', to: '/services', description: 'The four ways we help' },
+      { label: 'AI Operations', to: '/services#ai-operations', description: 'See, control and cut AI spend' },
+      { label: 'Custom Development', to: '/services#custom-development', description: 'Agents, RAG and predictive systems' },
+      { label: 'AI Enablement', to: '/services#enablement', description: 'Readiness, use cases, roadmap' },
+      { label: 'Engagements', to: '/engagements', description: 'How to work with us' },
+      { label: 'How we build', to: '/systems', description: 'Our engineering approach' },
+    ],
+  },
+  { label: 'Posterra', to: '/products', match: ['/products', '/posterra'] },
   { label: 'Training', to: '/training' },
-  { label: 'Engagements', to: '/engagements' },
   { label: 'Insights', to: '/insights' },
   { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
 ];
+
+// Flat list of every page reachable from the header (used by the mobile menu and tests).
+export const NAV_LINKS = NAV.flatMap((n) => [
+  { label: n.label, to: n.to },
+  ...(n.children ?? []).filter((c) => c.to !== n.to).map((c) => ({ label: c.label, to: c.to })),
+]);
+
 export const CTA = { label: 'Book a consultation', to: '/contact' };
 
 export const PAGE_TITLES = {

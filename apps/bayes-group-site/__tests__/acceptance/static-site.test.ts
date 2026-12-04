@@ -71,7 +71,7 @@ describe('build setup', () => {
       }
       const dist = path.join(tmp, 'dist');
       const expected: Array<[string, RegExp]> = [
-        ['index.html', /Evidence-driven AI, built for your business\./],
+        ['index.html', /AI that works\. Evidence that proves it\./],
         ['services/index.html', /<h1[^>]*>\s*Services\s*<\/h1>/],
         ['training/index.html', /<h1[^>]*>\s*Training\s*<\/h1>/],
         ['about/index.html', /<h1[^>]*>\s*About\s*<\/h1>/],

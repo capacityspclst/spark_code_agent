@@ -2,22 +2,38 @@ import * as React from 'react';
 import { Link } from 'react-router-dom';
 import { Wordmark } from './Wordmark';
 import { COPYRIGHT, FOOTER_LINE, CONTACT_EMAIL, LOCATION_LINE } from '../content/site';
+import { POSTERRA_DEMO_URL } from '../content/products';
 
-const SERVICE_LINKS = [
-  { label: 'AI Enablement', to: '/services#enablement' },
-  { label: 'Training', to: '/services#training' },
-  { label: 'Custom Development', to: '/services#custom-development' },
-  { label: 'AI Operations', to: '/services#ai-operations' },
-  { label: 'Systems engineering', to: '/systems' },
-  { label: 'Engagements', to: '/engagements' },
-  { label: 'Products', to: '/products' },
+type FooterLink = { label: string; to?: string; href?: string };
 
-];
-
-const COMPANY_LINKS = [
-  { label: 'About', to: '/about' },
-  { label: 'Insights', to: '/insights' },
-  { label: 'Contact', to: '/contact' },
+const GROUPS: { title: string; links: FooterLink[] }[] = [
+  {
+    title: 'Services',
+    links: [
+      { label: 'AI Operations', to: '/services#ai-operations' },
+      { label: 'Custom Development', to: '/services#custom-development' },
+      { label: 'AI Enablement', to: '/services#enablement' },
+      { label: 'Training', to: '/training' },
+      { label: 'Engagements', to: '/engagements' },
+      { label: 'How we build', to: '/systems' },
+    ],
+  },
+  {
+    title: 'Posterra',
+    links: [
+      { label: 'Overview', to: '/products' },
+      { label: 'Live demo', href: POSTERRA_DEMO_URL },
+      { label: 'Source on GitHub', href: 'https://github.com/capacityspclst/posterra' },
+    ],
+  },
+  {
+    title: 'Company',
+    links: [
+      { label: 'About', to: '/about' },
+      { label: 'Insights', to: '/insights' },
+      { label: 'Contact', to: '/contact' },
+    ],
+  },
 ];
 
 export default function Footer() {
@@ -32,26 +48,30 @@ export default function Footer() {
             <a className="footer-email" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
           </div>
           <nav aria-label="Footer" className="footer-nav">
-            <nav className="footer-col" aria-label="Services links">
-              <h2 className="footer-heading">Services</h2>
-              <ul>
-                {SERVICE_LINKS.map((l) => (
-                  <li key={l.to}><Link to={l.to}>{l.label}</Link></li>
-                ))}
-              </ul>
-            </nav>
-            <nav className="footer-col" aria-label="Company links">
-              <h2 className="footer-heading">Company</h2>
-              <ul>
-                {COMPANY_LINKS.map((l) => (
-                  <li key={l.to}><Link to={l.to}>{l.label}</Link></li>
-                ))}
-              </ul>
-            </nav>
+            {GROUPS.map((g) => (
+              <div className="footer-col" key={g.title}>
+                <h2 className="footer-heading">{g.title}</h2>
+                <ul>
+                  {g.links.map((l) => (
+                    <li key={l.label}>
+                      {l.to ? (
+                        <Link to={l.to}>{l.label}</Link>
+                      ) : (
+                        <a href={l.href} target="_blank" rel="noopener noreferrer">
+                          {l.label}
+                          <span className="visually-hidden"> (opens in a new tab)</span>
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </nav>
         </div>
         <div className="footer-bottom">
           <p className="footer-copy">{COPYRIGHT}</p>
+          <p className="footer-copy">Evidence. Engineering. Impact.</p>
         </div>
       </div>
     </footer>

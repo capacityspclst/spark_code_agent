@@ -26,30 +26,36 @@ const norm = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').tr
 
 afterEach(() => cleanup());
 
+// Header sections and their pages (Phase 2 navigation). Contact is reached through the CTA.
 const NAV: Array<[string, string]> = [
   ['Services', '/services'],
-  ['Systems', '/systems'],
+  ['AI Operations', '/services#ai-operations'],
+  ['Custom Development', '/services#custom-development'],
+  ['AI Enablement', '/services#enablement'],
+  ['Engagements', '/engagements'],
+  ['How we build', '/systems'],
+  ['Posterra', '/products'],
+  ['Training', '/training'],
+  ['Insights', '/insights'],
+  ['About', '/about'],
+];
+
+// Footer internal links, in order: Services group, Posterra overview, Company group.
+const FOOTER_LINKS: Array<[string, string]> = [
+  ['AI Operations', '/services#ai-operations'],
+  ['Custom Development', '/services#custom-development'],
+  ['AI Enablement', '/services#enablement'],
   ['Training', '/training'],
   ['Engagements', '/engagements'],
+  ['How we build', '/systems'],
+  ['Overview', '/products'],
   ['About', '/about'],
+  ['Insights', '/insights'],
   ['Contact', '/contact'],
 ];
 
-// Footer page links: the Services column, then the Company column, plus one Products link
-// (to /products) and one Insights link (to /insights) placed in the columns.
-const FOOTER_LINK_LABELS = [
-  'AI Enablement',
-  'Training',
-  'Custom Development',
-  'AI Operations',
-  'Systems engineering',
-  'Engagements',
-  'About',
-  'Contact',
-];
-
 const ROUTES: Array<[string, string, string]> = [
-  ['/', 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group', 'Evidence-driven AI, built for your business.'],
+  ['/', 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group', 'AI that works. Evidence that proves it.'],
   ['/services', 'AI Consulting Services | The Bayes Group', 'Services'],
   ['/systems', 'Agentic AI Systems Engineering | The Bayes Group', 'Systems engineering'],
   ['/training', 'AI Training for Executives and Teams | The Bayes Group', 'Training'],
@@ -99,7 +105,7 @@ describe.each(ROUTES)('page %s', (path, title, h1Text) => {
     expect(cta.some((a) => a.getAttribute('href') === '/contact')).toBe(true);
   });
 
-  test('footer has the wordmark, line, the two link columns and copyright (no extra nav column)', () => {
+  test('footer has the wordmark, line, the link groups and copyright', () => {
     renderAt(path);
     const footer = screen.getByRole('contentinfo');
     expect(footer.querySelector('svg')).not.toBeNull();
@@ -107,34 +113,10 @@ describe.each(ROUTES)('page %s', (path, title, h1Text) => {
     expect(text).toContain('The Bayes Group');
     expect(text).toContain('AI enablement, training, custom development and AI operations.');
     expect(text).toContain('\u00a9 2026 The Bayes Group');
-    const pageLinks = Array.from(footer.querySelectorAll('a')).filter((a) => {
-      const href = a.getAttribute('href') || '';
-      return !href.startsWith('mailto:') && href !== '/';
-    });
-    const labels = pageLinks.map((a) => norm(a.textContent));
-    const products = pageLinks.filter((a) => norm(a.textContent) === 'Products');
-    if (products.length !== 1) {
-      throw new Error(`Footer on ${path} should have exactly one Products link, got ${JSON.stringify(labels)}`);
-    }
-    expect(products[0].getAttribute('href')).toBe('/products');
-    const insights = pageLinks.filter((a) => norm(a.textContent) === 'Insights');
-    if (insights.length !== 1) {
-      throw new Error(`Footer on ${path} should have exactly one Insights link, got ${JSON.stringify(labels)}`);
-    }
-    expect(insights[0].getAttribute('href')).toBe('/insights');
-    const others = labels.filter((l) => l !== 'Products' && l !== 'Insights');
-    if (JSON.stringify(others) !== JSON.stringify(FOOTER_LINK_LABELS)) {
-      throw new Error(
-        `Footer page links on ${path} (besides Products and Insights) should be exactly ${JSON.stringify(FOOTER_LINK_LABELS)}, got ${JSON.stringify(labels)}`,
-      );
-    }
-    const hrefOf = (label: string) =>
-      pageLinks.find((a) => norm(a.textContent) === label)!.getAttribute('href');
-    expect(hrefOf('About')).toBe('/about');
-    expect(hrefOf('Contact')).toBe('/contact');
-    expect(hrefOf('Systems engineering')).toBe('/systems');
-    expect(hrefOf('Engagements')).toBe('/engagements');
-    expect(hrefOf('AI Operations')).toBe('/services#ai-operations');
+    const internal = Array.from(footer.querySelectorAll('a'))
+      .map((a) => [norm(a.textContent), a.getAttribute('href') || ''])
+      .filter(([, href]) => href.startsWith('/') && href !== '/');
+    expect(internal).toEqual(FOOTER_LINKS);
   });
 });
 

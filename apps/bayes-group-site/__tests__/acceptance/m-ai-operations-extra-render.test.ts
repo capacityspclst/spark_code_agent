@@ -3,7 +3,7 @@
  */
 import * as React from 'react';
 import { render, screen, within, cleanup } from '@testing-library/react';
-import { POSTERRA, PILLARS } from '../../src/content/home';
+import { POSTERRA, CAPABILITIES } from '../../src/content/home';
 
 const nodeUtil = require('util');
 const g: any = globalThis as any;
@@ -32,7 +32,8 @@ afterEach(() => cleanup());
 
 const LEAD = 'Four ways we help, from first strategy and custom systems to running all the AI you already use.';
 const PILLAR_D =
-  'We help you see, control and cut what you spend on AI: one inventory of every tool and agent, one monthly bill charged to teams, and policies that keep customer data out of prompts. Set up once, or run by us every month.';
+  'See, control and cut what you spend on AI: one inventory of every tool and agent, one monthly bill charged to teams, and policies that keep customer data out of prompts. Set up once, or run by us every month.';
+const TILE_SHOT = '/images/posterra-savings-2026-12.png';
 const SHOT = '/images/posterra-ai-ledger-2026-12.png';
 const LEDGER_ALT = 'Posterra AI ledger: every AI cost charged to a cost center';
 const GALLERY = [
@@ -75,6 +76,7 @@ function deepest(scope: Element, str: string): Element {
 }
 function pillarCard(main: HTMLElement, title: string, description: string): Element {
   for (const c of within(main).getAllByText(title)) {
+    if (c.closest('a')) continue; // outcome links name their service too
     try {
       const card = ancestorWhere(c, main, (el) => norm(el.textContent).includes(norm(description)));
       if (card !== main) return card;
@@ -138,7 +140,7 @@ describe('Services page lead and icons', () => {
   });
 });
 
-describe('Home fourth pillar', () => {
+describe('Home AI Operations tile', () => {
   test('the AI Operations pillar icon is the gauge line icon (same as the Cost reduction item icon)', () => {
     renderAt('/services');
     const section = screen.getByRole('main').querySelector('#ai-operations')!;
@@ -157,13 +159,16 @@ describe('Home fourth pillar', () => {
     expect(icon.innerHTML.replace(/\s+/g, ' ').trim()).toBe(gaugeInner);
   });
 
-  test('the fourth pillar strip image is 1300 x 813', () => {
-    expect((PILLARS as any[])[3].title).toBe('AI Operations');
+  test('the tile screenshot is 1300 x 813 and differs from the Posterra showcase shot', () => {
+    expect(CAPABILITIES.items[0].title).toBe('AI Operations');
+    expect(CAPABILITIES.items[0].text).toBe(PILLAR_D);
     renderAt('/');
     const main = screen.getByRole('main');
-    const card = pillarCard(main, 'AI Operations', PILLAR_D);
-    const img = card.querySelector(`img[src="${SHOT}"]`);
-    if (!img) throw new Error(`Fourth pillar card has no <img src="${SHOT}">`);
+    const card = pillarCard(main, 'AI Operations', PILLAR_D).closest('article')!;
+    expect(card).not.toBeNull();
+    expect(card.querySelector(`img[src="${SHOT}"]`)).toBeNull();
+    const img = card.querySelector(`img[src="${TILE_SHOT}"]`);
+    if (!img) throw new Error(`AI Operations tile has no <img src="${TILE_SHOT}">`);
     expect(img.getAttribute('width')).toBe('1300');
     expect(img.getAttribute('height')).toBe('813');
   });

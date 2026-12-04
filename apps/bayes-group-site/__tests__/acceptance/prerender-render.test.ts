@@ -29,7 +29,7 @@ const TEMPLATE = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const norm = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').trim();
 
 const PAGES: Array<[string, string, string, string | null]> = [
-  ['/', 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group', 'Evidence-driven AI, built for your business.', 'https://thebayesgroup.com/'],
+  ['/', 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group', 'AI that works. Evidence that proves it.', 'https://thebayesgroup.com/'],
   ['/services', 'AI Consulting Services | The Bayes Group', 'Services', 'https://thebayesgroup.com/services'],
   ['/systems', 'Agentic AI Systems Engineering | The Bayes Group', 'Systems engineering', 'https://thebayesgroup.com/systems'],
   ['/training', 'AI Training for Executives and Teams | The Bayes Group', 'Training', 'https://thebayesgroup.com/training'],

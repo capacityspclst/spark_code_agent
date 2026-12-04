@@ -1,5 +1,5 @@
 import * as React from 'react';
-import Photo from '../components/Photo';
+import { DataGridMotif } from '../components/Motifs';
 import { IconTile } from '../components/Icons';
 import type { IconName } from '../components/Icons';
 import { useLocation } from 'react-router-dom';
@@ -23,8 +23,7 @@ export default function TrainingPage() {
   return (
     <div className="training-page">
       <section className="training-banner">
-        <Photo name="team-workshop" alt="A facilitator leading a team workshop at a whiteboard" sizes="100vw" className="banner-photo" />
-        <div className="hero-overlay" aria-hidden="true" />
+        <DataGridMotif className="band-motif" />
         <div className="container banner-text">
           <p className="eyebrow">Courses</p>
           <h1>Training</h1>
@@ -32,6 +31,7 @@ export default function TrainingPage() {
         </div>
       </section>
       <div className="container section">
+        <h2 className="visually-hidden">Course catalog</h2>
         <div className="filter-bar" role="group" aria-label="Filter courses by audience">
           {COURSE_FILTERS.map((f) => (
             <button

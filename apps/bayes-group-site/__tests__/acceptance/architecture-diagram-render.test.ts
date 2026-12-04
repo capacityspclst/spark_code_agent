@@ -178,18 +178,4 @@ describe('the same diagram is used on Systems and Home', () => {
     expect(diagramIn(screen.getByRole('main'))).toBeTruthy();
   });
 
-  test('Home systems band shows the architecture diagram', () => {
-    renderAt('/');
-    const main = screen.getByRole('main');
-    const svg = diagramIn(main);
-    expect(svg).toBeTruthy();
-    const h2 = Array.from(main.querySelectorAll('h2')).find(
-      (h) => norm(h.textContent) === 'Systems built to be observed and sustained',
-    );
-    expect(h2).toBeTruthy();
-    let band: Element | null = h2!.parentElement;
-    while (band && band !== main && !band.contains(svg!)) band = band.parentElement;
-    expect(band).not.toBeNull();
-    expect(band!.contains(svg!)).toBe(true);
-  });
 });

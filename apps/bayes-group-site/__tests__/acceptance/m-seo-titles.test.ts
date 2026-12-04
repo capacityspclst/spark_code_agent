@@ -121,16 +121,18 @@ describe('new page descriptions', () => {
 });
 
 describe('NAV_LINKS', () => {
-  test('Insights after Engagements', () => {
+  test('flat list: sections, then their pages', () => {
     expect(NAV_LINKS.map((l: any) => ({ label: l.label, to: l.to }))).toEqual([
       { label: 'Services', to: '/services' },
-      { label: 'Products', to: '/products' },
-      { label: 'Systems', to: '/systems' },
-      { label: 'Training', to: '/training' },
+      { label: 'AI Operations', to: '/services#ai-operations' },
+      { label: 'Custom Development', to: '/services#custom-development' },
+      { label: 'AI Enablement', to: '/services#enablement' },
       { label: 'Engagements', to: '/engagements' },
+      { label: 'How we build', to: '/systems' },
+      { label: 'Posterra', to: '/products' },
+      { label: 'Training', to: '/training' },
       { label: 'Insights', to: '/insights' },
       { label: 'About', to: '/about' },
-      { label: 'Contact', to: '/contact' },
     ]);
   });
 });

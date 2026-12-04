@@ -139,7 +139,7 @@ describe('social and icon head tags', () => {
     expect(ico).toHaveLength(1);
     const apple = links(doc, 'apple-touch-icon').filter((l) => l.getAttribute('href') === '/apple-touch-icon.png');
     expect(apple).toHaveLength(1);
-    expect(one(doc, 'theme-color', url)).toBe('#0B1F3A');
+    expect(one(doc, 'theme-color', url)).toBe('#10182F');
   });
 
   test.each(ARTICLE_PATHS)('%s has og:type article', (url) => {

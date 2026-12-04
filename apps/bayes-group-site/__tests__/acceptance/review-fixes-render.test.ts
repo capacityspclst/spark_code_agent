@@ -6,7 +6,7 @@ import * as path from 'path';
 import * as React from 'react';
 import { render, screen, within, cleanup } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { PILLARS, STEPS } from '../../src/content/home';
+import { METHOD } from '../../src/content/home';
 import { FOOTER_LINE, COPYRIGHT, TAGLINE, CONTACT_EMAIL, LOCATION_LINE } from '../../src/content/site';
 
 const nodeUtil = require('util');
@@ -107,12 +107,13 @@ describe('How we work styling', () => {
   function howSection(): Element {
     renderAt('/');
     const main = screen.getByRole('main');
-    const heading = within(main).getByRole('heading', { name: 'How we work' });
+    // Phase 2: eyebrow "How we work", h2 "From assessment to continuous improvement", six steps.
+    const heading = within(main).getByRole('heading', { name: METHOD.heading });
     const section = heading.closest('section');
-    if (section && STEPS.every((s) => norm(section.textContent).includes(norm(s.description)))) return section;
-    return ancestorWhere(heading, main, (el) =>
-      STEPS.every((s) => norm(el.textContent).includes(norm(s.description))),
-    );
+    expect(section).not.toBeNull();
+    expect(norm(section!.querySelector('.eyebrow')!.textContent)).toBe('How we work');
+    for (const st of METHOD.steps) expect(norm(section!.textContent)).toContain(norm(st.text));
+    return section!;
   }
 
   test('every class used in the section has a CSS rule', () => {
@@ -124,19 +125,19 @@ describe('How we work styling', () => {
     if (missing.length) throw new Error(`Classes in How we work without CSS rules: ${missing.join(', ')}`);
   });
 
-  test('four columns at 1024px and wider', () => {
+  test('six columns at 1024px and wider', () => {
     const classes = classesIn(howSection());
     const blocks = desktopBlocks(allCss());
     const ok = blocks.some((b) =>
       cssRules(b).some(
         (r) =>
           classes.some((c) => hasClass(r.selector, c)) &&
-          /grid-template-columns\s*:\s*repeat\(\s*4\s*,/.test(r.body),
+          /grid-template-columns\s*:\s*repeat\(\s*6\s*,/.test(r.body),
       ),
     );
     if (!ok) {
       throw new Error(
-        `No rule inside @media (min-width: 1024px) gives a How we work class grid-template-columns: repeat(4, ...). Classes: ${classes.join(', ')}`,
+        `No rule inside @media (min-width: 1024px) gives a How we work class grid-template-columns: repeat(6, ...). Classes: ${classes.join(', ')}`,
       );
     }
   });
@@ -148,51 +149,16 @@ describe('How we work styling', () => {
       (r) =>
         /::?(before|after)/.test(r.selector) &&
         classes.some((c) => hasClass(r.selector, c)) &&
-        /(var\(--color-(border|accent|accent-light|accent-strong)\)|#[0-9a-f]{3,6})/i.test(r.body),
+        /(var\(--(color|brand)-[\w-]+\)|#[0-9a-f]{3,6})/i.test(r.body),
     );
     if (!ok) throw new Error(`No ::before/::after rule on a How we work class draws a colored line. Classes: ${classes.join(', ')}`);
   });
 });
 
-describe('pillar card titles', () => {
-  test('pillar title element has a class with its own serif styling and every pillar class has a rule', () => {
-    renderAt('/');
-    const main = screen.getByRole('main');
-    const rules = cssRules(allCss());
-    const serifRe = /font-family\s*:\s*(var\(--font-serif\)|[^;]*(?<!sans-)\bserif\b)/i;
-    for (const p of PILLARS) {
-      const candidates = within(main)
-        .getAllByText(p.title)
-        .filter((el) => el.tagName !== 'A' && !el.closest('a'));
-      let titleEl: Element | null = null;
-      let card: Element | null = null;
-      for (const c of candidates) {
-        try {
-          const found = ancestorWhere(c, main, (el) => norm(el.textContent).includes(norm(p.description)));
-          if (found !== main) {
-            titleEl = c;
-            card = found;
-            break;
-          }
-        } catch (e) {
-          /* try next */
-        }
-      }
-      if (!titleEl || !card) throw new Error(`No pillar title element found for "${p.title}"`);
-      const cls = (titleEl.getAttribute('class') || '').split(/\s+/).filter(Boolean);
-      if (!cls.length) throw new Error(`Pillar title "${p.title}" has no class`);
-      const serif = rules.some(
-        (r) => cls.some((c) => hasClass(r.selector, c)) && serifRe.test(r.body),
-      );
-      if (!serif) throw new Error(`No CSS rule for pillar title classes (${cls.join(', ')}) sets a serif font-family`);
-      const missing = classesIn(card).filter((c) => !rules.some((r) => hasClass(r.selector, c)));
-      if (missing.length) throw new Error(`Pillar card classes without CSS rules: ${missing.join(', ')}`);
-    }
-  });
-});
+// Pillar card serif titles were retired in Phase 2: headings are Inter; the serif is kept for the wordmark only.
 
 describe('footer content', () => {
-  test.each(['/', '/services', '/contact'])('footer on %s shows only wordmark, line, nav and copyright', (p) => {
+  test.each(['/', '/services', '/contact'])('footer on %s shows only wordmark, line, nav, copyright and the brand line', (p) => {
     expect(LOCATION_LINE).toBe('Based in Milwaukee, Wisconsin. Working with clients across the US.');
     renderAt(p);
     const footer = screen.getByRole('contentinfo');
@@ -215,6 +181,7 @@ describe('footer content', () => {
     rest = norm(rest.replace(LOCATION_LINE, ' '));
     rest = norm(rest.replace(COPYRIGHT, ' '));
     rest = norm(rest.replace(CONTACT_EMAIL, ' '));
+    rest = norm(rest.replace('Evidence. Engineering. Impact.', ' '));
     if (!(rest === '' || rest === 'The Bayes Group')) {
       throw new Error(`Footer has extra text besides the wordmark, line, location line, nav and copyright: ${JSON.stringify(rest)}`);
     }
@@ -252,7 +219,7 @@ describe('contact form field style', () => {
     }
   });
 
-  test('CSS: grey border, teal focus, red only when invalid', () => {
+  test('CSS: grey border, indigo focus, red only when invalid', () => {
     const rules = cssRules(allCss());
     const parts = (r: Rule) => r.selector.split(',').map((s) => s.trim());
     const base = rules.some(
@@ -264,9 +231,9 @@ describe('contact form field style', () => {
     const focus = rules.some(
       (r) =>
         parts(r).some((s) => /\.form-control(?![\w-])[^,]*:focus/.test(s)) &&
-        /border(-color)?\s*:[^;]*(var\(--color-accent(-strong)?\)|#17696a|#1f8a8a)/i.test(r.body),
+        /border(-color)?\s*:[^;]*(var\(--(color-accent(-strong)?|brand-indigo)\)|#2a3a8c)/i.test(r.body),
     );
-    if (!focus) throw new Error('No .form-control:focus rule with a teal border-color');
+    if (!focus) throw new Error('No .form-control:focus rule with an indigo border-color');
     const invalid = rules.some(
       (r) =>
         parts(r).some((s) => /\.form-control(?![\w-])[^,]*\[aria-invalid=["']?true["']?\]/.test(s)) &&

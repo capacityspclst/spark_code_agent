@@ -4,8 +4,7 @@ import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { SERVICE_SECTIONS } from '../content/services';
 import { ClockIcon, IconTile, ArrowIcon } from '../components/Icons';
 import type { IconName } from '../components/Icons';
-import Photo from '../components/Photo';
-import { DataGridMotif } from '../components/Motifs';
+import { DataGridMotif, ServiceArt } from '../components/Motifs';
 
 export const ITEM_ICONS: Record<string, IconName[]> = {
   enablement: ['gauge', 'target', 'compass', 'scale'],
@@ -21,11 +20,6 @@ export const SECTION_EYEBROWS: Record<string, string> = {
   'ai-operations': 'Run and govern',
 };
 
-const PHOTO_ALTS: Record<string, string> = {
-  enablement: 'Colleagues in a strategy session around a table with documents and laptops',
-  training: 'A facilitator leading a team workshop at a whiteboard',
-  'custom-development': 'Two monitors showing code and a network diagram on a developer desk',
-};
 
 export default function ServicesPage() {
   const { pathname, hash } = useLocation();
@@ -71,12 +65,7 @@ export default function ServicesPage() {
                   className="service-screenshot"
                 />
               ) : (
-                <Photo
-                  name={section.photo || section.id}
-                  alt={PHOTO_ALTS[section.id]}
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="service-photo"
-                />
+                <ServiceArt kind={section.id} className="service-art" />
               )}
               <div className="service-head">
                 <p className="eyebrow">{SECTION_EYEBROWS[section.id] ?? 'Services'}</p>

@@ -62,7 +62,7 @@ describe('route change scroll and focus', () => {
     renderAt('/');
     const main = screen.getByRole('main');
     const see = Array.from(main.querySelectorAll('a')).find(
-      (a) => norm(a.textContent) === 'See how we build' && a.getAttribute('href') === '/systems',
+      (a) => norm(a.textContent).startsWith('Move prototypes into production') && a.getAttribute('href') === '/systems',
     );
     expect(see).toBeTruthy();
     await user.click(see!);

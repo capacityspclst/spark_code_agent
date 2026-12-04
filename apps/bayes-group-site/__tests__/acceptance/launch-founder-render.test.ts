@@ -288,14 +288,14 @@ describe('founder photo CSS', () => {
       });
   }
 
-  test('base rule: 128px circle with object-fit cover', () => {
+  test('base rule: 128px rounded square with object-fit cover', () => {
     const targets = photoTargets();
     const body = rules(stripAt(css))
       .filter((r) => targets(r.selector))
       .map((r) => r.body)
       .join(';');
     expect(body).toMatch(/object-fit\s*:\s*cover/);
-    expect(body).toMatch(/border-radius\s*:\s*50%/);
+    expect(body).toMatch(/border-radius\s*:\s*var\(--radius-lg\)/);
     expect(body).toMatch(/(^|[;\s])width\s*:\s*128px/);
     expect(body).toMatch(/(^|[;\s])height\s*:\s*128px/);
   });

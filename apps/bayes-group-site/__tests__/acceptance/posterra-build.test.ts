@@ -68,10 +68,9 @@ describe('built site', () => {
     const root = d.getElementById('root')!;
     expect(root).not.toBeNull();
     const text = norm(root.textContent);
-    expect(text).toContain('Systems we design, build and run');
-    expect(text).toContain('The control plane for all AI use');
-    const h3 = Array.from(root.querySelectorAll('h3')).find((h) => norm(h.textContent) === 'Posterra');
-    expect(h3).toBeTruthy();
+    expect(text).toContain('One control plane for the AI your organization uses');
+    const h2 = Array.from(root.querySelectorAll('h2')).find((h) => norm(h.textContent) === 'Posterra');
+    expect(h2).toBeTruthy();
     const a = Array.from(root.querySelectorAll('a')).find(
       (x) => x.getAttribute('href') === 'https://github.com/capacityspclst/posterra',
     );

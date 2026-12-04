@@ -2,7 +2,6 @@ import * as React from 'react';
 import { useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { MISSION, WHY_BAYES, FOUNDERS, VALUES } from '../content/about';
-import Photo from '../components/Photo';
 import { IconTile } from '../components/Icons';
 import type { IconName } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
@@ -23,8 +22,7 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="section mission">
-        <div className="container split">
-          <Photo name="about-office" alt="Bright, modern office interior with desks and large windows" sizes="(min-width: 1024px) 40vw, 100vw" className="split-photo" />
+        <div className="container container-narrow">
           <div className="split-text">
             <p className="eyebrow">Mission</p>
             <h2>Our mission</h2>

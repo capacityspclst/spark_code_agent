@@ -4,7 +4,6 @@ import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { ENGAGEMENTS_INTRO, TIERS, NOT_SURE } from '../content/engagements';
 import { CheckIcon, ClockIcon, IconTile } from '../components/Icons';
 import type { IconName } from '../components/Icons';
-import Photo from '../components/Photo';
 import { DataGridMotif } from '../components/Motifs';
 
 const TIER_ICONS: Record<string, IconName> = {
@@ -23,14 +22,6 @@ export default function EngagementsPage() {
 
   const renderTier = (t: (typeof TIERS)[number]) => (
     <article key={t.id} id={t.id} className={`tier-card${t.premium ? ' premium' : ''}`}>
-      {t.id === 'enterprise' && (
-        <Photo
-          name="enterprise-atrium"
-          alt="Spacious corporate atrium with modern glass architecture"
-          sizes="(min-width: 1024px) 40vw, 100vw"
-          className="tier-photo"
-        />
-      )}
       <div className="tier-body">
         <div className="tier-head">
           <IconTile name={TIER_ICONS[t.id]} />

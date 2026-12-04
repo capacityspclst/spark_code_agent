@@ -10,7 +10,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const norm = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').trim();
 
 const VALUE_PROP =
-  'We build custom AI systems for small and medium-sized businesses, and we help you see, control and cut the cost of all the AI you already use. A senior data scientist leads every engagement.';
+  'The Bayes Group designs, builds and operates intelligent systems that turn AI potential into measurable business value, for growing businesses and enterprise teams alike.';
 const LEAD = 'Four ways we help, from first strategy and custom systems to running all the AI you already use.';
 const INTRO =
   'See, control and cut what your organization spends on AI. We find every AI tool, agent and API key in use, put an owner and a budget on each, and keep sensitive data out of prompts. We run it on Posterra, our open-source control plane, or on the tools you already have.';

@@ -155,12 +155,12 @@ describe('engagements page rendering', () => {
     expect(cta!.getAttribute('href')).toBe('/contact');
   });
 
-  test('Enterprise card is premium with the atrium photo', () => {
+  test('Enterprise card is premium, with no generated photo', () => {
     renderAt('/engagements');
     const card = screen.getByRole('main').querySelector('article#enterprise')!;
     expect(Array.from(card.querySelectorAll('*')).some((e) => norm(e.textContent) === 'Premium')).toBe(true);
     const srcs = Array.from(card.querySelectorAll('img')).map((i) => i.getAttribute('src') || '');
-    expect(srcs.some((s) => s.includes('enterprise-atrium'))).toBe(true);
+    expect(srcs.some((s) => s.includes('enterprise-atrium'))).toBe(false);
     const cta = Array.from(card.querySelectorAll('a')).find((a) => norm(a.textContent) === 'Talk to us about enterprise');
     expect(cta && cta.getAttribute('href')).toBe('/contact');
   });

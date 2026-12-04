@@ -6,7 +6,6 @@ import * as path from 'path';
 import * as React from 'react';
 import { render, screen, within, cleanup } from '@testing-library/react';
 import { SERVICE_SECTIONS } from '../../src/content/services';
-import { HERO, PILLARS } from '../../src/content/home';
 import { HELP_OPTIONS, buildContactMailto } from '../../src/lib/contactForm';
 import { FOOTER_LINE } from '../../src/content/site';
 import { ARTICLES } from '../../src/content/insights';
@@ -61,10 +60,6 @@ const ITEMS: Array<[string, string]> = [
 ];
 const TYPICAL = '2 to 4 weeks to set up, then optional monthly management';
 const LEAD = 'Four ways we help, from first strategy and custom systems to running all the AI you already use.';
-const VALUE_PROP =
-  'We build custom AI systems for small and medium-sized businesses, and we help you see, control and cut the cost of all the AI you already use. A senior data scientist leads every engagement.';
-const PILLAR_D =
-  'We help you see, control and cut what you spend on AI: one inventory of every tool and agent, one monthly bill charged to teams, and policies that keep customer data out of prompts. Set up once, or run by us every month.';
 const SHOT = '/images/posterra-ai-ledger-2026-12.png';
 const SHOT_ALT = 'An AI spend report with every AI cost charged to a team';
 const HOME_D =
@@ -226,17 +221,6 @@ function deepest(scope: Element, str: string): Element {
   if (!leaf.length) throw new Error(`Text not found: ${str}`);
   return leaf[0];
 }
-function pillarCard(main: HTMLElement, title: string, description: string): Element {
-  for (const c of within(main).getAllByText(title)) {
-    try {
-      const card = ancestorWhere(c, main, (el) => norm(el.textContent).includes(norm(description)));
-      if (card !== main) return card;
-    } catch (e) {
-      /* next */
-    }
-  }
-  throw new Error(`No pillar card for ${title}`);
-}
 
 // ---------- content ----------
 describe('services content: AI Operations', () => {
@@ -288,7 +272,7 @@ describe('Services page', () => {
     expect(section.querySelectorAll('[style]')).toHaveLength(0);
   });
 
-  test('screenshot in place of the photo', () => {
+  test('screenshot in the media slot the other sections use for their illustration', () => {
     renderAt('/services');
     const main = screen.getByRole('main');
     const section = main.querySelector('#ai-operations')!;
@@ -309,8 +293,9 @@ describe('Services page', () => {
     const chains: string[][] = [];
     for (const id of ['enablement', 'training', 'custom-development']) {
       const s = main.querySelector(`#${id}`)!;
-      const photo = s.querySelector('picture') || s.querySelector('img');
-      if (!photo) throw new Error(`No photo in #${id}`);
+      // Phase 2: the generated photos became brand illustrations (.service-art) in the same slot.
+      const photo = s.querySelector('picture') || s.querySelector('img') || s.querySelector('.service-art');
+      if (!photo) throw new Error(`No media in #${id}`);
       const data: any = (SERVICE_SECTIONS as any[]).find((x) => x.id === id);
       const first = deepest(s, data.items[0].description);
       positions.push([follows(s.querySelector('h2')!, photo), follows(first, photo)]);
@@ -331,121 +316,7 @@ describe('Services page', () => {
   });
 });
 
-describe('Home page', () => {
-  test('hero value proposition', () => {
-    expect(HERO.valueProp).toBe(VALUE_PROP);
-    expect(HERO.title).toBe('Evidence-driven AI, built for your business.');
-    renderAt('/');
-    const main = screen.getByRole('main');
-    const h1 = within(main).getByRole('heading', { level: 1 });
-    const hero = ancestorWhere(h1, main, (el) =>
-      Array.from(el.querySelectorAll('a')).some((a) => norm(a.textContent) === 'See how we build'),
-    );
-    expect(norm(hero.textContent)).toContain(VALUE_PROP);
-    const link = within(main).getByRole('link', { name: 'Creators of Posterra, the open-source control plane for all AI use' });
-    expect(link.getAttribute('href')).toBe('#posterra');
-  });
-
-  test('pillars: four, heading Four ways we help', () => {
-    expect((PILLARS as any[]).map((p) => [p.title, p.href])).toEqual([
-      ['AI Enablement', '/services#enablement'],
-      ['Training', '/services#training'],
-      ['Custom Development', '/services#custom-development'],
-      ['AI Operations', OPS_HREF],
-    ]);
-    expect((PILLARS as any[])[3].description).toBe(PILLAR_D);
-    renderAt('/');
-    const main = screen.getByRole('main');
-    expect(within(main).getAllByRole('heading', { name: 'Four ways we help' })).toHaveLength(1);
-    expect(norm(main.textContent)).not.toContain('Three ways we help');
-  });
-
-  test('fourth pillar card: screenshot strip, icon tile and Learn more about AI Operations', () => {
-    renderAt('/');
-    const main = screen.getByRole('main');
-    const card = pillarCard(main, 'AI Operations', PILLAR_D);
-    const img = card.querySelector(`img[src="${SHOT}"]`);
-    if (!img) throw new Error(`Fourth pillar card has no <img src="${SHOT}">: ${card.outerHTML.slice(0, 600)}`);
-    expect(img.getAttribute('alt')).toBe(SHOT_ALT);
-    const body = imgRuleBody(img, main);
-    expect(body).toMatch(/object-position\s*:\s*(left\s+top|top\s+left)/i);
-
-    const link = within(card as HTMLElement).getByRole('link', { name: 'Learn more about AI Operations' });
-    expect(link.getAttribute('href')).toBe(OPS_HREF);
-    const hidden = link.querySelector('.visually-hidden');
-    if (!hidden) throw new Error(`Learn more link has no .visually-hidden span: ${link.outerHTML}`);
-    expect(norm(hidden.textContent)).toBe('about AI Operations');
-
-    const icon = Array.from(card.querySelectorAll('svg')).find((s) => !s.closest('a'));
-    if (!icon) throw new Error('Fourth pillar card has no icon');
-    expect(icon.getAttribute('aria-hidden')).toBe('true');
-    const first = pillarCard(main, 'AI Enablement', (PILLARS as any[])[0].description);
-    const firstIcon = Array.from(first.querySelectorAll('svg')).find((s) => !s.closest('a'))!;
-    const shared = ownClasses(icon.parentElement!).filter((c) => ownClasses(firstIcon.parentElement!).includes(c));
-    if (!shared.length) throw new Error('The AI Operations icon tile does not use the same tile class as the other pillars');
-
-    const hrefs = Array.from(main.querySelectorAll('a'))
-      .filter((a) => /Learn more/.test(a.textContent || ''))
-      .map((a) => a.getAttribute('href'));
-    expect(hrefs).toEqual(['/services#enablement', '/services#training', '/services#custom-development', OPS_HREF]);
-  });
-
-  test('pillar grid: one column on phones, two columns from the tablet breakpoint, never three or four', () => {
-    renderAt('/');
-    const main = screen.getByRole('main');
-    const cards = (PILLARS as any[]).map((p) => pillarCard(main, p.title, p.description));
-    let grid: Element | null = cards[0];
-    while (grid && !cards.every((c) => grid!.contains(c))) grid = grid.parentElement;
-    if (!grid) throw new Error('No common container of the four pillar cards');
-    const all = ownClasses(grid);
-    if (!all.length) throw new Error('The pillar grid element has no class');
-    const unique = all.filter((c) => main.getElementsByClassName(c).length === 1);
-    const own = unique.length ? unique : all;
-    const css = allCss();
-    const tablet = mediaBlocks(css, 600, 1023)
-      .flatMap((b) => cssRules(b))
-      .filter((r) => all.some((c) => targets(r.selector, c)));
-    if (!tablet.some((r) => gtcValues(r.body).some((v) => tracks(v).length === 2))) {
-      throw new Error(`No rule inside @media (min-width: 768px) gives the pillar grid (classes ${all.join(', ')}) two columns`);
-    }
-    const anyMedia = mediaBlocks(css, 0, 100000).flatMap((b) => cssRules(b));
-    for (const r of [...anyMedia, ...cssRules(stripAtBlocks(css))]) {
-      if (!own.some((c) => targets(r.selector, c))) continue;
-      for (const v of gtcValues(r.body)) {
-        if (tracks(v).length >= 3) {
-          throw new Error(`Pillar grid must be two columns at most, but "${r.selector}" sets grid-template-columns: ${v}`);
-        }
-      }
-    }
-    for (const r of cssRules(stripAtBlocks(css))) {
-      if (!own.some((c) => targets(r.selector, c))) continue;
-      for (const v of gtcValues(r.body)) {
-        if (tracks(v).length > 1) throw new Error(`Pillar grid must be one column on phones: "${r.selector}" sets ${v}`);
-      }
-    }
-  });
-
-  test('Posterra panel: "Have us run it for you" after "More about Posterra"', () => {
-    renderAt('/');
-    const main = screen.getByRole('main');
-    const panel = main.querySelector('#posterra');
-    if (!panel) throw new Error('No #posterra panel on Home');
-    const run = Array.from(main.querySelectorAll('a')).filter((a) => norm(a.textContent) === RUN_LINK);
-    expect(run).toHaveLength(1);
-    expect(panel.contains(run[0])).toBe(true);
-    expect(run[0].getAttribute('href')).toBe(OPS_HREF);
-    const more = Array.from(panel.querySelectorAll('a')).find((a) => norm(a.textContent) === 'More about Posterra');
-    if (!more) throw new Error('No "More about Posterra" link');
-    expect(follows(more, run[0])).toBe(true);
-    const shared = ownClasses(run[0]).filter((c) => ownClasses(more).includes(c));
-    if (!shared.length) throw new Error(`"${RUN_LINK}" (${ownClasses(run[0]).join(' ')}) does not share the text-link class of "More about Posterra" (${ownClasses(more).join(' ')})`);
-    const arrow = run[0].querySelector('svg');
-    expect(arrow).not.toBeNull();
-    expect(arrow!.getAttribute('aria-hidden')).toBe('true');
-    const gh = Array.from(panel.querySelectorAll('a')).filter((a) => a.getAttribute('href') === 'https://github.com/capacityspclst/posterra');
-    expect(gh).toHaveLength(1);
-  });
-});
+// Home page coverage for AI Operations moved to home-redesign-2026.test.ts (Phase 2 redesign).
 
 describe('Products page', () => {
   test('"Have us run it for you" text link below the Posterra button row', () => {
@@ -509,7 +380,7 @@ describe('Contact form topic', () => {
 });
 
 describe('Footer', () => {
-  test.each(['/', '/services'])('footer on %s lists AI Operations after Custom Development and the new line', (p) => {
+  test.each(['/', '/services'])('footer on %s lists AI Operations first in Services, with the footer line', (p) => {
     expect(FOOTER_LINE).toBe('AI enablement, training, custom development and AI operations.');
     renderAt(p);
     const footer = screen.getByRole('contentinfo');
@@ -517,9 +388,9 @@ describe('Footer', () => {
     const links = Array.from(footer.querySelectorAll('a'));
     const labels = links.map((a) => norm(a.textContent));
     const i = labels.indexOf('Custom Development');
-    expect(i).toBeGreaterThan(-1);
-    expect(labels[i + 1]).toBe('AI Operations');
-    expect(links[i + 1].getAttribute('href')).toBe(OPS_HREF);
+    expect(i).toBeGreaterThan(0);
+    expect(labels[i - 1]).toBe('AI Operations');
+    expect(links[i - 1].getAttribute('href')).toBe(OPS_HREF);
     expect(labels.filter((l) => l === 'AI Operations')).toHaveLength(1);
   });
 });

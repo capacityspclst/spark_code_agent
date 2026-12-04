@@ -5,7 +5,7 @@ describe('about content', () => {
     expect(MISSION.trim().length).toBeGreaterThan(0);
     expect(WHY_BAYES).toMatch(/bayes/i);
     expect(WHY_BAYES).toMatch(/evidence/i);
-    expect(WHY_BAYES).toMatch(/belief/i);
+    expect(WHY_BAYES).toMatch(/believe/i);
   });
 
   test('exactly one founder: John Platais', () => {

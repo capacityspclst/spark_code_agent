@@ -24,7 +24,7 @@ const NOT_FOUND_TITLE = 'Page not found | The Bayes Group';
 const norm = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').trim();
 
 const PAGES: Array<[string, string]> = [
-  ['/', 'Evidence-driven AI, built for your business.'],
+  ['/', 'AI that works. Evidence that proves it.'],
   ['/services', 'Services'],
   ['/products', 'Products'],
   ['/systems', 'Systems engineering'],

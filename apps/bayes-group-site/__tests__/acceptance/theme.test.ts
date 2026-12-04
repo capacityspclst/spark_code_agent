@@ -48,8 +48,9 @@ describe('contrastRatio', () => {
 
 describe('theme tokens', () => {
   test('brand colors', () => {
-    expect(THEME.navy.toUpperCase()).toBe('#0B1F3A');
-    expect(THEME.accent.toUpperCase()).toBe('#1F8A8A');
+    expect(THEME.navy.toUpperCase()).toBe('#10182F');
+    expect(THEME.accent.toUpperCase()).toBe('#2A3A8C');
+    expect(THEME.amber.toUpperCase()).toBe('#D4931C');
     expect(THEME.white.toUpperCase()).toBe('#FFFFFF');
   });
 
@@ -73,8 +74,11 @@ describe('static files', () => {
   test('theme.css defines tokens', () => {
     const css = readRootFile('src/styles/theme.css');
     expect(css).toMatch(/:root/);
-    expect(css).toMatch(/--color-navy\s*:\s*#0B1F3A/i);
-    expect(css).toMatch(/--color-accent\s*:\s*#1F8A8A/i);
+    expect(css).toMatch(/--brand-navy\s*:\s*#10182F/i);
+    expect(css).toMatch(/--brand-indigo\s*:\s*#2A3A8C/i);
+    expect(css).toMatch(/--brand-amber\s*:\s*#D4931C/i);
+    expect(css).toMatch(/--color-navy\s*:\s*var\(--brand-navy\)/);
+    expect(css).toMatch(/--color-accent\s*:\s*var\(--brand-indigo\)/);
     expect(css).toMatch(/--font-serif\s*:[^;]*\bserif\b/);
     expect(css).toMatch(/--font-sans\s*:[^;]*sans-serif/);
     expect(css).not.toMatch(/@import[^;]*https?:/i);
