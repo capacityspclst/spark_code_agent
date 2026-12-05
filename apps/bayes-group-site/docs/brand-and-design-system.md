@@ -92,9 +92,10 @@ Sizes scale fluidly with `clamp()` between 390px and 1440px viewports. Headings 
 
 ## 4. Space, layout and shape
 
-- **Space scale (4px base):** `--space-1` 4 · 2 8 · 3 12 · 4 16 · 5 24 · 6 32 · 7 48 · 8 64 · 9 80 · 10 96 · 11 128.
-- **Section rhythm:** `--section-y` = 64px on phones up to 112px on wide screens.
-- **Container:** 1200px (`--container`), wide 1320px, narrow 760px. Gutter 20px → 40px (`--gutter`).
+- **Space scale (4px base, in rem):** `--space-1` 4 · 2 8 · 3 12 · 4 16 · 5 24 · 6 32 · 7 48 · 8 64 · 9 80 · 10 96 · 11 128 (px at the default 16px root).
+- **Section rhythm:** `--section-y` = 64px on phones up to 112px at 1440px (`7rem`, so it keeps growing with the root on wider screens).
+- **Container:** 1200px up to a 1440px screen, then 84% of the screen, at most 100rem (`--container: clamp(75rem, 84vw, 100rem)`): about 1610px of content on a 1920px screen and 2000px on a 2560px screen. Wide 1320px, narrow 760px. Gutter 20px → 48px (`--gutter`).
+- **Wide screens:** the root font size grows from 16px at 1440px to 20px at 2560px (`html { font-size: clamp(100%, 0.679rem + 0.357vw, 125%) }`). Type, space and the container are in rem, so the whole layout scales together instead of leaving empty margins. Below 1440px nothing changes. Sections that are only a heading and text split into two columns from 1024px (heading left, text right: Why Posterra, Our mission), and the About founder card puts the portrait and credentials beside the bio. Long-form articles keep their reading column.
 - **Breakpoints:** sm 600, md 768, lg 1024, xl 1280. The desktop nav shows from 1100px (the header needs that much room for five sections and the CTA); below it, the Menu button.
 - **Radii:** restrained. 2px for small marks, 4px buttons and inputs, 8px cards and screenshots, 12px large panels and photos. No pill-shaped cards. Pills only for tags.
 - **Elevation:** `--shadow-1` resting card, `--shadow-2` hover and raised panels, `--shadow-3` overlays (submenus). On navy, depth comes from `--brand-navy-raised` panels and a 1px `--color-border-on-dark` border, not shadows.

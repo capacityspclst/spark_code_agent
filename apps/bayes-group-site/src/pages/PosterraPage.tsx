@@ -49,11 +49,15 @@ export default function PosterraPage() {
 
       <section className="section" aria-labelledby="problem-title">
         <div className="container posterra-problem">
-          <p className="eyebrow">Why Posterra</p>
-          <h2 id="problem-title">{PROBLEM.heading}</h2>
-          {PROBLEM.text.map((t) => (
-            <p key={t}>{t}</p>
-          ))}
+          <div className="posterra-problem__head">
+            <p className="eyebrow">Why Posterra</p>
+            <h2 id="problem-title">{PROBLEM.heading}</h2>
+          </div>
+          <div className="posterra-problem__text">
+            {PROBLEM.text.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </div>
         </div>
       </section>
 

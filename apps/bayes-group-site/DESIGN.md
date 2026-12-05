@@ -76,7 +76,7 @@ Content: `src/content/posterra.ts`; positioning and sources: `docs/posterra-prod
 - **Architecture (`/posterra/architecture`):** breadcrumb, h1 "How Posterra fits into your estate", jump links. `#diagram`: HTML diagram in a cloud panel: people and software (indigo box), AI outside Posterra (dashed box), labelled arrows (dashed where an integration is needed), Posterra's seven parts on navy, then local models, cloud providers, business systems and operations tools; caption explains solid and dashed. `#boundaries`: table (area, what Posterra sees, what it needs) that becomes stacked cards below 768px, plus the boundary sentence. `#deployment`: three cards with "You need". `#integrations`: six groups of chips. `#open-source`: four points, Built on, licence links, and a Releases panel (0.6.0 to 0.1.0).
 
 ## Other pages (look changed, content unchanged)
-- **About:** the "Leadership" eyebrow above Founder. The generated office photo is gone.
+- **About:** the "Leadership" eyebrow above Founder. The generated office photo is gone. From 1024px, Our mission puts the statement left and Why Bayes right, and the founder card puts portrait, role and credentials beside the bio.
 - **Training:** the banner photo is replaced by the data-grid motif; the catalog has a visually hidden h2.
 - **Contact:** generated photo removed. Topics now follow the service lines (see below).
 
