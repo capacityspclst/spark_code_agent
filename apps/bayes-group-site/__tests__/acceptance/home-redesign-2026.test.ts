@@ -254,12 +254,14 @@ describe('E. Posterra showcase', () => {
 });
 
 describe('F. Past work', () => {
-  test('three real systems, attributed to the founder, organizations not named', () => {
+  test('three real systems, attributed to the company, organizations not named', () => {
     const main = home();
+    // John, 2026-12-05: "systems we have delivered", not the founder's.
+    expect(PAST_WORK.heading).toBe('Systems we have delivered');
     const s = sectionOf(h2(main, PAST_WORK.heading));
     const text = norm(s.textContent);
     expect(text).toContain(PAST_WORK.intro);
-    expect(text).toMatch(/John Platais/);
+    expect(text).not.toMatch(/our founder|John Platais/i);
     expect(text).not.toMatch(/\b(example|examples|illustrative|hypothetical)\b/i);
     const names = Array.from(s.querySelectorAll('h3')).map((h) => norm(h.textContent));
     expect(names).toEqual(PAST_WORK.items.map((i) => i.name));

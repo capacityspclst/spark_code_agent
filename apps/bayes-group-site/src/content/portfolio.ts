@@ -174,7 +174,7 @@ export const SERVICE_LINES: ServiceLine[] = [
     engagements: ['agentic-ai-accelerator', 'private-ai-deployment', 'managed-ai-engineering'],
     related: ['fractional-ai-leadership', 'ai-finops-governance'],
     cta: 'Talk about a workflow to automate',
-    pastWork: 'Our founder has designed and delivered systems like these.',
+    pastWork: 'We have delivered systems like these.',
   },
   {
     slug: 'posterra-implementation',

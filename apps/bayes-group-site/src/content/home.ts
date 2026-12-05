@@ -118,11 +118,11 @@ export const POSTERRA = {
   },
 };
 
-// F. Past work: real systems, attributed to the founder, organizations not named.
+// F. Past work: real systems the company has delivered (John, 2026-12-05), organizations not named.
 export const PAST_WORK = {
   eyebrow: 'Past work',
-  heading: 'Systems our founder has designed and delivered',
-  intro: "Real systems from John Platais's work, described without naming the organizations involved.",
+  heading: 'Systems we have delivered',
+  intro: 'Real systems we have built, described without naming the organizations involved.',
   items: [
     {
       industry: 'Professional services',

@@ -42,7 +42,7 @@ Section letters follow the brief. Content lives in `src/content/home.ts`; the pa
 | C | Outcomes | White | Eight outcome links, each naming the service page that delivers it |
 | D | Capabilities | Cloud | Bento: AI FinOps & Governance (feature tile, Posterra savings screenshot), Agentic AI Engineering (network illustration from 768px), Fractional AI Leadership, Training |
 | E | Posterra showcase | Navy, `id="posterra"` | Tag, h2, subtitle, description, demo and GitHub buttons, three text links, ledger screenshot in a screen frame, five pillars (Build, Connect, Observe, Govern, Optimize), a flow diagram, and the boundary note |
-| F | Past work | White, `id="past-work"` | Three real systems from the founder's work, organizations not named: problem, system, how it is sustained |
+| F | Past work | White, `id="past-work"` | "Systems we have delivered": three real systems, organizations not named: problem, system, how it is sustained |
 | G | Method | Cloud | Eyebrow "How we work": six steps (Assess → Improve) and what runs through every stage |
 | H | Collaboration | White | What people bring and what AI brings, around the collaboration loop |
 | I | Founder | Cloud | Portrait, role, two paragraphs, link to About |
