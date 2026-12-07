@@ -122,7 +122,7 @@ States: hover (colour change), active (1px press), focus-visible (3px ring, 2px 
 
 **Cards** (`.card`): white, 1px `--color-border`, radius 8px, `--shadow-1`. Hover raises to `--shadow-2` with a stronger border. Linked cards are whole-card links with one accessible name.
 
-**Bento** (`.bento`, Home capabilities): a 12-column grid at 1024px+. The AI Operations tile is the feature tile with a real Posterra screenshot. The Custom Development tile carries the network illustration from 768px.
+**Bento** (`.bento`, Home capabilities): a 12-column grid at 1024px+. The AI Operations tile is the feature tile with a real Posterra screenshot. The Agentic AI Engineering tile carries the Agentic scene (`HeroArt name="agentic" reveal`) from 768px; it builds when scrolled into view.
 
 **Icon tile** (`.icon-tile`): 48px square, indigo tint, indigo 24px line icon, `aria-hidden`.
 
@@ -146,10 +146,10 @@ All motifs are original inline SVG in `src/components/Motifs.tsx`, coloured from
 | `BellCurveMotif` | Dark bands | Faint overlapping curves |
 | `DataGridMotif` | Page bands, Training banner | 32px grid with node dots, 8 to 14% opacity |
 | `CollaborationLoop` | Home collaboration, Training art | Two loops, people (indigo) and AI (amber), meeting at one point |
-| `NetworkGraph` | Custom Development tile and section | Systems joined through one orchestrating hub |
+| `NetworkGraph` | Not used since 2026-12-07 (the Home tile now uses the Agentic scene) | Systems joined through one orchestrating hub |
 | `BellCurveIllustration` | 404 page | Small prior and posterior |
 | `ArchitectureDiagram` | Systems page | The reference architecture, light and dark palettes |
-| `HeroArt` (`src/components/Illustrations.tsx`) | Page headers: Services, Fractional AI Leadership, Agentic AI Engineering, Engagements, Industries, Solutions, Insights, Training, About | One scene per page on the navy instrument panel: four service lines around one hub; value/effort matrix and roadmap; documents to agent to systems with a human approval step; Start/Build/Run steps; five sectors around one method; tangled inputs to one clear choice; report, trend and a closer look; lead, core and specialists; one learning path, three rooms. Beside the text from 768px, hidden on phones |
+| `HeroArt` (`src/components/Illustrations.tsx`) | Home Agentic AI Engineering tile (with `reveal`); page headers: Services, Fractional AI Leadership, Agentic AI Engineering, Engagements, Industries, Solutions, Insights, Training, About | One scene per page on the navy instrument panel: four service lines around one hub; value/effort matrix and roadmap; documents to agent to systems with a human approval step; Start/Build/Run steps; five sectors around one method; tangled inputs to one clear choice; report, trend and a closer look; lead, core and specialists; one learning path, three rooms. Beside the text from 768px, hidden on phones |
 | `IndustryArt` | Industries, under each industry's introduction | Light scenes: plant to forecast with a maintenance flag; documents, shield and risk bars; inbox to agent to client folders; stocked shelves and a demand forecast; storefront and a laptop trend |
 
 **Illustration rules.** Indigo line work, amber for the one thing that matters in each scene, rounded cards with bars standing in for text. No words, people, robots, brains or circuit boards. Decorative (`aria-hidden`); the meaning is in the page text.

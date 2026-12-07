@@ -651,11 +651,12 @@ const HERO_SCENES = {
 export type HeroArtName = keyof typeof HERO_SCENES;
 export const HERO_ART_NAMES = Object.keys(HERO_SCENES) as HeroArtName[];
 
-/** Illustration panel for a navy page header. Builds once on load. */
-export function HeroArt({ name, className }: { name: HeroArtName; className?: string }) {
+/** Illustration on a navy panel. Builds once on load, or, with reveal, when scrolled into view (below-the-fold use). */
+export function HeroArt({ name, className, reveal = false }: { name: HeroArtName; className?: string; reveal?: boolean }) {
+  const [ref, revealClass] = useReveal<HTMLDivElement>();
   const Scene = HERO_SCENES[name];
   return (
-    <div className={`hero-art${className ? ` ${className}` : ''}`} aria-hidden="true">
+    <div ref={reveal ? ref : undefined} className={`hero-art${reveal ? ` reveal${revealClass}` : ''}${className ? ` ${className}` : ''}`} aria-hidden="true">
       <Svg viewBox="0 0 480 340" className={`hero-art__svg hero-art__svg--${name}`}>
         <Scene />
       </Svg>
