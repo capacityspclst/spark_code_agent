@@ -48,6 +48,21 @@ describe('header illustrations', () => {
     expect(norm(art[0].textContent)).toBe('');
   });
 
+  test('every header scene builds in story order: lines that draw have pathLength 1, one amber focal point pops', () => {
+    for (const p of ['/services', '/engagements', '/industries', '/solutions', '/insights', '/training', '/about', '/services/fractional-ai-leadership', '/services/agentic-ai-engineering']) {
+      const art = main(p).querySelector('.hero-art')!;
+      const draws = Array.from(art.querySelectorAll('.ha-draw'));
+      expect(draws.length).toBeGreaterThan(0);
+      draws.forEach((d) => {
+        expect(d.getAttribute('pathLength')).toBe('1');
+        expect(d.getAttribute('stroke-dasharray')).toBeNull();
+      });
+      expect(art.querySelectorAll('.ha-pop').length).toBeGreaterThan(0);
+      art.querySelectorAll('[class*="ha-"]').forEach((el) => expect(el.getAttribute('class')).toMatch(/\bd[1-9]\b/));
+      cleanup();
+    }
+  });
+
   test('the service pages with Posterra screenshots keep them', () => {
     for (const p of ['/services/ai-finops-governance', '/services/posterra-implementation']) {
       const m = main(p);

@@ -169,7 +169,7 @@ All motifs are original inline SVG in `src/components/Motifs.tsx`, coloured from
 | `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Default |
 | `--ease-emphasized` | `cubic-bezier(0.3, 0, 0, 1)` | Larger moves |
 
-The hero chart animates once on load: the prior fades in, the evidence dots arrive one by one, the posterior draws. Keyframes are written so the final state is the default (`animation-fill-mode: backwards`). Under `prefers-reduced-motion: reduce`, every animation and transition is off and the chart is shown complete. Nothing loops, nothing parallaxes, nothing autoplays.
+The hero chart animates once on load: the prior fades in, the evidence dots arrive one by one, the posterior draws. The page-header illustrations use the same language (`ha-*` classes in `global.css`): each scene builds once on load in story order (cards rise in, lines draw themselves, bars grow from their base, the amber focal point arrives last with a small pop), in under three seconds. The industry illustrations and the Engagements timeline do the same when they scroll into view (`useReveal`); if they are already on screen at load they stay still rather than flash. Keyframes are written so the final state is the default (`animation-fill-mode: backwards`). Under `prefers-reduced-motion: reduce`, every animation and transition is off and the chart is shown complete. Nothing loops, nothing parallaxes, nothing autoplays.
 
 ## 8. Accessibility rules
 

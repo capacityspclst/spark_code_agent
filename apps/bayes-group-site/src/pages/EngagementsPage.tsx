@@ -7,7 +7,7 @@ import { THEME } from '../theme/tokens';
 import { getServiceLine } from '../content/portfolio';
 import { CheckIcon, ClockIcon, IconTile } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
-import { HeroArt } from '../components/Illustrations';
+import { HeroArt, useReveal } from '../components/Illustrations';
 
 function OfferingCard({ o }: { o: Offering }) {
   const service = o.service ? getServiceLine(o.service) : undefined;
@@ -92,8 +92,8 @@ function TimelineTrack({ id, span, stage }: { id: string; span: TimelineSpan | u
       ))}
       {span?.kind === 'weeks' && (
         <>
-          <rect x={x(span.weeks[0])} y="0" width={Math.max(0.01, x(span.weeks[1]) - x(span.weeks[0]))} height="14" fill={fill} opacity="0.35" />
-          <rect x="0" y="0" width={Math.max(1.2, x(span.weeks[0]))} height="14" rx="1.2" ry="7" fill={fill} />
+          <rect className="ha-grow-x tl-late" x={x(span.weeks[0])} y="0" width={Math.max(0.01, x(span.weeks[1]) - x(span.weeks[0]))} height="14" fill={fill} opacity="0.35" />
+          <rect className="ha-grow-x" x="0" y="0" width={Math.max(1.2, x(span.weeks[0]))} height="14" rx="1.2" ry="7" fill={fill} />
         </>
       )}
       {span?.kind === 'monthly' &&
@@ -102,17 +102,18 @@ function TimelineTrack({ id, span, stage }: { id: string; span: TimelineSpan | u
           const month = (4.33 / max) * 80;
           const x0 = m * month;
           return (
-            <rect key={m} x={x0} y="0" width={Math.min(month - 0.8, 100 - x0)} height="14" rx="1.2" ry="7" fill={m === 2 ? `url(#${gradId})` : fill} opacity={m === 0 ? 1 : 0.85} />
+            <rect key={m} className={`ha-grow-x${m > 0 ? ' tl-late' : ''}`} x={x0} y="0" width={Math.min(month - 0.8, 100 - x0)} height="14" rx="1.2" ry="7" fill={m === 2 ? `url(#${gradId})` : fill} opacity={m === 0 ? 1 : 0.85} />
           );
         })}
       {span?.kind === 'scoped' && (
-        <rect x="0.5" y="1" width="79" height="12" rx="1.2" ry="6" fill="none" stroke={fill} strokeWidth="2" strokeDasharray="6 5" vectorEffect="non-scaling-stroke" />
+        <rect className="ha-fade" x="0.5" y="1" width="79" height="12" rx="1.2" ry="6" fill="none" stroke={fill} strokeWidth="2" strokeDasharray="6 5" vectorEffect="non-scaling-stroke" />
       )}
     </svg>
   );
 }
 
 function EngagementTimeline() {
+  const [ref, revealClass] = useReveal<HTMLDivElement>();
   return (
     <section className="section section-alt timeline-section" aria-labelledby="timeline-title">
       <div className="container">
@@ -121,7 +122,7 @@ function EngagementTimeline() {
           <h2 id="timeline-title">{TIMELINE.heading}</h2>
           <p className="section-head__intro">{TIMELINE.intro}</p>
         </div>
-        <div className="timeline">
+        <div ref={ref} className={`timeline reveal${revealClass}`}>
           <div className="timeline__scale" aria-hidden="true">
             <span className="timeline__scale-track">
               {['0', '2 wk', '4 wk', '6 wk', '8 wk', 'Ongoing'].map((t, i) => (
