@@ -84,7 +84,10 @@ export default function PosterraPage() {
                 <p>{p.summary}</p>
                 <ul className="pillar-card__list">
                   {p.capabilities.slice(0, 3).map((c) => (
-                    <li key={c.name}>{c.name}</li>
+                    <li key={c.name}>
+                      {c.name}
+                      {c.beta && <> <span className="pillar-card__beta">Beta</span></>}
+                    </li>
                   ))}
                 </ul>
               </li>

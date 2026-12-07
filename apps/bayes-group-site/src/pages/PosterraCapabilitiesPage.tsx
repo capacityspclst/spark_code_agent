@@ -1,19 +1,17 @@
 import * as React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
-import { PILLARS, RELEASE, LINKS } from '../content/posterra';
+import { PILLARS, RELEASE, LINKS, BETA_NOTE } from '../content/posterra';
 import { IconTile } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
 import ContactBand from '../components/ContactBand';
 import PosterraNav from '../components/PosterraNav';
 import ExternalLink from '../components/ExternalLink';
 
-function StatusBadge({ status }: { status: 'available' | 'roadmap' }) {
-  return status === 'available' ? (
-    <span className="status-badge status-badge--available">Available in {RELEASE.version}</span>
-  ) : (
-    <span className="status-badge status-badge--roadmap">Roadmap</span>
-  );
+function StatusBadge({ status }: { status: 'available' | 'beta' | 'roadmap' }) {
+  if (status === 'available') return <span className="status-badge status-badge--available">Available in {RELEASE.version}</span>;
+  if (status === 'beta') return <span className="status-badge status-badge--beta">Beta</span>;
+  return <span className="status-badge status-badge--roadmap">Roadmap</span>;
 }
 
 export default function PosterraCapabilitiesPage() {
@@ -50,7 +48,11 @@ export default function PosterraCapabilitiesPage() {
           <dl>
             <div>
               <dt><StatusBadge status="available" /></dt>
-              <dd>Shipped in the current release and tested against real systems.</dd>
+              <dd>Shipped in the current release.</dd>
+            </div>
+            <div>
+              <dt><StatusBadge status="beta" /></dt>
+              <dd>{BETA_NOTE}</dd>
             </div>
             <div>
               <dt><StatusBadge status="roadmap" /></dt>
@@ -81,7 +83,10 @@ export default function PosterraCapabilitiesPage() {
             <ul className={`capability-grid capability-grid--n${p.capabilities.length}`}>
               {p.capabilities.map((c) => (
                 <li key={c.name} className="capability-card">
-                  <StatusBadge status="available" />
+                  <div className="capability-card__badges">
+                    <StatusBadge status="available" />
+                    {c.beta && <StatusBadge status="beta" />}
+                  </div>
                   <h3>{c.name}</h3>
                   <p>{c.text}</p>
                   {c.doc && (

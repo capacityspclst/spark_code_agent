@@ -4,6 +4,8 @@ Phase 4 of the website transformation, 2026-12, branch `bayes-transformation`. P
 
 Everything the pages state was checked against the Posterra repository (`capacityspclst/posterra`, `main` @ `9f997ff`, version 0.6.0): the README, CHANGELOG, `docs/` and the Helm chart. Claim C15 (the founder confirmed on 2026-12-04 that the listed capabilities were tested against real tenants and clusters) covers the providers, the four business-system connectors, the compliance evidence packs and the three deployment targets.
 
+**Beta labels (2026-12-07, founder):** Posterra marks AI estate, AI usage, AI ledger, Savings, Models and Connections as Beta (Posterra `docs/feature-validation.md`: checks against real provider accounts unfinished). The capabilities page shows "Beta" next to "Available in 0.6.0" for AI estate, AI usage, AI ledger, Savings, Model aliases and Connector Hub, and the maturity note says so. Keep `beta: true` in `src/content/posterra.ts` in step with `betaPages` in Posterra's `portal/src/App.tsx`.
+
 ## 1. Positioning
 
 - **Line:** "One control plane for your AI ecosystem." (brief section 13)

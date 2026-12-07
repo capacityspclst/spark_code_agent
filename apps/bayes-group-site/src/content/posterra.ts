@@ -1,6 +1,9 @@
 // Posterra product pages (Phase 4). Every capability and integration here was checked against the Posterra
 // repository (capacityspclst/posterra, main @ 9f997ff, version 0.6.0) and its docs. C15: the founder confirmed
 // on 2026-12-04 that the listed capabilities were tested against real tenants and clusters.
+// 2026-12-07 (founder): Posterra now marks some workflows Beta (its docs/feature-validation.md: checks against real
+// provider accounts unfinished). Those capabilities carry `beta: true`, and the site no longer says every feature
+// was tested against real systems.
 // Rules (brief section 13): only shipped features are "Available"; planned work is "Roadmap" with no dates;
 // never imply Posterra sees AI it is not connected to, or that it makes anyone compliant.
 import type { IconName } from '../components/Icons';
@@ -25,7 +28,7 @@ export const RELEASE = {
   dateLabel: 'December 2026',
   title: 'What AI costs, what it buys, and how it runs',
   maturity:
-    'Posterra has not reached version 1.0. Its features work and have been tested against real systems, but a minor release can still change settings or APIs, and the release notes flag any upgrade step.',
+    'Posterra has not reached version 1.0. Features marked Beta pass Posterra’s own tests but still need checks against real provider accounts, and a minor release can still change settings or APIs. The release notes flag any upgrade step.',
   history: [
     { version: '0.6.0', text: 'Budgets and forecasts, ways to save, value per use case, AI on cards and expenses, agents from other platforms, key governance, AI operations, the public demo.' },
     { version: '0.5.0', text: 'Renamed Posterra and licensed Apache-2.0; approvals before publishing, coding tools with approved keys, the executive report.' },
@@ -59,7 +62,9 @@ export const PROBLEM = {
 
 export type Status = 'available' | 'roadmap';
 
-export type Capability = { name: string; text: string; doc?: string };
+/** beta: Posterra marks this workflow Beta (docs/feature-validation.md in the Posterra repo): its checks against
+ *  real provider accounts are not finished. Keep in step with `betaPages` in Posterra's portal/src/App.tsx. */
+export type Capability = { name: string; text: string; doc?: string; beta?: boolean };
 
 export type Pillar = {
   id: string;
@@ -70,6 +75,9 @@ export type Pillar = {
   roadmap: string[];
 };
 
+/** The capabilities Posterra marks Beta. */
+export const BETA_NOTE = 'Shipped, and Posterra’s own tests pass; checks against real provider accounts are still to come.';
+
 export const PILLARS: Pillar[] = [
   {
     id: 'build',
@@ -78,7 +86,7 @@ export const PILLARS: Pillar[] = [
     summary: 'A safe place for people to build agents, with approved parts and a review before anything goes live.',
     capabilities: [
       { name: 'Posterra Studio', text: 'A visual agent builder (Langflow, themed and locked down) with single sign-in and a catalog of approved components, templates and connectors.', doc: `${DOCS}/architecture.md` },
-      { name: 'Model aliases', text: 'Builders choose an alias; admins decide which local or cloud model answers it, with fallbacks, so models change without rebuilding agents.', doc: `${DOCS}/architecture.md` },
+      { name: 'Model aliases', text: 'Builders choose an alias; admins decide which local or cloud model answers it, with fallbacks, so models change without rebuilding agents.', doc: `${DOCS}/architecture.md`, beta: true },
       { name: 'Approval before publishing', text: 'A reviewer sees what an agent is for, what it is built from and the models and budget it would get, then approves it or asks for changes.', doc: `${DOCS}/approvals.md` },
       { name: 'Coding tools', text: 'Cline, Continue, Cursor and Claude Code work through Posterra with a key an admin approved, optionally requested through ServiceNow.', doc: `${DOCS}/coding-tools.md` },
     ],
@@ -91,7 +99,7 @@ export const PILLARS: Pillar[] = [
     summary: 'One gateway for local and cloud models, and governed connections to the systems agents need.',
     capabilities: [
       { name: 'AI gateway', text: 'One LiteLLM gateway for local models (Ollama, vLLM) and 12 cloud providers, with keys, budgets, limits and fallbacks per person, team or agent.', doc: `${DOCS}/architecture.md` },
-      { name: 'Connector Hub', text: 'Microsoft Entra ID, ServiceNow, Workday, Salesforce, any REST API or any MCP server, offered to agents as governed tools.', doc: `${DOCS}/connectors/README.md` },
+      { name: 'Connector Hub', text: 'Microsoft Entra ID, ServiceNow, Workday, Salesforce, any REST API or any MCP server, offered to agents as governed tools.', doc: `${DOCS}/connectors/README.md`, beta: true },
       { name: 'Agents from other platforms', text: 'Reads agent definitions from Copilot Studio, Agentforce, Databricks, ServiceNow, Amazon Bedrock, Vertex AI and Azure AI Foundry, so they join one inventory.', doc: `${DOCS}/agent-inventory.md` },
       { name: 'Only the gateway reaches the models', text: 'A Kubernetes network policy lets only the gateway call in-cluster models, so no app or agent can go around policies, budgets and the prompt record (on clusters that enforce network policies).', doc: `${DOCS}/architecture.md` },
     ],
@@ -103,8 +111,8 @@ export const PILLARS: Pillar[] = [
     icon: 'eye',
     summary: 'See the AI people use, inside Posterra and outside it, and how every agent and model is running.',
     capabilities: [
-      { name: 'AI estate', text: 'Finds the AI apps people use, sanctioned or not, from Entra ID, card and expense data, and proxy, firewall or DNS logs you upload.', doc: `${DOCS}/ai-estate.md` },
-      { name: 'AI usage', text: 'Spend across OpenAI and Anthropic organizations, other gateways, CSV exports, and AI paid on corporate cards and expense reports, next to Posterra’s own.', doc: `${DOCS}/ai-usage.md` },
+      { name: 'AI estate', text: 'Finds the AI apps people use, sanctioned or not, from Entra ID, card and expense data, and proxy, firewall or DNS logs you upload.', doc: `${DOCS}/ai-estate.md`, beta: true },
+      { name: 'AI usage', text: 'Spend across OpenAI and Anthropic organizations, other gateways, CSV exports, and AI paid on corporate cards and expense reports, next to Posterra’s own.', doc: `${DOCS}/ai-usage.md`, beta: true },
       { name: 'AI operations', text: 'Agent runs, error rates, p95 latency and cost per run, with health targets that alert when they are breached and when they recover.', doc: `${DOCS}/ai-operations.md` },
       { name: 'Tracing and alerts', text: 'OpenTelemetry traces, Grafana and Langfuse, with alerts sent to the tools your operations team already uses.', doc: `${DOCS}/observability.md` },
       { name: 'Ask Posterra', text: 'An operations copilot that answers questions such as why spend changed, shows what it looked at, and drafts the ServiceNow incident.', doc: `${DOCS}/aiops-copilot.md` },
@@ -133,9 +141,9 @@ export const PILLARS: Pillar[] = [
     icon: 'gauge',
     summary: 'Every AI cost on one bill, budgets that warn early, cheaper models proven on real calls, and what each use case bought.',
     capabilities: [
-      { name: 'AI ledger', text: 'One monthly bill of gateway calls, local GPU, outside use, seats, and cards and expenses, charged to cost centres, with a FOCUS export.', doc: `${DOCS}/ai-ledger.md` },
+      { name: 'AI ledger', text: 'One monthly bill of gateway calls, local GPU, outside use, seats, and cards and expenses, charged to cost centres, with a FOCUS export.', doc: `${DOCS}/ai-ledger.md`, beta: true },
       { name: 'Budgets and forecasts', text: 'Monthly budgets for any team, use case, key or agent, with a month-end forecast and alerts before a budget runs over.', doc: `${DOCS}/budgets.md` },
-      { name: 'Savings', text: 'Shadow-test a cheaper or local model on real calls, judged against the original, then switch in one click and undo if needed.', doc: `${DOCS}/savings.md` },
+      { name: 'Savings', text: 'Shadow-test a cheaper or local model on real calls, judged against the original, then switch in one click and undo if needed.', doc: `${DOCS}/savings.md`, beta: true },
       { name: 'Value', text: 'AI cost grouped into use cases with their outcomes, so you see cost per outcome, hours saved and return per use case.', doc: `${DOCS}/value.md` },
       { name: 'Executive report', text: 'A month on one printable page: AI cost and its trend, what was governed, risks stopped, savings found and decisions waiting.', doc: `${DOCS}/value.md` },
     ],
