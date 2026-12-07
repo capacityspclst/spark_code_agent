@@ -8,6 +8,7 @@ The Bayes Group website (thebayesgroup.com). Phase 1 of 10: discovery and baseli
 - Phase 3 commercial enablement: built 2026-12-04. Four service-line pages, ten engagement offerings, `/solutions`, `/industries`. Commercial content **approved 2026-12-04** (D4; `docs/service-portfolio.md`, `docs/commercial-engagements.md`).
 - Phase 4 Posterra product experience: built 2026-12-04. `/posterra`, `/posterra/capabilities`, `/posterra/architecture`; `/products` answers 301. Positioning and sources in `docs/posterra-product-positioning.md`; AI-specific security review in the private location. Open: C20, D11, D12.
 - Release preparation, 2026-12-05: pull request checks added (`.github/workflows/bayes-site-ci.yml`: secret scan, type check, tests, build; dependency audit report only until Phase 7). They become a gate once `main` is protected and the check is required. Private preview of the branch on the home network.
+- Phases 1-4 live 2026-12-07 (PR #69). Phase 5 started on branch `bayes-phase5`: research shortlist R1-R13 for a "What the research says" page and citations on service pages (`docs/research-shortlist.md`), awaiting founder approval.
 
 This file is public, like the rest of this repository. Detailed security findings, the threat model and the attack surface inventory are kept in a private location, as the brief requires. Only a summary appears here.
 
