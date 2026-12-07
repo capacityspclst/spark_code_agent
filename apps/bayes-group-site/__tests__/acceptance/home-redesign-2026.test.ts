@@ -10,7 +10,6 @@ import { render, screen, within, cleanup, fireEvent } from '@testing-library/rea
 import userEvent from '@testing-library/user-event';
 import {
   HERO,
-  CREDIBILITY,
   OUTCOMES,
   CAPABILITIES,
   POSTERRA,
@@ -77,14 +76,13 @@ describe('Home structure', () => {
     expect(norm(h1s[0].textContent)).toBe('AI that works. Evidence that proves it.');
     const h2s = Array.from(main.querySelectorAll('h2')).map((h) => norm(h.textContent));
     expect(h2s).toEqual([
-      CREDIBILITY.heading,
       OUTCOMES.heading,
       CAPABILITIES.heading,
       POSTERRA.name,
       PAST_WORK.heading,
       METHOD.heading,
       COLLABORATION.heading,
-      FOUNDER.name,
+      FOUNDER.heading,
       'Latest insights',
       CLOSING.heading,
     ]);
@@ -137,16 +135,7 @@ describe('A. Hero', () => {
   });
 });
 
-describe('B. Credibility', () => {
-  test('founder credentials, attributed to the founder', () => {
-    const main = home();
-    const s = sectionOf(h2(main, CREDIBILITY.heading));
-    const items = Array.from(s.querySelectorAll('li')).map((li) => norm(li.textContent));
-    expect(items).toEqual(CREDIBILITY.items.map((i) => `${i.figure} ${i.label}`));
-    expect(norm(s.textContent)).toContain('These are the credentials of our founder, John Platais.');
-    expect(s.querySelector('a[href="/about"]')).not.toBeNull();
-  });
-
+describe('B. No unverifiable proof', () => {
   test('no client logos, testimonials or company-wide statistics', () => {
     const main = home();
     expect(main.querySelector('blockquote')).toBeNull();
@@ -296,9 +285,15 @@ describe('H-K. Collaboration, founder, insights and closing', () => {
     for (const i of [...COLLABORATION.people.items, ...COLLABORATION.ai.items]) expect(text).toContain(i);
   });
 
+  test('no credibility strip and no staffing mechanics on Home (John, 2026-12-07)', () => {
+    const main = home();
+    expect(main.querySelector('.credibility')).toBeNull();
+    expect(norm(main.textContent)).not.toMatch(/subcontract|one contract|1 contract/i);
+  });
+
   test('founder: photo with srcset, role and a link to About', () => {
     const main = home();
-    const s = sectionOf(h2(main, FOUNDER.name));
+    const s = sectionOf(h2(main, FOUNDER.heading));
     const img = s.querySelector('img')!;
     expect(img.getAttribute('alt')).toBe('John Platais');
     const srcset = s.querySelector('source')?.getAttribute('srcset') || img.getAttribute('srcset') || '';

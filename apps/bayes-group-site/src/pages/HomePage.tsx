@@ -3,7 +3,6 @@ import { Link, useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import {
   HERO,
-  CREDIBILITY,
   OUTCOMES,
   CAPABILITIES,
   POSTERRA,
@@ -68,27 +67,6 @@ export default function HomePage() {
             </div>
             <figcaption>{HERO.chartCaption}</figcaption>
           </figure>
-        </div>
-      </section>
-
-      {/* B. Credibility */}
-      <section className="credibility" aria-labelledby="cred-title">
-        <div className="container">
-          <div className="credibility__panel">
-            <h2 id="cred-title" className="credibility__title">{CREDIBILITY.heading}</h2>
-            <ul className="credibility__list">
-              {CREDIBILITY.items.map((c) => (
-                <li key={c.figure}>
-                  <span className="credibility__figure">{c.figure}</span>{' '}
-                  <span className="credibility__label">{c.label}</span>
-                </li>
-              ))}
-            </ul>
-            <p className="credibility__note">
-              {CREDIBILITY.note}{' '}
-              <Link to={CREDIBILITY.link.to}>{CREDIBILITY.link.label}</Link>
-            </p>
-          </div>
         </div>
       </section>
 
@@ -331,8 +309,8 @@ export default function HomePage() {
           </picture>
           <div>
             <p className="eyebrow">{FOUNDER.eyebrow}</p>
-            <h2 id="founder-title">{FOUNDER.name}</h2>
-            <p className="founder-feature__role">{FOUNDER.role}, The Bayes Group</p>
+            <h2 id="founder-title">{FOUNDER.heading}</h2>
+            <p className="founder-feature__role">{FOUNDER.name}, {FOUNDER.role}, The Bayes Group</p>
             {FOUNDER.text.map((t) => <p key={t}>{t}</p>)}
             <Link to={FOUNDER.link.to} className="text-link">{FOUNDER.link.label} <ArrowIcon /></Link>
           </div>

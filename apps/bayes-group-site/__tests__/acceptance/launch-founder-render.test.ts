@@ -40,9 +40,9 @@ const CREDENTIALS = [
   'Lean Six Sigma Green Belt',
 ];
 const BIO1 =
-  'John is an enterprise AI and data platform leader. He spent twelve years in financial technology leading machine-learning work and building a data science team, and today leads enterprise AI and data platforms in manufacturing. He is a listed inventor on 35 US patents.';
+  'John is an enterprise AI and data platform leader. He spent twelve years in financial technology leading machine-learning work and building a data science team, and today leads enterprise AI and data platforms in manufacturing.';
 const BIO2 =
-  "His master's research applied gradient boosting and graph neural networks to enterprise configuration management databases. He founded The Bayes Group to bring the same rigor to businesses of every size, and he sets the standard every engagement is held to.";
+  "His master's research applied gradient boosting and graph neural networks to enterprise configuration management databases. He founded The Bayes Group to bring the same rigor to organizations of every size, and he sets the standard every engagement is held to.";
 
 function headshots(scope: Element): HTMLImageElement[] {
   return Array.from(scope.querySelectorAll('img')).filter(
@@ -55,10 +55,10 @@ function headshots(scope: Element): HTMLImageElement[] {
 function founderSection() {
   renderAt('/about');
   const main = screen.getByRole('main');
-  const h2s = Array.from(main.querySelectorAll('h2')).filter((h) => norm(h.textContent) === 'Founder');
+  const h2s = Array.from(main.querySelectorAll('h2')).filter((h) => norm(h.textContent) === 'Our leadership');
   if (h2s.length !== 1) {
     throw new Error(
-      `Expected one h2 "Founder" on /about, headings: ${JSON.stringify(
+      `Expected one h2 "Our leadership" on /about, headings: ${JSON.stringify(
         Array.from(main.querySelectorAll('h1,h2,h3')).map((h) => norm(h.textContent)),
       )}`,
     );
@@ -119,7 +119,7 @@ function stringsIn(v: any): string[] {
 }
 
 describe('About page founder section', () => {
-  test('heading reads "Founder" and no "Founders" heading exists', () => {
+  test('heading reads "Our leadership" and no "Founders" heading exists', () => {
     const { main } = founderSection();
     const headings = Array.from(main.querySelectorAll('h1,h2,h3,h4,h5,h6')).map((h) => norm(h.textContent));
     expect(headings).not.toContain('Founders');

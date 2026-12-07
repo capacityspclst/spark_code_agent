@@ -143,6 +143,7 @@ Everything below is on the live site today or proposed by the brief. Nothing new
 | C18 | "We reply within one business day" | Contact | **Confirmed 2026-12-04:** keep as written |
 | C19 | Home credibility panel: "FinTech and manufacturing: AI and data leadership"; founder paragraph "led machine-learning work in financial technology and enterprise AI and data platforms in manufacturing" | Home | **Confirmed 2026-12-04:** accurate |
 | C20 | Posterra integrations beyond C15 (agent platforms, spend sources such as SAP Concur, Ramp, Brex, observability destinations such as Splunk, Datadog, Dynatrace) | `/posterra/architecture` | Shown as "Supported in 0.6.0" from the Posterra docs. Confirm they were tested, or the page marks the untested ones |
+| C21 | Expertise model: "Every engagement is led by The Bayes Group"; specialist skills brought in as the work requires (data engineering, software development, cloud/platform/security, training and change management) | Home ("Who you'll work with"), About ("How we work with you") | **Confirmed by John 2026-12-07:** specialists are independent subcontractors (not LLC staff), always contracted through the LLC. John then decided clients care that their needs are met, not how the team is assembled: no credibility strip, and no subcontracting or contract mechanics in site copy. C11 still holds: no page says the founder personally leads every engagement |
 
 ## 6. Proposed information architecture
 

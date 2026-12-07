@@ -6,7 +6,7 @@ import * as path from 'path';
 import * as React from 'react';
 import { render, screen, cleanup } from '@testing-library/react';
 import * as HomeContent from '../../src/content/home';
-import { CREDIBILITY, FOUNDER, CAPABILITIES } from '../../src/content/home';
+import { FOUNDER, CAPABILITIES } from '../../src/content/home';
 
 const nodeUtil = require('util');
 const g: any = globalThis as any;
@@ -85,18 +85,17 @@ describe.each(ROUTES)('site-wide copy on %s', (p) => {
 
   test('no employer named (no company suffixes)', () => {
     const { container } = renderAt(p);
-    expect(norm(container.textContent)).not.toMatch(/\b(Inc|LLC|Ltd|Corp|Corporation|GmbH)\b/);
+    // The company's own legal name is allowed; employers are not.
+    expect(norm(container.textContent).replace(/The Bayes Group LLC/g, 'The Bayes Group')).not.toMatch(/\b(Inc|LLC|Ltd|Corp|Corporation|GmbH)\b/);
   });
 });
 
 describe('home copy', () => {
-  test('credentials are attributed to the founder, not the company', () => {
-    expect(CREDIBILITY.note).toBe('These are the credentials of our founder, John Platais.');
+  test('the founder record is attributed to him', () => {
     renderAt('/');
     const text = norm(screen.getByRole('main').textContent);
-    expect(text).toContain('US patents listing our founder as an inventor');
-    expect(text).toContain('These are the credentials of our founder, John Platais.');
-    expect(text).toContain('He sets the standard every engagement is held to.');
+    expect(text).toContain('is a listed inventor on 35 US patents');
+    expect(text).toContain('John Platais founded The Bayes Group and sets the standard every engagement is held to.');
     expect(FOUNDER.text.join(' ')).not.toMatch(/today leads/i);
   });
 

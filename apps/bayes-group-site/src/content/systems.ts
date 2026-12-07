@@ -5,7 +5,7 @@ export const SYSTEMS_SECTIONS = [
     id: 'agentic',
     eyebrow: 'AGENTIC',
     title: 'Agentic development',
-    intro: 'Planning and tool-using agents; human approval steps for consequential actions; evaluation suites before anything ships; clear limits on what each agent may do.',
+    intro: 'Agents that act inside your business need clear limits, tests before they ship and a person in the loop for anything that matters.',
     items: [
       'Planning and tool-using agents',
       'Human approval steps for consequential actions',
@@ -17,7 +17,7 @@ export const SYSTEMS_SECTIONS = [
     id: 'architecture',
     eyebrow: 'ARCHITECTURE',
     title: 'Multi-system architecture',
-    intro: 'Integration with CRM, ERP, data warehouses and document stores; event-driven and API-based designs; data contracts between systems; security reviews and least-privilege access.',
+    intro: 'AI is only as useful as the systems it can reach, and every connection has to be secure, documented and owned.',
     items: [
       'Integration with CRM, ERP, data warehouses and document stores',
       'Event-driven and API-based designs',
@@ -29,7 +29,7 @@ export const SYSTEMS_SECTIONS = [
     id: 'observability',
     eyebrow: 'OBSERVABILITY',
     title: 'Observable by design',
-    intro: 'End-to-end tracing of every request and agent step; metrics and dashboards for quality, latency and cost; alerts when quality or data drifts; evaluation results tracked over time.',
+    intro: 'If you cannot see what an AI system did and why, you cannot trust it, fix it or improve it.',
     items: [
       'End-to-end tracing of every request and agent step',
       'Metrics and dashboards for quality, latency and cost',
@@ -41,7 +41,7 @@ export const SYSTEMS_SECTIONS = [
     id: 'sustainability',
     eyebrow: 'SUSTAINABILITY',
     title: 'Built to be sustained',
-    intro: 'Runbooks and on-call guides; cost budgets and usage limits; model-agnostic design so models can be swapped; architecture decision records and handover training.',
+    intro: 'A system is finished only when your team can run it, change it and afford it after we leave.',
     items: [
       'Runbooks and on-call guides',
       'Cost budgets and usage limits',
