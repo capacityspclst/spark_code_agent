@@ -7,7 +7,7 @@ import type { IconName } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
 
 const VALUE_ICONS: IconName[] = ['chart', 'handshake', 'compass', 'shield'];
-const TEAM_ICONS: IconName[] = ['target', 'users', 'doc', 'layers'];
+const TEAM_ICONS: IconName[] = ['target', 'users', 'layers'];
 
 export default function AboutPage() {
   const { pathname } = useLocation();
@@ -41,7 +41,7 @@ export default function AboutPage() {
           <p className="eyebrow">{TEAM.eyebrow}</p>
           <h2 id="team-title">{TEAM.heading}</h2>
           <p className="lead">{TEAM.lead}</p>
-          <div className="about-grid values">
+          <div className="about-grid team">
             {TEAM.points.map((p, i) => (
               <div key={p.title} className="card value-card">
                 <IconTile name={TEAM_ICONS[i % TEAM_ICONS.length]} />

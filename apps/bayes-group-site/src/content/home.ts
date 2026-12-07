@@ -17,19 +17,7 @@ export const HERO = {
   ],
 };
 
-// B. Credibility: how the company delivers (delivery model confirmed by John 2026-12-07:
-// independent specialists, always subcontracted through the LLC). Founder record lives in section I and on About.
-export const CREDIBILITY = {
-  heading: 'A team sized to your organization',
-  items: [
-    { figure: 'Senior-led', label: 'Every engagement has one accountable lead from The Bayes Group' },
-    { figure: 'Specialists', label: 'Data, software, cloud, security and training experts, added as the work needs them' },
-    { figure: '1 contract', label: 'One point of contact, however many people the work needs' },
-    { figure: 'Posterra', label: 'Our own open-source AI control plane, free for anyone to use' },
-  ],
-  note: 'Independent specialists work as our subcontractors, to our standards and under our direction.',
-  link: { label: 'How we staff engagements', to: '/about#team' },
-};
+// B. (Removed 2026-12-07: John, "the client doesn't care how the team is assembled, just that their needs are met.")
 
 // C. Business outcomes
 export const OUTCOMES = {
@@ -180,15 +168,15 @@ export const COLLABORATION = {
 // I. Who you'll work with: the delivery model first, the founder as the named lead.
 export const FOUNDER = {
   eyebrow: "Who you'll work with",
-  heading: 'Senior-led, with specialists when the work needs them',
+  heading: 'Senior expertise, matched to what you need',
   name: 'John Platais',
   role: 'Founder & Principal',
   text: [
     'John Platais founded The Bayes Group and sets the standard every engagement is held to. He has led machine-learning work in financial technology and enterprise AI and data platforms in manufacturing, is a listed inventor on 35 US patents, and built Posterra.',
-    'When a project needs more hands or deeper expertise, we add independent specialists in data engineering, software development, cloud, platform and security, and training and change management. You keep one contract and one accountable lead, whether the work needs one person or a full team.',
+    'When a project calls for more capacity or specialist skills, in data engineering, software development, cloud, platform and security, or training and change management, we bring them in, so the work gets the expertise it needs at any scale.',
   ],
   image: { src: '/images/founder-john-platais.jpg', srcSmall: '/images/founder-john-platais-320.jpg', alt: 'John Platais' },
-  link: { label: 'About the company and how we staff engagements', to: '/about' },
+  link: { label: 'About The Bayes Group', to: '/about' },
 };
 
 // K. Conversion

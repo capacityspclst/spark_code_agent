@@ -2,17 +2,16 @@ export const INTRO =
   'The Bayes Group LLC is an AI consultancy based in Milwaukee, Wisconsin. We help organizations decide where AI pays off, build the systems that deliver it, and run them so they last, from a half-day workshop for a small business to a multi-system program for an enterprise.';
 export const MISSION = 'To help organizations get measurable value from AI, and to prove it with evidence.';
 export const WHY_BAYES = 'The name comes from Bayesian reasoning: say what you believe before the evidence arrives, test it, and update the plan as the evidence comes in. We run every engagement that way.';
-// Delivery model: John confirmed 2026-12-07 that specialists are independent subcontractors (not LLC staff),
-// always contracted through the LLC, in these four areas.
+// Expertise model (claim C21): specialists are brought in as needed (John, 2026-12-07). Framed around what the
+// client gets; how the team is assembled (subcontracting, contracts) is not site copy.
 export const TEAM = {
-  eyebrow: 'How we staff engagements',
-  heading: 'A senior lead, and the right specialists',
-  lead: 'Every engagement is led by a senior member of The Bayes Group. When the work needs more hands or deeper expertise, we bring in independent specialists we know and trust, so the expertise on your project fits the job, whatever the size of your organization.',
+  eyebrow: 'How we work with you',
+  heading: 'The expertise your project needs',
+  lead: 'Every engagement is led by The Bayes Group, from the first conversation to handover. When a project calls for more capacity or specialist skills, we bring them in, so you get the expertise the work needs, whatever the size of your organization.',
   points: [
-    { title: 'One accountable lead', text: 'A senior lead from The Bayes Group runs your engagement from the first conversation to handover, and answers for the result.' },
-    { title: 'Specialists when needed', text: 'Data engineering, software development, cloud, platform and security, and training and change management, added as the work requires.' },
-    { title: 'One contract', text: 'Specialists work as our subcontractors, to our standards and under our direction. You have one contract and one point of contact.' },
-    { title: 'Sized to the work', text: 'A small business may work with one person for two weeks. An enterprise program gets a team that grows and shrinks with each phase.' },
+    { title: 'One point of accountability', text: 'One lead answers for your engagement, from the first conversation to handover.' },
+    { title: 'The right skills', text: 'Data engineering, software development, cloud, platform and security, and training and change management, as the work requires.' },
+    { title: 'Scaled to the work', text: 'A two-week assessment for a small business or a multi-phase program for an enterprise, with the capacity each one needs.' },
   ],
 };
 export const FOUNDERS = [

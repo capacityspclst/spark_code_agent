@@ -6,7 +6,7 @@ import * as path from 'path';
 import * as React from 'react';
 import { render, screen, cleanup } from '@testing-library/react';
 import * as HomeContent from '../../src/content/home';
-import { CREDIBILITY, FOUNDER, CAPABILITIES } from '../../src/content/home';
+import { FOUNDER, CAPABILITIES } from '../../src/content/home';
 
 const nodeUtil = require('util');
 const g: any = globalThis as any;
@@ -91,12 +91,10 @@ describe.each(ROUTES)('site-wide copy on %s', (p) => {
 });
 
 describe('home copy', () => {
-  test('company proof first; the founder record is attributed to him', () => {
-    expect(CREDIBILITY.note).toBe('Independent specialists work as our subcontractors, to our standards and under our direction.');
+  test('the founder record is attributed to him', () => {
     renderAt('/');
     const text = norm(screen.getByRole('main').textContent);
     expect(text).toContain('is a listed inventor on 35 US patents');
-    expect(text).toContain('Independent specialists work as our subcontractors, to our standards and under our direction.');
     expect(text).toContain('John Platais founded The Bayes Group and sets the standard every engagement is held to.');
     expect(FOUNDER.text.join(' ')).not.toMatch(/today leads/i);
   });
