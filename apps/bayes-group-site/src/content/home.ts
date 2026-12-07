@@ -58,7 +58,7 @@ export const CAPABILITIES = {
       tags: ['Spend and chargeback', 'Data-protection policies', 'AI inventory'],
       to: '/services/ai-finops-governance',
       feature: true,
-      image: { src: '/images/posterra-savings-2026-12.png', width: 1300, height: 813, alt: 'Posterra savings report: a cheaper model shadow-tested on real calls' },
+      image: { src: '/images/posterra-savings-2026-12.png', width: 1300, height: 813, alt: 'Posterra savings: ways to cut AI cost, including a cheaper model shadow-tested on real calls' },
     },
     {
       id: 'custom-development',

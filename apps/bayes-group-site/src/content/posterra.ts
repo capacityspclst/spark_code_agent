@@ -161,14 +161,14 @@ export const GALLERY: Shot[] = [
   shot('ai-ledger', 'Posterra AI ledger: every AI cost charged to a cost centre', 'AI ledger. Gateway, local GPU, outside use and seats, charged to cost centres.'),
   shot('policies', 'Posterra policies: rules checked before every model call and connector action', 'Policies. Block, redact or log, and replay each policy on past calls first.'),
   shot('agents', 'Posterra agents: one inventory with risk, owners and attestation', 'Agents. Every agent with its risk, its owner and when it was last confirmed.'),
-  shot('savings', 'Posterra savings: shadow tests of cheaper models on real calls', 'Savings. Shadow-test a cheaper or local model on real calls before switching.'),
+  shot('savings', 'Posterra savings: ways to cut AI cost, each with its monthly saving', 'Savings. Ways to cut AI cost, from idle seats to a cheaper model shadow-tested on real calls.'),
   shot('ai-usage', 'Posterra AI usage: spend through Posterra and outside it', 'AI usage. Spend and calls inside and outside Posterra, in one view.'),
   shot('compliance', 'Posterra compliance: EU AI Act, ISO/IEC 42001 and NIST AI RMF controls', 'Compliance. Controls rated from live records, with signed evidence packs.'),
-  shot('ask-posterra', 'Ask Posterra explains a change in spend and drafts an incident', 'Ask Posterra. Why did spend change? It shows what it looked at and drafts the incident.'),
+  shot('ask-posterra', 'Ask Posterra explains why spend changed and what to do about it', 'Ask Posterra. Why did spend change? It answers and shows what it looked at.'),
   shot('my-ai', 'My AI: a person’s own AI use, keys and limits', 'My AI. What Posterra records about you, shown to you.'),
 ];
 
-export const GALLERY_NOTE = 'Every screen uses Posterra’s built-in sample organization, so no real company data is shown. Select a screen to open it full size.';
+export const GALLERY_NOTE = 'Taken in December 2026 from the current console, the same one as the live demo. Every screen uses Posterra’s built-in sample organization, so no real company data is shown. Select a screen to open it full size.';
 
 /** What Posterra sees, and what each part needs. Brief: show required integrations and boundaries. */
 export const BOUNDARIES: { area: string; sees: string; needs: string }[] = [
