@@ -21,24 +21,24 @@ type Palette = {
 
 const PALETTES: Record<'light' | 'dark', Palette> = {
   light: {
-    groupFill: '#F2F7F7',
-    groupStroke: '#0B1F3A',
-    groupLabel: '#0B1F3A',
+    groupFill: '#F6F7FC',
+    groupStroke: '#10182F',
+    groupLabel: '#10182F',
     boxFill: '#FFFFFF',
-    boxStroke: '#1F8A8A',
-    boxLabel: '#0B1F3A',
-    line: '#1F8A8A',
-    dash: '#1F8A8A',
+    boxStroke: '#2A3A8C',
+    boxLabel: '#10182F',
+    line: '#2A3A8C',
+    dash: '#D4931C',
   },
   dark: {
-    groupFill: '#0B1F3A',
-    groupStroke: '#1F8A8A',
-    groupLabel: '#5FC4C4',
-    boxFill: '#102A4C',
-    boxStroke: '#5FC4C4',
+    groupFill: '#10182F',
+    groupStroke: '#A8B5F0',
+    groupLabel: '#F0B54A',
+    boxFill: '#172241',
+    boxStroke: '#A8B5F0',
     boxLabel: '#FFFFFF',
-    line: '#5FC4C4',
-    dash: '#1F8A8A',
+    line: '#A8B5F0',
+    dash: '#D4931C',
   },
 };
 

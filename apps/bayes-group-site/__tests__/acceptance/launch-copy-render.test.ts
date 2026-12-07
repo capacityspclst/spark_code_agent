@@ -6,7 +6,7 @@ import * as path from 'path';
 import * as React from 'react';
 import { render, screen, cleanup } from '@testing-library/react';
 import * as HomeContent from '../../src/content/home';
-import { WHY_POINTS, PILLARS } from '../../src/content/home';
+import { CREDIBILITY, FOUNDER, CAPABILITIES } from '../../src/content/home';
 
 const nodeUtil = require('util');
 const g: any = globalThis as any;
@@ -90,28 +90,23 @@ describe.each(ROUTES)('site-wide copy on %s', (p) => {
 });
 
 describe('home copy', () => {
-  test('first Why point', () => {
-    expect(WHY_POINTS[0]).toEqual({
-      title: 'Founder-led and credentialed',
-      description:
-        'Every engagement is led by our founder, who holds an MS in Data Science and is a listed inventor on 35 US patents.',
-    });
+  test('credentials are attributed to the founder, not the company', () => {
+    expect(CREDIBILITY.note).toBe('These are the credentials of our founder, John Platais.');
     renderAt('/');
     const text = norm(screen.getByRole('main').textContent);
-    expect(text).toContain('Founder-led and credentialed');
-    expect(text).toContain(
-      'Every engagement is led by our founder, who holds an MS in Data Science and is a listed inventor on 35 US patents.',
-    );
+    expect(text).toContain('US patents listing our founder as an inventor');
+    expect(text).toContain('These are the credentials of our founder, John Platais.');
+    expect(text).toContain('He sets the standard every engagement is held to.');
+    expect(FOUNDER.text.join(' ')).not.toMatch(/today leads/i);
   });
 
-  test('Custom Development card wording', () => {
-    const p = PILLARS.find((x) => x.title === 'Custom Development')!;
-    expect(p.description).toContain('We ensure seamless integration and knowledge transfer.');
-    expect(p.description).not.toContain('Our team ensures');
+  test('Agentic AI Engineering card wording has no team claim', () => {
+    const c = CAPABILITIES.items.find((x) => x.title === 'Agentic AI Engineering')!;
+    expect(c.text).toContain('handed over with the knowledge to own them');
     renderAt('/');
     const text = norm(screen.getByRole('main').textContent);
-    expect(text).toContain('We ensure seamless integration and knowledge transfer.');
-    expect(text).not.toContain('Our team ensures seamless integration and knowledge transfer.');
+    expect(text).toContain('handed over with the knowledge to own them');
+    expect(text).not.toMatch(/Our team ensures/);
   });
 
   test('testimonial section is completely removed', () => {

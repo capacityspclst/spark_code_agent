@@ -10,14 +10,14 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const norm = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').trim();
 
 const VALUE_PROP =
-  'We build custom AI systems for small and medium-sized businesses, and we help you see, control and cut the cost of all the AI you already use. A senior data scientist leads every engagement.';
-const LEAD = 'Four ways we help, from first strategy and custom systems to running all the AI you already use.';
-const INTRO =
-  'See, control and cut what your organization spends on AI. We find every AI tool, agent and API key in use, put an owner and a budget on each, and keep sensitive data out of prompts. We run it on Posterra, our open-source control plane, or on the tools you already have.';
+  'The Bayes Group designs, builds and operates intelligent systems that turn AI potential into measurable business value, for growing businesses and enterprise teams alike.';
+const LEAD =
+  'Four service lines, from senior AI leadership to engineering and to running the AI you already use. Start with any of them; they are built to connect.';
+const SHORT = 'See, control and cut what you spend on AI, with the policies and owners to keep it that way.';
 const HOME_D =
   'AI consulting, custom development and AI operations in Milwaukee and across the US: we build AI systems and help you track, govern and cut AI spend.';
 const SERVICES_D =
-  'AI enablement, team training, custom AI development and AI operations that deliver measurable results for your business.';
+  'Fractional AI leadership, AI FinOps and governance, agentic AI engineering and Posterra implementation, plus AI training for your teams.';
 const OLD = ['posterra-ai-ledger', 'posterra-policies', 'posterra-savings'].map((n) => `${n}${'.png'}`);
 const NEW = ['posterra-ai-ledger-2026-12.png', 'posterra-policies-2026-12.png', 'posterra-savings-2026-12.png'];
 
@@ -65,16 +65,16 @@ function metaContent(d: Document, key: string): string[] {
     .map((m) => m.getAttribute('content') || '');
 }
 
-describe('prerendered AI Operations texts', () => {
+describe('prerendered AI FinOps & Governance texts', () => {
   test('dist/index.html', () => {
     const d = doc('index.html');
     const root = d.getElementById('root')!;
     const text = norm(root.textContent);
     expect(text).toContain(VALUE_PROP);
     expect(text).toContain('Four ways we help');
-    expect(text).toContain('AI Operations');
+    expect(text).toContain('AI FinOps & Governance');
     expect(text).toContain('Have us run it for you');
-    const learn = Array.from(root.querySelectorAll('a')).filter((a) => a.getAttribute('href') === '/services#ai-operations');
+    const learn = Array.from(root.querySelectorAll('a')).filter((a) => a.getAttribute('href') === '/services/ai-finops-governance');
     expect(learn.length).toBeGreaterThanOrEqual(2);
     expect(metaContent(d, 'description')).toEqual([HOME_D]);
     expect(metaContent(d, 'og:description')).toEqual([HOME_D]);
@@ -93,16 +93,27 @@ describe('prerendered AI Operations texts', () => {
     const root = d.getElementById('root')!;
     const text = norm(root.textContent);
     expect(text).toContain(LEAD);
-    const section = root.querySelector('#ai-operations');
-    if (!section) throw new Error('No #ai-operations in dist/services/index.html');
-    expect(norm(section.textContent)).toContain(INTRO);
-    const img = section.querySelector('img[src="/images/posterra-ai-ledger-2026-12.png"]');
-    expect(img).not.toBeNull();
-    expect(img!.getAttribute('width')).toBe('1300');
-    expect(img!.getAttribute('height')).toBe('813');
+    // The old #ai-operations anchor still lands on the AI FinOps & Governance card.
+    const alias = root.querySelector('#ai-operations');
+    if (!alias) throw new Error('No #ai-operations in dist/services/index.html');
+    const card = alias.closest('#ai-finops-governance');
+    expect(card).not.toBeNull();
+    expect(norm(card!.textContent)).toContain(SHORT);
     expect(metaContent(d, 'description')).toEqual([SERVICES_D]);
     expect(metaContent(d, 'og:description')).toEqual([SERVICES_D]);
     expect(norm(d.querySelector('title')!.textContent)).toBe('AI Consulting Services | The Bayes Group');
+    expect(d.querySelectorAll('[style]')).toHaveLength(0);
+  });
+
+  test('dist/services/ai-finops-governance/index.html', () => {
+    const d = doc('services/ai-finops-governance/index.html');
+    const root = d.getElementById('root')!;
+    expect(norm(root.querySelector('h1')!.textContent)).toBe('AI FinOps & Governance');
+    const img = root.querySelector('img[src="/images/posterra-ai-ledger-2026-12.png"]');
+    expect(img).not.toBeNull();
+    expect(img!.getAttribute('width')).toBe('1300');
+    expect(img!.getAttribute('height')).toBe('813');
+    expect(norm(d.querySelector('title')!.textContent)).toBe('AI FinOps and AI Governance Services | The Bayes Group');
     expect(d.querySelectorAll('[style]')).toHaveLength(0);
   });
 

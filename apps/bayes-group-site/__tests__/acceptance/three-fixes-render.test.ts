@@ -202,152 +202,120 @@ function weight(tok: string): { n: number; unit: string } | null {
 }
 
 // ---------- 1. Footer ----------
-const SERVICES_LINKS = [
-  'AI Enablement',
-  'Training',
-  'Custom Development',
-  'AI Operations',
-  'Systems engineering',
-  'Engagements',
+// Phase 3 (2026-12): brand column, then a footer nav with four groups: Solutions, Services, Posterra, Company.
+const GROUPS: Array<[string, Array<[string, string]>]> = [
+  [
+    'Solutions',
+    [
+      ['By problem', '/solutions'],
+      ['Industries', '/industries'],
+      ['Training', '/training'],
+    ],
+  ],
+  [
+    'Services',
+    [
+      ['Fractional AI Leadership', '/services/fractional-ai-leadership'],
+      ['AI FinOps & Governance', '/services/ai-finops-governance'],
+      ['Agentic AI Engineering', '/services/agentic-ai-engineering'],
+      ['Posterra Implementation', '/services/posterra-implementation'],
+      ['Engagements', '/engagements'],
+      ['How we build', '/systems'],
+    ],
+  ],
+  [
+    'Posterra',
+    [
+      ['Overview', '/posterra'],
+      ['Capabilities', '/posterra/capabilities'],
+      ['Architecture', '/posterra/architecture'],
+      ['Live demo', 'https://demo.thebayesgroup.com/'],
+      ['Source on GitHub', 'https://github.com/capacityspclst/posterra'],
+    ],
+  ],
+  [
+    'Company',
+    [
+      ['About', '/about'],
+      ['Insights', '/insights'],
+      ['Contact', '/contact'],
+    ],
+  ],
 ];
-const COMPANY_LINKS = ['About', 'Contact'];
-// Links placed in one of the two columns (Products and the new Insights link), each exactly once.
-const PLACED: Array<[string, string]> = [
-  ['Products', '/products'],
-  ['Insights', '/insights'],
-];
-const PLACED_LABELS = PLACED.map((p) => p[0]);
 
-function footerGroups(p: string) {
-  renderAt(p);
-  const footer = screen.getByRole('contentinfo');
-  const headings = Array.from(footer.querySelectorAll('h1, h2, h3, h4, h5, h6'));
-  const servicesH = headings.find((h) => norm(h.textContent) === 'Services');
-  const companyH = headings.find((h) => norm(h.textContent) === 'Company');
-  if (!servicesH || !companyH) {
-    throw new Error(`Footer on ${p} needs headings "Services" and "Company"; found ${JSON.stringify(headings.map((h) => norm(h.textContent)))}`);
-  }
-  const services = ancestorWhere(servicesH, footer, (el) => el.querySelectorAll('a').length > 0);
-  const company = ancestorWhere(companyH, footer, (el) => el.querySelectorAll('a').length > 0);
-  let brand = deepest(footer, FOOTER_LINE);
-  while (
-    brand.parentElement &&
-    brand.parentElement !== footer &&
-    !brand.parentElement.querySelector('h1, h2, h3, h4, h5, h6')
-  ) {
-    brand = brand.parentElement;
-  }
-  return { footer, headings, servicesH, companyH, services, company, brand };
+function linkName(a: Element): string {
+  const clone = a.cloneNode(true) as Element;
+  clone.querySelectorAll('.visually-hidden').forEach((n) => n.remove());
+  return norm(clone.textContent);
 }
 
-const linkLabels = (el: Element) => Array.from(el.querySelectorAll('a')).map((a) => norm(a.textContent));
+describe('footer: brand column and four link groups', () => {
+  test.each(['/', '/contact', '/systems', '/posterra'])('footer on %s', (p) => {
+    renderAt(p);
+    const footer = screen.getByRole('contentinfo');
+    const nav = footer.querySelector('nav[aria-label="Footer"]');
+    if (!nav) throw new Error(`No footer nav on ${p}`);
+    const headings = Array.from(nav.querySelectorAll('h2')).map((h) => norm(h.textContent));
+    expect(headings).toEqual(GROUPS.map((g) => g[0]));
 
-describe('footer has exactly three groups', () => {
-  test.each(['/', '/contact', '/systems'])('footer on %s', (p) => {
-    const { footer, headings, services, company, brand } = footerGroups(p);
-    expect(headings.map((h) => norm(h.textContent))).toEqual(['Services', 'Company']);
-
-    expect(services.contains(company)).toBe(false);
-    expect(company.contains(services)).toBe(false);
-
-    // One Products link to /products and one Insights link to /insights, each in the Services or Company column.
-    for (const [label, href] of PLACED) {
-      const found = [services, company].flatMap((grp) =>
-        Array.from(grp.querySelectorAll('a')).filter((a) => norm(a.textContent) === label),
-      );
-      if (found.length !== 1) {
-        throw new Error(
-          `Footer on ${p} should have exactly one ${label} link in the Services or Company column; Services: ${JSON.stringify(linkLabels(services))}, Company: ${JSON.stringify(linkLabels(company))}`,
-        );
+    for (const [title, links] of GROUPS) {
+      const h = Array.from(nav.querySelectorAll('h2')).find((x) => norm(x.textContent) === title)!;
+      const col = h.parentElement!;
+      const got = Array.from(col.querySelectorAll('a')).map((a) => [linkName(a), a.getAttribute('href')]);
+      expect(got).toEqual(links);
+      for (const a of Array.from(col.querySelectorAll('a'))) {
+        const href = a.getAttribute('href') || '';
+        if (/^https?:/.test(href)) {
+          expect(a.getAttribute('target')).toBe('_blank');
+          expect((a.getAttribute('rel') || '').split(/\s+/)).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
+          expect(norm(a.querySelector('.visually-hidden')?.textContent)).toBe('(opens in a new tab)');
+        }
       }
-      expect(found[0].getAttribute('href')).toBe(href);
     }
 
-    const servicesOthers = linkLabels(services).filter((l) => !PLACED_LABELS.includes(l));
-    const companyOthers = linkLabels(company).filter((l) => !PLACED_LABELS.includes(l));
-    if (JSON.stringify(servicesOthers) !== JSON.stringify(SERVICES_LINKS)) {
-      throw new Error(`Services column links on ${p}: ${JSON.stringify(linkLabels(services))}, expected ${JSON.stringify(SERVICES_LINKS)} (plus Products/Insights)`);
-    }
-    if (JSON.stringify(companyOthers) !== JSON.stringify(COMPANY_LINKS)) {
-      throw new Error(`Company column links on ${p}: ${JSON.stringify(linkLabels(company))}, expected ${JSON.stringify(COMPANY_LINKS)} (plus Products/Insights)`);
-    }
-    const ops = Array.from(services.querySelectorAll('a')).find((a) => norm(a.textContent) === 'AI Operations');
-    expect(ops && ops.getAttribute('href')).toBe('/services#ai-operations');
-
-    expect(brand).not.toBe(footer);
-    expect(brand.contains(services)).toBe(false);
-    expect(brand.contains(company)).toBe(false);
-    const bt = norm(brand.textContent);
-    expect(bt).toContain(FOOTER_LINE);
-    expect(bt).toContain(CONTACT_EMAIL);
-    const mail = Array.from(brand.querySelectorAll('a')).find(
-      (a) => a.getAttribute('href') === `mailto:${CONTACT_EMAIL}`,
-    );
-    expect(mail).toBeTruthy();
-    expect(brand.querySelector('svg')).not.toBeNull();
-
-    expect(follows(brand, services)).toBe(true);
-    expect(follows(services, company)).toBe(true);
-
+    // No label appears twice with different destinations.
+    const byLabel = new Map<string, Set<string>>();
     for (const a of Array.from(footer.querySelectorAll('a'))) {
-      if (![brand, services, company].some((grp) => grp.contains(a))) {
-        throw new Error(`Footer link outside the three groups on ${p}: ${a.outerHTML.slice(0, 160)}`);
-      }
+      const k = linkName(a);
+      if (!byLabel.has(k)) byLabel.set(k, new Set());
+      byLabel.get(k)!.add(a.getAttribute('href') || '');
+    }
+    for (const [k, v] of byLabel) if (v.size > 1) throw new Error(`Footer label "${k}" goes to ${[...v].join(', ')}`);
+
+    const brand = deepest(footer, FOOTER_LINE).parentElement!;
+    expect(brand.contains(nav)).toBe(false);
+    expect(follows(brand, nav)).toBe(true);
+    expect(norm(brand.textContent)).toContain(CONTACT_EMAIL);
+    expect(brand.querySelector(`a[href="mailto:${CONTACT_EMAIL}"]`)).not.toBeNull();
+    expect(brand.querySelector('svg')).not.toBeNull();
+    for (const a of Array.from(footer.querySelectorAll('a'))) {
+      if (!brand.contains(a) && !nav.contains(a)) throw new Error(`Footer link outside the brand column and nav on ${p}: ${a.outerHTML.slice(0, 160)}`);
     }
 
     const copy = deepest(footer, COPYRIGHT);
-    for (const grp of [brand, services, company]) expect(grp.contains(copy)).toBe(false);
-    expect(follows(company, copy)).toBe(true);
-    expect(footer.querySelector('nav[aria-label="Footer"]')).not.toBeNull();
+    expect(nav.contains(copy)).toBe(false);
+    expect(follows(nav, copy)).toBe(true);
   });
 
-  test('CSS: three columns (brand widest) at 1024px+, stacked by default, no 4-column footer grid', () => {
-    const { footer, services, company, brand } = footerGroups('/');
-    const grid = lca(lca(brand, services), company);
-    const candidates: string[] = [];
-    let el: Element | null = grid;
-    while (el) {
-      candidates.push(...ownClasses(el));
-      if (el === footer) break;
-      el = el.parentElement;
-    }
+  test('CSS: stacked by default; brand and nav side by side from the tablet breakpoint', () => {
     const css = allCss();
-    const desktopRules = desktopBlocks(css).flatMap((b) => cssRules(b));
-    const desktop = desktopRules.filter((r) => candidates.some((c) => targets(r.selector, c)) && gtcValues(r.body).length);
-    const three = desktop.filter((r) => gtcValues(r.body).some((v) => tracks(v).length === 3));
-    if (!three.length) {
-      throw new Error(
-        `No rule inside @media (min-width: 1024px) gives the footer grid (classes ${candidates.join(', ')}) three grid-template-columns tracks. Found: ${desktop.map((r) => `${r.selector} { ${gtcValues(r.body).join(' / ')} }`).join(' ; ')}`,
-      );
-    }
-    for (const r of three) {
-      for (const v of gtcValues(r.body)) {
-        const t = tracks(v).map(weight);
-        if (t.length === 3 && t.every((w) => w !== null) && t.every((w) => w!.unit === t[0]!.unit)) {
-          if (!(t[0]!.n > t[1]!.n && t[0]!.n > t[2]!.n)) {
-            throw new Error(`Footer brand column should be the widest: "${r.selector} { grid-template-columns: ${v} }"`);
-          }
-        }
-      }
-    }
-    const usedClasses = Array.from(new Set([...candidates, ...classesIn(footer).filter((c) => /footer/i.test(c))]));
-    for (const r of cssRules(css)) {
-      if (!usedClasses.some((c) => targets(r.selector, c))) continue;
-      for (const v of gtcValues(r.body)) {
-        if (tracks(v).length >= 4) {
-          throw new Error(`Footer still has a 4-column grid: "${r.selector} { grid-template-columns: ${v} }"`);
-        }
-      }
-    }
-    const gridClasses = Array.from(new Set(three.flatMap((r) => candidates.filter((c) => targets(r.selector, c)))));
     for (const r of cssRules(stripAtBlocks(css))) {
-      if (!gridClasses.some((c) => targets(r.selector, c))) continue;
+      if (!targets(r.selector, 'footer-grid')) continue;
       for (const v of gtcValues(r.body)) {
-        if (tracks(v).length > 1) {
-          throw new Error(`Footer grid must stack on phones, but the base rule "${r.selector}" sets grid-template-columns: ${v}`);
-        }
+        if (tracks(v).length > 1) throw new Error(`Footer grid must stack on phones: "${r.selector}" sets ${v}`);
       }
     }
+    const media = /@media[^{]*min-width\s*:\s*(\d+)px[^{]*\{/g;
+    let m: RegExpExecArray | null;
+    let two = false;
+    while ((m = media.exec(css))) {
+      if (Number(m[1]) > 1024) continue;
+      const inner = blockAt(css, m.index + m[0].length - 1).inner;
+      for (const r of cssRules(inner)) {
+        if (targets(r.selector, 'footer-grid') && gtcValues(r.body).some((v) => tracks(v).length === 2)) two = true;
+      }
+    }
+    expect(two).toBe(true);
   });
 });
 
@@ -427,7 +395,7 @@ describe('contact page header band', () => {
     const navy = rules.some(
       (r) =>
         contactAll.some((c) => targets(r.selector, c)) &&
-        /background(-color)?\s*:[^;]*(var\(--color-navy\)|#0b1f3a)/i.test(r.body),
+        /background(-color)?\s*:[^;]*(var\(--(color|brand)-(navy|bg-dark)\)|#0b1f3a|#10182f)/i.test(r.body),
     );
     if (!navy) throw new Error(`No CSS rule gives the contact header band (classes ${contactAll.join(', ')}) a navy background`);
   });

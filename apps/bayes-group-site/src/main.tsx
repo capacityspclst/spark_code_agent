@@ -20,7 +20,10 @@ if (container) {
       </BrowserRouter>
     </React.StrictMode>
   );
-  if (container.firstElementChild) {
+  // 404.html is prerendered for /404 but served at any unknown URL, so its markup (for one,
+  // which nav item is active) need not match the URL the visitor asked for: render it fresh.
+  const isNotFoundPage = !!document.querySelector('meta[name="robots"][content="noindex"]');
+  if (container.firstElementChild && !isNotFoundPage) {
     hydrateRoot(container, app);
   } else {
     createRoot(container).render(app);

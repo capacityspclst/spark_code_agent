@@ -136,7 +136,7 @@ describe('the three What we build cards keep their texts exactly', () => {
   test.each(NAMES.map((n, i) => [n, i] as [string, number]))('%s card shows its exact texts on Home', (name, idx) => {
     render(React.createElement(MemoryRouter, { initialEntries: ['/'] }, React.createElement(AppRoutes)));
     const main = screen.getByRole('main');
-    const h2 = within(main).getByRole('heading', { name: 'Systems we design, build and run' });
+    const h2 = within(main).getByRole('heading', { name: 'Systems we have delivered' });
     let section: Element = h2;
     while (section.parentElement && !NAMES.every((n) => norm(section.textContent).includes(n))) {
       section = section.parentElement;

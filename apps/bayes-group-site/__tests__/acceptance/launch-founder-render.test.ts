@@ -42,7 +42,7 @@ const CREDENTIALS = [
 const BIO1 =
   'John is an enterprise AI and data platform leader. He spent twelve years in financial technology leading machine-learning work and building a data science team, and today leads enterprise AI and data platforms in manufacturing. He is a listed inventor on 35 US patents.';
 const BIO2 =
-  "His master's research applied gradient boosting and graph neural networks to enterprise configuration management databases. He founded The Bayes Group to bring the same rigor to businesses of every size, and he leads every engagement personally.";
+  "His master's research applied gradient boosting and graph neural networks to enterprise configuration management databases. He founded The Bayes Group to bring the same rigor to businesses of every size, and he sets the standard every engagement is held to.";
 
 function headshots(scope: Element): HTMLImageElement[] {
   return Array.from(scope.querySelectorAll('img')).filter(
@@ -288,14 +288,14 @@ describe('founder photo CSS', () => {
       });
   }
 
-  test('base rule: 128px circle with object-fit cover', () => {
+  test('base rule: 128px rounded square with object-fit cover', () => {
     const targets = photoTargets();
     const body = rules(stripAt(css))
       .filter((r) => targets(r.selector))
       .map((r) => r.body)
       .join(';');
     expect(body).toMatch(/object-fit\s*:\s*cover/);
-    expect(body).toMatch(/border-radius\s*:\s*50%/);
+    expect(body).toMatch(/border-radius\s*:\s*var\(--radius-lg\)/);
     expect(body).toMatch(/(^|[;\s])width\s*:\s*128px/);
     expect(body).toMatch(/(^|[;\s])height\s*:\s*128px/);
   });

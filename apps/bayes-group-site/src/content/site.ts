@@ -1,19 +1,58 @@
 export const SITE_NAME = 'The Bayes Group';
 export const TAGLINE = 'Evidence-driven AI, built for your business.';
-export const FOOTER_LINE = 'AI enablement, training, custom development and AI operations.';
+export const FOOTER_LINE = 'Fractional AI leadership, AI FinOps and governance, agentic AI engineering and training.';
 export const LOCATION_LINE = 'Based in Milwaukee, Wisconsin. Working with clients across the US.';
 export const COPYRIGHT = '\u00a9 2026 The Bayes Group';
 export const CONTACT_EMAIL = 'info@thebayesgroup.com';
-export const NAV_LINKS = [
-  { label: 'Services', to: '/services' },
-  { label: 'Products', to: '/products' },
-  { label: 'Systems', to: '/systems' },
+export type NavItem = { label: string; to: string; children?: { label: string; to: string; description?: string }[]; match?: string[] };
+
+// Primary navigation. Industries sits under Solutions to keep the bar to six items. Posterra lives at /posterra (Phase 4).
+export const NAV: NavItem[] = [
+  {
+    label: 'Solutions',
+    to: '/solutions',
+    match: ['/solutions', '/industries'],
+    children: [
+      { label: 'By problem', to: '/solutions', description: 'Start from what is in front of you' },
+      { label: 'Industries', to: '/industries', description: 'Manufacturing, financial, professional services and more' },
+    ],
+  },
+  {
+    label: 'Services',
+    to: '/services',
+    match: ['/services', '/engagements', '/systems'],
+    children: [
+      { label: 'All services', to: '/services', description: 'Four service lines and how they connect' },
+      { label: 'Fractional AI Leadership', to: '/services/fractional-ai-leadership', description: 'Senior AI leadership, without a full-time hire' },
+      { label: 'AI FinOps & Governance', to: '/services/ai-finops-governance', description: 'See, control and cut AI spend' },
+      { label: 'Agentic AI Engineering', to: '/services/agentic-ai-engineering', description: 'Agents and automation that reach production' },
+      { label: 'Posterra Implementation', to: '/services/posterra-implementation', description: 'Posterra deployed, connected and supported' },
+      { label: 'Engagements', to: '/engagements', description: 'Ways to start, build and run' },
+      { label: 'How we build', to: '/systems', description: 'Our engineering approach' },
+    ],
+  },
+  {
+    label: 'Posterra',
+    to: '/posterra',
+    match: ['/posterra'],
+    children: [
+      { label: 'Overview', to: '/posterra', description: 'One control plane for your AI ecosystem' },
+      { label: 'Capabilities', to: '/posterra/capabilities', description: 'What ships today, and what is planned' },
+      { label: 'Architecture and deployment', to: '/posterra/architecture', description: 'Where it sits, what it needs, where it runs' },
+      { label: 'Implementation and support', to: '/services/posterra-implementation', description: 'Posterra deployed and run with you' },
+    ],
+  },
   { label: 'Training', to: '/training' },
-  { label: 'Engagements', to: '/engagements' },
   { label: 'Insights', to: '/insights' },
   { label: 'About', to: '/about' },
-  { label: 'Contact', to: '/contact' },
 ];
+
+// Flat list of every page reachable from the header (used by the mobile menu and tests).
+export const NAV_LINKS = NAV.flatMap((n) => [
+  { label: n.label, to: n.to },
+  ...(n.children ?? []).filter((c) => c.to !== n.to).map((c) => ({ label: c.label, to: c.to })),
+]);
+
 export const CTA = { label: 'Book a consultation', to: '/contact' };
 
 export const PAGE_TITLES = {
@@ -38,6 +77,7 @@ function normalizePath(pathname: string): string {
 }
 
 import { getArticle } from './insights';
+import { getPageMeta } from '../seo';
 
 export function getPageTitle(pathname: string): string {
   const path = normalizePath(pathname);
@@ -56,8 +96,6 @@ export function getPageTitle(pathname: string): string {
       return PAGE_TITLES.about;
     case '/contact':
       return PAGE_TITLES.contact;
-    case '/products':
-      return PAGE_TITLES.products;
     case '/insights':
       return PAGE_TITLES.insights;
     default:
@@ -67,6 +105,7 @@ export function getPageTitle(pathname: string): string {
         const article = getArticle(slug);
         if (article) return `${article.title} | The Bayes Group`;
       }
-      return PAGE_TITLES.notFound;
+      // Pages added from Phase 3 on are listed only in seo.ts PAGES.
+      return getPageMeta(path).title;
   }
 }

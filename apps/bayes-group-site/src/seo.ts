@@ -11,13 +11,21 @@ import { getArticle } from './content/insights';
 
 export const PAGES: PageMeta[] = [
   { path: '/', title: 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group', description: 'AI consulting, custom development and AI operations in Milwaukee and across the US: we build AI systems and help you track, govern and cut AI spend.' },
-  { path: '/services', title: 'AI Consulting Services | The Bayes Group', description: 'AI enablement, team training, custom AI development and AI operations that deliver measurable results for your business.' },
+  { path: '/solutions', title: 'AI Solutions by Business Problem | The Bayes Group', description: 'Start from the business problem, from AI spend you cannot see to a prototype that will not reach production, and find the service and the engagement that solve it.' },
+  { path: '/industries', title: 'AI for Manufacturing, Financial and Professional Services | The Bayes Group', description: 'Where AI helps in manufacturing, financial services, professional services, retail and distribution, and small and medium-sized businesses.' },
+  { path: '/services', title: 'AI Consulting Services | The Bayes Group', description: 'Fractional AI leadership, AI FinOps and governance, agentic AI engineering and Posterra implementation, plus AI training for your teams.' },
+  { path: '/services/fractional-ai-leadership', title: 'Fractional Chief AI Officer and AI Strategy | The Bayes Group', description: 'Senior AI leadership without a full-time hire: opportunity assessment, use-case prioritization, roadmap, operating model, vendor evaluation and delivery oversight.' },
+  { path: '/services/ai-finops-governance', title: 'AI FinOps and AI Governance Services | The Bayes Group', description: 'See, control and cut AI spend: inventory, chargeback, model routing, data-protection policies and compliance evidence, once or every month.' },
+  { path: '/services/agentic-ai-engineering', title: 'Agentic AI Engineering and Automation | The Bayes Group', description: 'Working AI agents, workflow automation, document processing and copilots, integrated with your systems, evaluated and ready to run.' },
+  { path: '/services/posterra-implementation', title: 'Posterra Implementation and Support | The Bayes Group', description: 'Posterra deployed on your Kubernetes, connected to your identity provider, models and business systems, with dashboards, policies and training.' },
   { path: '/systems', title: 'Agentic AI Systems Engineering | The Bayes Group', description: 'Agentic and multi-system AI, designed to be observable from day one and built to be sustained by your team.' },
   { path: '/training', title: 'AI Training for Executives and Teams | The Bayes Group', description: 'Practical AI courses for executives, managers and technical teams, taught by a working data scientist.' },
-  { path: '/engagements', title: 'AI Consulting Engagements for SMBs and Enterprise | The Bayes Group', description: 'Right-sized AI engagements for small and medium-sized businesses, and a premium tier for enterprise.' },
+  { path: '/engagements', title: 'AI Consulting Engagements for SMBs and Enterprise | The Bayes Group', description: 'Ways to work with The Bayes Group: workshops and assessments to start, accelerators to build, and monthly leadership and operations to run.' },
   { path: '/about', title: 'About The Bayes Group | Milwaukee AI Consultancy', description: 'Meet the founder of The Bayes Group, an AI consultancy based in Milwaukee, Wisconsin, and the values that guide our work.' },
   { path: '/contact', title: 'Contact The Bayes Group | Book an AI Consultation', description: 'Book a consultation with The Bayes Group in Milwaukee, Wisconsin, or remotely, and get a reply within one business day.' },
-  { path: '/products', title: 'Posterra: Open-Source AI Control Plane | The Bayes Group', description: 'Posterra by The Bayes Group: the open-source control plane for all AI use. Build AI agents without code, and see, price and govern every AI call, in one Helm chart.' },
+  { path: '/posterra', title: 'Posterra: Open-Source AI Control Plane | The Bayes Group', description: 'Posterra is one open-source control plane for your AI ecosystem: build agents, connect local and cloud models, and observe, govern and optimize AI in one Helm chart.' },
+  { path: '/posterra/capabilities', title: 'Posterra Capabilities: Build, Connect, Observe, Govern, Optimize | The Bayes Group', description: 'Every Posterra capability that ships today, from the agent builder and AI gateway to policies, the AI ledger and compliance evidence, with its documentation and roadmap.' },
+  { path: '/posterra/architecture', title: 'Posterra Architecture, Deployment and Integrations | The Bayes Group', description: 'How Posterra sits between your people, models and systems, what it needs to see each part, where it runs, and what it connects to.' },
   { path: '/insights', title: 'AI Insights for Business Leaders | The Bayes Group', description: 'Practical, evidence-driven articles on putting AI to work: measuring ROI, controlling AI spend and writing an AI policy your team will follow.' },
 ];
 export const NOT_FOUND_PAGE: PageMeta = {
@@ -72,12 +80,13 @@ export function buildJsonLd(pathname: string): string {
       image: `${SITE_URL}/images/founder-john-platais.jpg`,
       url: `${SITE_URL}/about`,
     });
-  } else if (meta.path === '/products') {
+  } else if (meta.path === '/posterra') {
     graph.push({
       '@type': 'SoftwareApplication',
       name: 'Posterra',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Kubernetes',
+      softwareVersion: '0.6.0',
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       url: 'https://github.com/capacityspclst/posterra',
       description: meta.description,

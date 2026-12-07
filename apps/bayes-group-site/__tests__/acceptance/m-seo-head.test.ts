@@ -22,7 +22,7 @@ const HOME_D =
 
 const ARTS: any[] = ARTICLES as any[];
 const ARTICLE_PATHS = ARTS.map((a) => `/insights/${a.slug}`);
-const NORMAL = ['/', '/services', '/products', '/systems', '/training', '/engagements', '/about', '/contact', '/insights'];
+const NORMAL = ['/', '/services', '/posterra', '/systems', '/training', '/engagements', '/about', '/contact', '/insights'];
 const ALL = [...NORMAL, ...ARTICLE_PATHS];
 const WITH_404 = [...ALL, '/404'];
 
@@ -139,7 +139,7 @@ describe('social and icon head tags', () => {
     expect(ico).toHaveLength(1);
     const apple = links(doc, 'apple-touch-icon').filter((l) => l.getAttribute('href') === '/apple-touch-icon.png');
     expect(apple).toHaveLength(1);
-    expect(one(doc, 'theme-color', url)).toBe('#0B1F3A');
+    expect(one(doc, 'theme-color', url)).toBe('#10182F');
   });
 
   test.each(ARTICLE_PATHS)('%s has og:type article', (url) => {
@@ -227,17 +227,18 @@ describe('JSON-LD structured data', () => {
     expect(g2.find((n) => n['@type'] === 'Person')).toEqual(PERSON);
   });
 
-  test('/products adds Posterra', () => {
-    const g2 = graph('/products');
+  test('/posterra adds Posterra', () => {
+    const g2 = graph('/posterra');
     expect(g2).toHaveLength(3);
     expect(g2.find((n) => n['@type'] === 'SoftwareApplication')).toEqual({
       '@type': 'SoftwareApplication',
       name: 'Posterra',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Kubernetes',
+      softwareVersion: '0.6.0',
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       url: 'https://github.com/capacityspclst/posterra',
-      description: (getPageMeta('/products') as any).description,
+      description: (getPageMeta('/posterra') as any).description,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@id': 'https://thebayesgroup.com/#organization' },
     });

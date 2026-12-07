@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { buildPageHtml, buildSitemapXml, ARTICLES } from '../dist-server/entry-server.js';
+import { buildPageHtml, buildSitemapXml, ARTICLES, PAGES } from '../dist-server/entry-server.js';
 
 const DIST = path.resolve('dist');
 const template = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
@@ -13,7 +13,7 @@ function writePage(route, url) {
 }
 
 writePage('', '/');
-for (const p of ['/services', '/training', '/about', '/contact', '/systems', '/engagements', '/products', '/insights']) {
+for (const p of PAGES.map((x) => x.path).filter((x) => x !== '/')) {
   writePage(p.slice(1), p);
 }
 for (const a of ARTICLES) {

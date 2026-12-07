@@ -14,21 +14,29 @@ describe('site constants', () => {
   test('brand strings', () => {
     expect(SITE_NAME).toBe('The Bayes Group');
     expect(TAGLINE).toBe('Evidence-driven AI, built for your business.');
-    expect(FOOTER_LINE).toBe('AI enablement, training, custom development and AI operations.');
+    expect(FOOTER_LINE).toBe('Fractional AI leadership, AI FinOps and governance, agentic AI engineering and training.');
     expect(COPYRIGHT).toBe('\u00a9 2026 The Bayes Group');
     expect(CONTACT_EMAIL).toBe('info@thebayesgroup.com');
   });
 
   test('nav links in order', () => {
     expect(NAV_LINKS.map((l) => ({ label: l.label, to: l.to }))).toEqual([
+      { label: 'Solutions', to: '/solutions' },
+      { label: 'Industries', to: '/industries' },
       { label: 'Services', to: '/services' },
-      { label: 'Products', to: '/products' },
-      { label: 'Systems', to: '/systems' },
-      { label: 'Training', to: '/training' },
+      { label: 'Fractional AI Leadership', to: '/services/fractional-ai-leadership' },
+      { label: 'AI FinOps & Governance', to: '/services/ai-finops-governance' },
+      { label: 'Agentic AI Engineering', to: '/services/agentic-ai-engineering' },
+      { label: 'Posterra Implementation', to: '/services/posterra-implementation' },
       { label: 'Engagements', to: '/engagements' },
+      { label: 'How we build', to: '/systems' },
+      { label: 'Posterra', to: '/posterra' },
+      { label: 'Capabilities', to: '/posterra/capabilities' },
+      { label: 'Architecture and deployment', to: '/posterra/architecture' },
+      { label: 'Implementation and support', to: '/services/posterra-implementation' },
+      { label: 'Training', to: '/training' },
       { label: 'Insights', to: '/insights' },
       { label: 'About', to: '/about' },
-      { label: 'Contact', to: '/contact' },
     ]);
   });
 
@@ -69,8 +77,8 @@ describe('page titles', () => {
     ['/services/', SERVICES],
     ['/services#training', SERVICES],
     ['/services#ai-operations', SERVICES],
-    ['/products', PRODUCTS],
-    ['/products#posterra', PRODUCTS],
+    ['/posterra', PRODUCTS],
+    ['/posterra#posterra', PRODUCTS],
     ['/systems', SYSTEMS],
     ['/systems#agentic', SYSTEMS],
     ['/training?x=1', TRAINING],
@@ -81,7 +89,7 @@ describe('page titles', () => {
     ['/insights', INSIGHTS],
     ['/does-not-exist', NOT_FOUND],
     ['/services/extra', NOT_FOUND],
-    ['/products/extra', NOT_FOUND],
+    ['/posterra/extra', NOT_FOUND],
   ])('getPageTitle(%s) -> %s', (pathname, expected) => {
     expect(getPageTitle(pathname)).toBe(expected);
   });

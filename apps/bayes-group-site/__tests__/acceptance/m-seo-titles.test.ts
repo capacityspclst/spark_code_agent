@@ -37,7 +37,7 @@ const CONTACT_D =
 const INSIGHTS_D =
   'Practical, evidence-driven articles on putting AI to work: measuring ROI, controlling AI spend and writing an AI policy your team will follow.';
 const PRODUCTS_D =
-  'Posterra by The Bayes Group: the open-source control plane for all AI use. Build AI agents without code, and see, price and govern every AI call, in one Helm chart.';
+  'Posterra is one open-source control plane for your AI ecosystem: build agents, connect local and cloud models, and observe, govern and optimize AI in one Helm chart.';
 const TRAINING_D =
   'Practical AI courses for executives, managers and technical teams, taught by a working data scientist.';
 
@@ -49,7 +49,7 @@ const TITLES: Array<[string, string]> = [
   ['/engagements', 'AI Consulting Engagements for SMBs and Enterprise | The Bayes Group'],
   ['/about', 'About The Bayes Group | Milwaukee AI Consultancy'],
   ['/contact', 'Contact The Bayes Group | Book an AI Consultation'],
-  ['/products', 'Posterra: Open-Source AI Control Plane | The Bayes Group'],
+  ['/posterra', 'Posterra: Open-Source AI Control Plane | The Bayes Group'],
   ['/insights', 'AI Insights for Business Leaders | The Bayes Group'],
 ];
 
@@ -106,7 +106,7 @@ describe('new page descriptions', () => {
     ['/about', ABOUT_D],
     ['/contact', CONTACT_D],
     ['/insights', INSIGHTS_D],
-    ['/products', PRODUCTS_D],
+    ['/posterra', PRODUCTS_D],
     ['/training', TRAINING_D],
   ])('getPageMeta(%s).description', (p, d) => {
     expect((getPageMeta(p) as any).description).toBe(d);
@@ -121,16 +121,24 @@ describe('new page descriptions', () => {
 });
 
 describe('NAV_LINKS', () => {
-  test('Insights after Engagements', () => {
+  test('flat list: sections, then their pages', () => {
     expect(NAV_LINKS.map((l: any) => ({ label: l.label, to: l.to }))).toEqual([
+      { label: 'Solutions', to: '/solutions' },
+      { label: 'Industries', to: '/industries' },
       { label: 'Services', to: '/services' },
-      { label: 'Products', to: '/products' },
-      { label: 'Systems', to: '/systems' },
-      { label: 'Training', to: '/training' },
+      { label: 'Fractional AI Leadership', to: '/services/fractional-ai-leadership' },
+      { label: 'AI FinOps & Governance', to: '/services/ai-finops-governance' },
+      { label: 'Agentic AI Engineering', to: '/services/agentic-ai-engineering' },
+      { label: 'Posterra Implementation', to: '/services/posterra-implementation' },
       { label: 'Engagements', to: '/engagements' },
+      { label: 'How we build', to: '/systems' },
+      { label: 'Posterra', to: '/posterra' },
+      { label: 'Capabilities', to: '/posterra/capabilities' },
+      { label: 'Architecture and deployment', to: '/posterra/architecture' },
+      { label: 'Implementation and support', to: '/services/posterra-implementation' },
+      { label: 'Training', to: '/training' },
       { label: 'Insights', to: '/insights' },
       { label: 'About', to: '/about' },
-      { label: 'Contact', to: '/contact' },
     ]);
   });
 });

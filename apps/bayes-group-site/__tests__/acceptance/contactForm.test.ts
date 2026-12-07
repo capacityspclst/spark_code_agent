@@ -30,7 +30,7 @@ describe('contact form constants', () => {
       topic: '',
       message: '',
     });
-    expect([...HELP_OPTIONS]).toEqual(['AI Enablement', 'Training', 'Custom Development', 'AI Operations', 'Not sure yet']);
+    expect([...HELP_OPTIONS]).toEqual(['Fractional AI Leadership', 'AI FinOps & Governance', 'Agentic AI Engineering', 'Posterra Implementation', 'Training', 'Not sure yet']);
     expect([...(COMPANY_SIZE_OPTIONS as any)]).toEqual([
       '1-49 employees',
       '50-249 employees',

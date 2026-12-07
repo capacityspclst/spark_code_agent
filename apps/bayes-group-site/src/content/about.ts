@@ -1,5 +1,5 @@
 export const MISSION = 'Our mission is to empower organizations with evidence-driven AI solutions that deliver real business value.';
-export const WHY_BAYES = 'We apply Bayesian reasoning, belief updating, and continuously updating our models as new evidence arrives, to guide every engagement.';
+export const WHY_BAYES = 'The name comes from Bayesian reasoning: say what you believe before the evidence arrives, test it, and update the plan as the evidence comes in. We run every engagement that way.';
 export const FOUNDERS = [
   {
     name: 'John Platais',
@@ -13,7 +13,7 @@ export const FOUNDERS = [
     ],
     bio: [
       'John is an enterprise AI and data platform leader. He spent twelve years in financial technology leading machine-learning work and building a data science team, and today leads enterprise AI and data platforms in manufacturing. He is a listed inventor on 35 US patents.',
-      "His master's research applied gradient boosting and graph neural networks to enterprise configuration management databases. He founded The Bayes Group to bring the same rigor to businesses of every size, and he leads every engagement personally.",
+      "His master's research applied gradient boosting and graph neural networks to enterprise configuration management databases. He founded The Bayes Group to bring the same rigor to businesses of every size, and he sets the standard every engagement is held to.",
     ],
     image: {
       src: '/images/founder-john-platais.jpg',

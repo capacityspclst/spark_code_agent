@@ -24,9 +24,9 @@ const NOT_FOUND_TITLE = 'Page not found | The Bayes Group';
 const norm = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').trim();
 
 const PAGES: Array<[string, string]> = [
-  ['/', 'Evidence-driven AI, built for your business.'],
+  ['/', 'AI that works. Evidence that proves it.'],
   ['/services', 'Services'],
-  ['/products', 'Products'],
+  ['/posterra', 'One control plane for your AI ecosystem.'],
   ['/systems', 'Systems engineering'],
   ['/training', 'Training'],
   ['/engagements', 'Engagements'],
@@ -40,7 +40,7 @@ describe('getPageTitle', () => {
     ['/services#training', '/services'],
     ['/systems/', '/systems'],
     ['/training?x=1', '/training'],
-    ['/products#posterra', '/products'],
+    ['/posterra#posterra', '/posterra'],
     ['/engagements#enterprise', '/engagements'],
     ['/about/', '/about'],
   ])('pinned: getPageTitle ignores trailing slash, query and hash (%s same as %s)', (input, base) => {
@@ -48,7 +48,7 @@ describe('getPageTitle', () => {
     expect(getPageTitle(input)).not.toBe(NOT_FOUND_TITLE);
   });
 
-  test.each(['/does-not-exist', '/services/extra', '/products/extra', '/about/team', '/404', '/SERVICES'])(
+  test.each(['/does-not-exist', '/services/extra', '/posterra/extra', '/about/team', '/404', '/SERVICES'])(
     'pinned: getPageTitle returns the not-found title for %s',
     (p) => {
       expect(getPageTitle(p)).toBe(NOT_FOUND_TITLE);

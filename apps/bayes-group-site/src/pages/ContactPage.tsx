@@ -19,7 +19,6 @@ import { openMailto } from '../lib/openMailto';
 type FieldKey = keyof typeof ERROR_MESSAGES;
 type Errors = Partial<Record<FieldKey, string>>;
 
-import Photo from '../components/Photo';
 
 import { LOCATION_LINE } from '../content/site';
 
@@ -138,7 +137,6 @@ export default function ContactPage() {
           </form>
         </div>
         <aside className="contact-aside">
-          <Photo name="contact-meeting" alt="Two colleagues in a consultation meeting at a table" sizes="(min-width: 1024px) 40vw, 100vw" />
           <p className="eyebrow">Next steps</p>
           <h2>What happens next</h2>
           <ol className="next-steps">

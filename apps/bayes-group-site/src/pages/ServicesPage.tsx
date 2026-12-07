@@ -1,112 +1,126 @@
 import * as React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
-import { SERVICE_SECTIONS } from '../content/services';
-import { ClockIcon, IconTile, ArrowIcon } from '../components/Icons';
-import type { IconName } from '../components/Icons';
-import Photo from '../components/Photo';
+import { SERVICE_LINES, SUPPORTING, TRAINING_LINE, SERVICES_INTRO } from '../content/portfolio';
+import { OFFERINGS, STAGES } from '../content/engagements';
+import { ArrowIcon, CheckIcon, IconTile } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
-
-export const ITEM_ICONS: Record<string, IconName[]> = {
-  enablement: ['gauge', 'target', 'compass', 'scale'],
-  training: ['users', 'book', 'code', 'doc'],
-  'custom-development': ['database', 'agent', 'chart', 'layers', 'network', 'flow'],
-  'ai-operations': ['eye', 'chart', 'shield', 'gauge', 'doc', 'refresh'],
-};
-
-export const SECTION_EYEBROWS: Record<string, string> = {
-  enablement: 'Strategy and roadmap',
-  training: 'Capability building',
-  'custom-development': 'Engineering and delivery',
-  'ai-operations': 'Run and govern',
-};
-
-const PHOTO_ALTS: Record<string, string> = {
-  enablement: 'Colleagues in a strategy session around a table with documents and laptops',
-  training: 'A facilitator leading a team workshop at a whiteboard',
-  'custom-development': 'Two monitors showing code and a network diagram on a developer desk',
-};
+import ContactBand from '../components/ContactBand';
 
 export default function ServicesPage() {
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
   useDocumentTitle(pathname);
-
-  const firstRenderRef = React.useRef(true);
-  React.useEffect(() => {
-    if (firstRenderRef.current) {
-      // skip on initial load
-      firstRenderRef.current = false;
-      return;
-    }
-    if (!hash) return;
-    const el = document.getElementById(hash.slice(1));
-    if (el && typeof el.scrollIntoView === 'function') el.scrollIntoView();
-  }, [hash]);
 
   return (
     <div className="services-page">
-      <section className="page-hero hero band-navy">
+      <section className="page-hero hero band-navy" aria-labelledby="services-title">
         <DataGridMotif className="band-motif" />
         <div className="container band-content">
           <p className="eyebrow">What we do</p>
-          <h1>Services</h1>
-          <p className="services-intro lead">Four ways we help, from first strategy and custom systems to running all the AI you already use.</p>
+          <h1 id="services-title">Services</h1>
+          <p className="services-intro lead">{SERVICES_INTRO}</p>
         </div>
       </section>
-      {SERVICE_SECTIONS.map((section, idx) => (
-        <section
-          key={section.id}
-          id={section.id}
-          className={`section service-section${idx % 2 === 1 ? ' section-surface' : ''}`}
-        >
-          <div className="container">
-            <div className="service-layout">
-              {section.id === 'ai-operations' ? (
-                <img
-                  src="/images/posterra-ai-ledger-2026-12.png"
-                  width="1300"
-                  height="813"
-                  loading="lazy"
-                  alt="An AI spend report with every AI cost charged to a team"
-                  className="service-screenshot"
-                />
-              ) : (
-                <Photo
-                  name={section.photo || section.id}
-                  alt={PHOTO_ALTS[section.id]}
-                  sizes="(min-width: 1024px) 40vw, 100vw"
-                  className="service-photo"
-                />
-              )}
-              <div className="service-head">
-                <p className="eyebrow">{SECTION_EYEBROWS[section.id] ?? 'Services'}</p>
-                <h2>{section.title}</h2>
-                {section.intro && <p>{section.intro}</p>}
-                <p className="engagement">
-                  <ClockIcon />
-                  <span>Typical engagement: {section.typicalEngagement}</span>
-                </p>
-              </div>
-            </div>
-            <div className="service-items">
-              {section.items.map((item, i) => (
-                <div key={item.name} className="card service-item">
-                  <IconTile name={ITEM_ICONS[section.id][i % ITEM_ICONS[section.id].length]} />
-                  <div>
-                    <h3>{item.name}</h3>
-                    <p>{item.description}</p>
-                    {item.link && (
-                      <Link to={item.link.to} className="text-link">
-                        {item.link.label} <ArrowIcon />
-                      </Link>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+
+      <section className="section" aria-labelledby="lines-title">
+        <div className="container">
+          <h2 id="lines-title" className="visually-hidden">Service lines</h2>
+          <ul className="line-grid">
+            {SERVICE_LINES.map((s) => (
+              <li key={s.slug} id={s.slug} className="line-card">
+                {s.aliases.map((a) => (
+                  <span key={a} id={a} className="anchor-alias" aria-hidden="true" />
+                ))}
+                <IconTile name={s.icon} />
+                <p className="eyebrow">{s.eyebrow}</p>
+                <h3>
+                  <Link to={`/services/${s.slug}`} className="line-card__link">{s.title}</Link>
+                </h3>
+                <p className="line-card__short">{s.short}</p>
+                <ul className="check-list line-card__list">
+                  {s.deliverables.slice(0, 3).map((d) => (
+                    <li key={d}>
+                      <CheckIcon size={18} /> <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+                <span className="line-card__more" aria-hidden="true">
+                  Explore {s.title} <ArrowIcon />
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <section className="section section-alt" aria-labelledby="supporting-title">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Capabilities</p>
+            <h2 id="supporting-title">{SUPPORTING.overviewHeading}</h2>
+            <p className="section-head__intro">
+              Delivered inside the service lines above, wherever the work needs them.
+            </p>
           </div>
-        </section>
-      ))}
+          <ul className="capability-list">
+            {SUPPORTING.items.map((c) => (
+              <li key={c.name} className="capability">
+                <IconTile name={c.icon} />
+                <div>
+                  <h3>{c.name}</h3>
+                  <p>{c.text}</p>
+                </div>
+              </li>
+            ))}
+            <li key={TRAINING_LINE.id} id={TRAINING_LINE.id} className="capability">
+              <IconTile name={TRAINING_LINE.icon} />
+              <div>
+                <h3>{TRAINING_LINE.title}</h3>
+                <p>{TRAINING_LINE.text}</p>
+                <Link to={TRAINING_LINE.link.to} className="text-link">
+                  {TRAINING_LINE.link.label} <ArrowIcon />
+                </Link>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="engage-title">
+        <div className="container">
+          <div className="section-head section-head--split">
+            <div>
+              <p className="eyebrow">Engagements</p>
+              <h2 id="engage-title">Start small, build, then run</h2>
+            </div>
+            <Link to="/engagements" className="text-link">
+              All engagements <ArrowIcon />
+            </Link>
+          </div>
+          <ol className="stage-strip">
+            {STAGES.map((st) => (
+              <li key={st.id} className="stage-strip__col">
+                <h3>{st.title}</h3>
+                <p>{st.text}</p>
+                <ul>
+                  {OFFERINGS.filter((o) => o.stage === st.id).map((o) => (
+                    <li key={o.id}>
+                      <Link to={`/engagements#${o.id}`}>{o.name}</Link>
+                      <span className="stage-strip__duration">{o.duration}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <ContactBand
+        heading="Not sure which service fits?"
+        text="Tell us the problem. We will tell you where we would start, and whether we are the right people to help."
+        secondary={{ label: 'Start from your problem', to: '/solutions' }}
+      />
     </div>
   );
 }

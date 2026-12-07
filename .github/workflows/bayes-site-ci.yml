@@ -1,0 +1,69 @@
+# The Bayes Group website: checks every pull request to main must pass.
+# Make "bayes-site-ci / checks" a required status check in branch protection,
+# so a change cannot reach main (and the Cloudflare deploy) without it.
+name: bayes-site-ci
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'apps/bayes-group-site/**'
+      - '.github/workflows/bayes-site-ci.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bayes-site-ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: apps/bayes-group-site
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      # Actions are pinned to commit SHAs; the tag is in the comment.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # Full history: some acceptance tests compare content with earlier versions in git.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: apps/bayes-group-site/.node-version
+          cache: npm
+          cache-dependency-path: apps/bayes-group-site/package-lock.json
+
+      - name: Secret scan (gitleaks 8.30.1, checksum-verified)
+        env:
+          GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/gitleaks.tgz" \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/gitleaks.tgz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tgz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" dir --no-banner --redact .
+
+      - name: Install
+        run: npm ci --no-audit --no-fund
+
+      - name: Type check
+        run: npx tsc --noEmit -p .
+
+      - name: Tests
+        # The build tests run full builds in parallel; allow slower UI tests on a 4-core runner.
+        run: npx jest --ci --testTimeout=20000
+
+      - name: Build
+        run: npm run build
+
+      # Report only: known react-router advisories (BG-04) are fixed in Phase 7.
+      # Make this blocking (remove continue-on-error) once they are.
+      - name: Dependency audit (runtime, report only)
+        continue-on-error: true
+        run: npm audit --omit=dev

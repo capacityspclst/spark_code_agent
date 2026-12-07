@@ -6,6 +6,7 @@ import { getPageMeta, NOT_FOUND_PAGE, buildJsonLd, buildSitemapXml } from './seo
 import { ARTICLES } from './content/insights';
 
 export { buildSitemapXml, ARTICLES };
+export { PAGES } from './seo';
 
 export function render(url: string): string {
   return renderToString(
@@ -47,7 +48,7 @@ export function buildPageHtml(template: string, url: string): string {
     `<meta name="twitter:title" content="${escapeAttr(meta.title)}">`,
     `<meta name="twitter:description" content="${escapeAttr(meta.description)}">`,
     `<meta name="twitter:image" content="${OG_IMAGE}">`,
-    `<meta name="theme-color" content="#0B1F3A">`,
+    `<meta name="theme-color" content="#10182F">`,
     `<link rel="icon" href="/favicon.ico" sizes="48x48">`,
     `<link rel="apple-touch-icon" href="/apple-touch-icon.png">`,
   ];

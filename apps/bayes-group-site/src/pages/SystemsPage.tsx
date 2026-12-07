@@ -34,8 +34,8 @@ function SectionIllustration({ id }: { id: string }) {
     strokeLinecap: 'round' as const,
     strokeLinejoin: 'round' as const,
   };
-  const teal = '#1F8A8A';
-  const navy = '#0B1F3A';
+  const teal = '#2A3A8C';
+  const navy = '#10182F';
   if (id === 'agentic') {
     return (
       <svg {...common}>

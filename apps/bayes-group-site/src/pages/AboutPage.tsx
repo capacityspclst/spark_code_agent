@@ -2,7 +2,6 @@ import * as React from 'react';
 import { useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { MISSION, WHY_BAYES, FOUNDERS, VALUES } from '../content/about';
-import Photo from '../components/Photo';
 import { IconTile } from '../components/Icons';
 import type { IconName } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
@@ -23,12 +22,13 @@ export default function AboutPage() {
         </div>
       </section>
       <section className="section mission">
-        <div className="container split">
-          <Photo name="about-office" alt="Bright, modern office interior with desks and large windows" sizes="(min-width: 1024px) 40vw, 100vw" className="split-photo" />
-          <div className="split-text">
+        <div className="container mission__grid">
+          <div className="mission__statement">
             <p className="eyebrow">Mission</p>
             <h2>Our mission</h2>
             <p className="lead">{MISSION}</p>
+          </div>
+          <div className="mission__why">
             <h3>Why Bayes</h3>
             <p>{WHY_BAYES}</p>
           </div>
@@ -59,16 +59,18 @@ export default function AboutPage() {
                     <li key={i}>{c}</li>
                   ))}
                 </ul>
-                {Array.isArray(f.bio) ? f.bio.map((p, i) => (<p key={i}>{p}</p>)) : <p>{f.bio}</p>}
-                {f.project && (
-                  <p className="founder-project">
-                    {f.project.text}{' '}
-                    <a href={f.project.link.href} target="_blank" rel="noopener noreferrer">
-                      {f.project.link.label}
-                      <span className="visually-hidden"> (opens in a new tab)</span>
-                    </a>
-                  </p>
-                )}
+                <div className="founder-card__bio">
+                  {Array.isArray(f.bio) ? f.bio.map((p, i) => (<p key={i}>{p}</p>)) : <p>{f.bio}</p>}
+                  {f.project && (
+                    <p className="founder-project">
+                      {f.project.text}{' '}
+                      <a href={f.project.link.href} target="_blank" rel="noopener noreferrer">
+                        {f.project.link.label}
+                        <span className="visually-hidden"> (opens in a new tab)</span>
+                      </a>
+                    </p>
+                  )}
+                </div>
               </div>
             ))}
           </div>
