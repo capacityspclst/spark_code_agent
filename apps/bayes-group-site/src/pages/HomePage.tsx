@@ -331,8 +331,8 @@ export default function HomePage() {
           </picture>
           <div>
             <p className="eyebrow">{FOUNDER.eyebrow}</p>
-            <h2 id="founder-title">{FOUNDER.name}</h2>
-            <p className="founder-feature__role">{FOUNDER.role}, The Bayes Group</p>
+            <h2 id="founder-title">{FOUNDER.heading}</h2>
+            <p className="founder-feature__role">{FOUNDER.name}, {FOUNDER.role}, The Bayes Group</p>
             {FOUNDER.text.map((t) => <p key={t}>{t}</p>)}
             <Link to={FOUNDER.link.to} className="text-link">{FOUNDER.link.label} <ArrowIcon /></Link>
           </div>

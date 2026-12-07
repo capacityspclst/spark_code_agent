@@ -168,8 +168,8 @@ describe('About eyebrow', () => {
   test('the eyebrow above Founder reads Leadership', () => {
     renderAt('/about');
     const main = screen.getByRole('main');
-    const h2 = Array.from(main.querySelectorAll('h2')).find((h) => norm(h.textContent) === 'Founder');
-    if (!h2) throw new Error('No h2 "Founder" on /about');
+    const h2 = Array.from(main.querySelectorAll('h2')).find((h) => norm(h.textContent) === 'Our leadership');
+    if (!h2) throw new Error('No h2 "Our leadership" on /about');
     const lead = Array.from(main.querySelectorAll('*')).filter(
       (e) => e.children.length === 0 && norm(e.textContent).toLowerCase() === 'leadership',
     );

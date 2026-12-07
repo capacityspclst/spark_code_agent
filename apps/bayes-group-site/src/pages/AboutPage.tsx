@@ -1,12 +1,13 @@
 import * as React from 'react';
 import { useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
-import { MISSION, WHY_BAYES, FOUNDERS, VALUES } from '../content/about';
+import { INTRO, MISSION, WHY_BAYES, TEAM, FOUNDERS, VALUES } from '../content/about';
 import { IconTile } from '../components/Icons';
 import type { IconName } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
 
 const VALUE_ICONS: IconName[] = ['chart', 'handshake', 'compass', 'shield'];
+const TEAM_ICONS: IconName[] = ['target', 'users', 'doc', 'layers'];
 
 export default function AboutPage() {
   const { pathname } = useLocation();
@@ -19,6 +20,7 @@ export default function AboutPage() {
         <div className="container band-content">
           <p className="eyebrow">Who we are</p>
           <h1>About</h1>
+          <p className="lead">{INTRO}</p>
         </div>
       </section>
       <section className="section mission">
@@ -34,10 +36,26 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="section section-surface">
+      <section className="section section-surface" id="team" aria-labelledby="team-title">
+        <div className="container">
+          <p className="eyebrow">{TEAM.eyebrow}</p>
+          <h2 id="team-title">{TEAM.heading}</h2>
+          <p className="lead">{TEAM.lead}</p>
+          <div className="about-grid values">
+            {TEAM.points.map((p, i) => (
+              <div key={p.title} className="card value-card">
+                <IconTile name={TEAM_ICONS[i % TEAM_ICONS.length]} />
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+      <section className="section" id="leadership" aria-labelledby="leadership-title">
         <div className="container">
           <p className="eyebrow">Leadership</p>
-          <h2>Founder</h2>
+          <h2 id="leadership-title">Our leadership</h2>
           <div className="about-grid founders">
             {FOUNDERS.map((f, idx) => (
               <div key={idx} className="card founder-card">
@@ -76,7 +94,7 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
-      <section className="section">
+      <section className="section section-surface">
         <div className="container">
           <p className="eyebrow">What guides us</p>
           <h2>Our values</h2>

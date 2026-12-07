@@ -84,7 +84,7 @@ describe('Home structure', () => {
       PAST_WORK.heading,
       METHOD.heading,
       COLLABORATION.heading,
-      FOUNDER.name,
+      FOUNDER.heading,
       'Latest insights',
       CLOSING.heading,
     ]);
@@ -138,13 +138,13 @@ describe('A. Hero', () => {
 });
 
 describe('B. Credibility', () => {
-  test('founder credentials, attributed to the founder', () => {
+  test('delivery model, with a link to how we staff engagements', () => {
     const main = home();
     const s = sectionOf(h2(main, CREDIBILITY.heading));
     const items = Array.from(s.querySelectorAll('li')).map((li) => norm(li.textContent));
     expect(items).toEqual(CREDIBILITY.items.map((i) => `${i.figure} ${i.label}`));
-    expect(norm(s.textContent)).toContain('These are the credentials of our founder, John Platais.');
-    expect(s.querySelector('a[href="/about"]')).not.toBeNull();
+    expect(norm(s.textContent)).toContain('Independent specialists work as our subcontractors, to our standards and under our direction.');
+    expect(s.querySelector('a[href="/about#team"]')).not.toBeNull();
   });
 
   test('no client logos, testimonials or company-wide statistics', () => {
@@ -298,7 +298,7 @@ describe('H-K. Collaboration, founder, insights and closing', () => {
 
   test('founder: photo with srcset, role and a link to About', () => {
     const main = home();
-    const s = sectionOf(h2(main, FOUNDER.name));
+    const s = sectionOf(h2(main, FOUNDER.heading));
     const img = s.querySelector('img')!;
     expect(img.getAttribute('alt')).toBe('John Platais');
     const srcset = s.querySelector('source')?.getAttribute('srcset') || img.getAttribute('srcset') || '';

@@ -71,7 +71,7 @@ describe('prerendered AI FinOps & Governance texts', () => {
     const root = d.getElementById('root')!;
     const text = norm(root.textContent);
     expect(text).toContain(VALUE_PROP);
-    expect(text).toContain('Four ways we help');
+    expect(text).toContain('How we help');
     expect(text).toContain('AI FinOps & Governance');
     expect(text).toContain('Have us run it for you');
     const learn = Array.from(root.querySelectorAll('a')).filter((a) => a.getAttribute('href') === '/services/ai-finops-governance');

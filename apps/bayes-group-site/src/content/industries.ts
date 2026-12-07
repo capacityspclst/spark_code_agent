@@ -33,7 +33,7 @@ export const INDUSTRIES: Industry[] = [
       'Industrial data analytics',
     ],
     services: ['agentic-ai-engineering', 'fractional-ai-leadership'],
-    experience: 'Our founder has led enterprise AI and data platform work in manufacturing.',
+    experience: 'Our leadership brings experience leading enterprise AI and data platform work in manufacturing.',
     pastWork: 'Connected maintenance forecasting',
   },
   {
@@ -51,7 +51,7 @@ export const INDUSTRIES: Industry[] = [
       'Technology operations intelligence',
     ],
     services: ['ai-finops-governance', 'agentic-ai-engineering'],
-    experience: 'Our founder has led machine-learning work in financial technology.',
+    experience: 'Our leadership brings experience leading machine-learning work in financial technology.',
     note: 'We support compliance workflows; we do not give legal or regulatory advice.',
   },
   {

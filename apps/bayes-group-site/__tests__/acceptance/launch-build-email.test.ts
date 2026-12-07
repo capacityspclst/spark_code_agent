@@ -14,7 +14,7 @@ const HOME_D =
   'AI consulting, custom development and AI operations in Milwaukee and across the US: we build AI systems and help you track, govern and cut AI spend.';
 const TRAINING_D = 'Practical AI courses for executives, managers and technical teams, taught by a working data scientist.';
 const ABOUT_D =
-  'Meet the founder of The Bayes Group, an AI consultancy based in Milwaukee, Wisconsin, and the values that guide our work.';
+  'The Bayes Group is an AI consultancy based in Milwaukee, Wisconsin: senior-led engagements, specialists added as the work needs them, and the values that guide our work.';
 
 const norm = (s: string | null | undefined) => (s || '').replace(/\s+/g, ' ').trim();
 

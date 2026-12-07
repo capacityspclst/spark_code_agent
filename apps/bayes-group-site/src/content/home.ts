@@ -17,17 +17,18 @@ export const HERO = {
   ],
 };
 
-// B. Credibility: the founder's record, attributed to him, not to the company.
+// B. Credibility: how the company delivers (delivery model confirmed by John 2026-12-07:
+// independent specialists, always subcontracted through the LLC). Founder record lives in section I and on About.
 export const CREDIBILITY = {
-  heading: 'Founder-led, with a record behind it',
+  heading: 'A team sized to your organization',
   items: [
-    { figure: '35', label: 'US patents listing our founder as an inventor' },
-    { figure: 'MS', label: 'in Data Science, University of Wisconsin-Oshkosh' },
-    { figure: 'FinTech', label: 'and manufacturing: AI and data leadership' },
-    { figure: 'Posterra', label: 'an open-source AI control plane he built' },
+    { figure: 'Senior-led', label: 'Every engagement has one accountable lead from The Bayes Group' },
+    { figure: 'Specialists', label: 'Data, software, cloud, security and training experts, added as the work needs them' },
+    { figure: '1 contract', label: 'One point of contact, however many people the work needs' },
+    { figure: 'Posterra', label: 'Our own open-source AI control plane, free for anyone to use' },
   ],
-  note: 'These are the credentials of our founder, John Platais.',
-  link: { label: 'His background', to: '/about' },
+  note: 'Independent specialists work as our subcontractors, to our standards and under our direction.',
+  link: { label: 'How we staff engagements', to: '/about#team' },
 };
 
 // C. Business outcomes
@@ -49,7 +50,7 @@ export const OUTCOMES = {
 // D. Core capabilities: the service lines (Phase 3). Ids stay as the bento layout classes.
 export const CAPABILITIES = {
   eyebrow: 'Services',
-  heading: 'Four ways we help',
+  heading: 'How we help',
   items: [
     {
       id: 'ai-operations',
@@ -97,10 +98,10 @@ export const POSTERRA = {
   description:
     'Posterra gives people a safe place to build agents and gives IT one place to see, price and govern AI calls: a locked-down agent builder, one gateway for local and cloud models, and a control plane for policy, cost, inventory and compliance, in a single Helm chart.',
   pillars: [
-    { name: 'Build', text: 'Posterra Studio: a locked-down Langflow agent builder with single sign-in and an approved catalog.' },
-    { name: 'Connect', text: 'One LiteLLM gateway for local models and 12 cloud providers; Connector Hub for Entra ID, ServiceNow, Workday, Salesforce, REST and MCP.' },
-    { name: 'Observe', text: 'OpenTelemetry traces, Grafana and Langfuse, plus an AI estate that finds the AI apps people use.' },
-    { name: 'Govern', text: 'Open Policy Agent rules that block or redact before a model sees the prompt; an agent inventory with owners and a kill switch.' },
+    { name: 'Build', text: 'Posterra Studio: a locked-down agent builder with single sign-on and a catalog of approved parts.' },
+    { name: 'Connect', text: 'One gateway for local models and 12 cloud providers, and governed connections to Entra ID, ServiceNow, Workday, Salesforce and other systems.' },
+    { name: 'Observe', text: 'Traces and dashboards for every agent and model, and an AI estate that finds the AI apps people use.' },
+    { name: 'Govern', text: 'Policies that block or redact data before a model sees the prompt, and an agent inventory with owners and a kill switch.' },
     { name: 'Optimize', text: 'One ledger of AI cost with chargeback, and shadow tests of cheaper or local models on real calls.' },
   ],
   boundary:
@@ -176,17 +177,18 @@ export const COLLABORATION = {
   ai: { title: 'AI brings', items: ['Speed on routine work', 'Search across everything you know', 'Predictions from your data', 'Consistency at volume'] },
 };
 
-// I. Founder perspective
+// I. Who you'll work with: the delivery model first, the founder as the named lead.
 export const FOUNDER = {
-  eyebrow: 'Founder',
+  eyebrow: "Who you'll work with",
+  heading: 'Senior-led, with specialists when the work needs them',
   name: 'John Platais',
   role: 'Founder & Principal',
   text: [
-    'John founded The Bayes Group to bring evidence-driven engineering to organizations of every size.',
-    'He has led machine-learning work in financial technology and enterprise AI and data platforms in manufacturing, is a listed inventor on 35 US patents, and built Posterra. He sets the standard every engagement is held to.',
+    'John Platais founded The Bayes Group and sets the standard every engagement is held to. He has led machine-learning work in financial technology and enterprise AI and data platforms in manufacturing, is a listed inventor on 35 US patents, and built Posterra.',
+    'When a project needs more hands or deeper expertise, we add independent specialists in data engineering, software development, cloud, platform and security, and training and change management. You keep one contract and one accountable lead, whether the work needs one person or a full team.',
   ],
   image: { src: '/images/founder-john-platais.jpg', srcSmall: '/images/founder-john-platais-320.jpg', alt: 'John Platais' },
-  link: { label: 'About John and the company', to: '/about' },
+  link: { label: 'About the company and how we staff engagements', to: '/about' },
 };
 
 // K. Conversion

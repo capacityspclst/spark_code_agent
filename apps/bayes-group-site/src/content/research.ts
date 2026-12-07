@@ -3,7 +3,7 @@
 // report on 2026-12-07; findings are in our own words, figures as published. Changes need the same checks:
 // primary source only, exact figure, source and year named, no source presented as endorsing us.
 
-export const RESEARCH_REVIEWED = { iso: '2026-12-07', label: '7 December 2026' };
+export const RESEARCH_REVIEWED = { iso: '2026-12-07', label: 'December 7, 2026' };
 
 export type ResearchItem = {
   /** Anchor on /insights and the shortlist ID (r1 = R1). */

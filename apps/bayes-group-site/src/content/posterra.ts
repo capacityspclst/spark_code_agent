@@ -85,7 +85,7 @@ export const PILLARS: Pillar[] = [
     icon: 'agent',
     summary: 'A safe place for people to build agents, with approved parts and a review before anything goes live.',
     capabilities: [
-      { name: 'Posterra Studio', text: 'A visual agent builder (Langflow, themed and locked down) with single sign-in and a catalog of approved components, templates and connectors.', doc: `${DOCS}/architecture.md` },
+      { name: 'Posterra Studio', text: 'A visual agent builder (Langflow, themed and locked down) with single sign-on and a catalog of approved components, templates and connectors.', doc: `${DOCS}/architecture.md` },
       { name: 'Model aliases', text: 'Builders choose an alias; admins decide which local or cloud model answers it, with fallbacks, so models change without rebuilding agents.', doc: `${DOCS}/architecture.md`, beta: true },
       { name: 'Approval before publishing', text: 'A reviewer sees what an agent is for, what it is built from and the models and budget it would get, then approves it or asks for changes.', doc: `${DOCS}/approvals.md` },
       { name: 'Coding tools', text: 'Cline, Continue, Cursor and Claude Code work through Posterra with a key an admin approved, optionally requested through ServiceNow.', doc: `${DOCS}/coding-tools.md` },
@@ -141,24 +141,24 @@ export const PILLARS: Pillar[] = [
     icon: 'gauge',
     summary: 'Every AI cost on one bill, budgets that warn early, cheaper models proven on real calls, and what each use case bought.',
     capabilities: [
-      { name: 'AI ledger', text: 'One monthly bill of gateway calls, local GPU, outside use, seats, and cards and expenses, charged to cost centres, with a FOCUS export.', doc: `${DOCS}/ai-ledger.md`, beta: true },
+      { name: 'AI ledger', text: 'One monthly bill of gateway calls, local GPU, outside use, seats, and cards and expenses, charged to cost centers, with a FOCUS export.', doc: `${DOCS}/ai-ledger.md`, beta: true },
       { name: 'Budgets and forecasts', text: 'Monthly budgets for any team, use case, key or agent, with a month-end forecast and alerts before a budget runs over.', doc: `${DOCS}/budgets.md` },
       { name: 'Savings', text: 'Shadow-test a cheaper or local model on real calls, judged against the original, then switch in one click and undo if needed.', doc: `${DOCS}/savings.md`, beta: true },
       { name: 'Value', text: 'AI cost grouped into use cases with their outcomes, so you see cost per outcome, hours saved and return per use case.', doc: `${DOCS}/value.md` },
       { name: 'Executive report', text: 'A month on one printable page: AI cost and its trend, what was governed, risks stopped, savings found and decisions waiting.', doc: `${DOCS}/value.md` },
     ],
-    roadmap: ['Cost centres read from Workday or the ERP. Today they are entered by hand.', 'Currencies other than US dollars.', 'Sending part of an alias’s traffic to a candidate model (a canary) instead of switching it all.'],
+    roadmap: ['Cost centers read from Workday or the ERP. Today they are entered by hand.', 'Currencies other than US dollars.', 'Sending part of an alias’s traffic to a candidate model (a canary) instead of switching it all.'],
   },
 ];
 
 export const AUDIENCES: { who: string; what: string; pillar: string }[] = [
   { who: 'Business executives', what: 'What AI costs, what it bought and where the risk is, on one page each month.', pillar: 'optimize' },
-  { who: 'CIOs and CTOs', what: 'One control plane for every model, agent and AI tool, on your own infrastructure and under an open-source licence.', pillar: 'connect' },
+  { who: 'CIOs and CTOs', what: 'One control plane for every model, agent and AI tool, on your own infrastructure and under an open-source license.', pillar: 'connect' },
   { who: 'AI engineering teams', what: 'One gateway with aliases, fallbacks and traces, so you can change models without changing agents.', pillar: 'connect' },
   { who: 'Developers', what: 'The coding tools you already use, through a key an admin approved, with your own spend in view.', pillar: 'build' },
   { who: 'Platform engineers', what: 'One Helm chart on Kubernetes, from a laptop to managed cloud, with health, alerts and OpenTelemetry built in.', pillar: 'observe' },
   { who: 'Security and governance teams', what: 'Policies that act before a prompt reaches a model, an inventory of every agent and key, and evidence from what actually ran.', pillar: 'govern' },
-  { who: 'Finance and FinOps teams', what: 'Every AI cost in one ledger, charged to cost centres, with budgets, forecasts and a FOCUS export.', pillar: 'optimize' },
+  { who: 'Finance and FinOps teams', what: 'Every AI cost in one ledger, charged to cost centers, with budgets, forecasts and a FOCUS export.', pillar: 'optimize' },
 ];
 
 export type Shot = { id: string; src: string; alt: string; caption: string };
@@ -166,7 +166,7 @@ export type Shot = { id: string; src: string; alt: string; caption: string };
 const shot = (id: string, alt: string, caption: string): Shot => ({ id, src: `/images/posterra-${id}-2026-12.png`, alt, caption });
 
 export const GALLERY: Shot[] = [
-  shot('ai-ledger', 'Posterra AI ledger: every AI cost charged to a cost centre', 'AI ledger. Gateway, local GPU, outside use and seats, charged to cost centres.'),
+  shot('ai-ledger', 'Posterra AI ledger: every AI cost charged to a cost center', 'AI ledger. Gateway, local GPU, outside use and seats, charged to cost centers.'),
   shot('policies', 'Posterra policies: rules checked before every model call and connector action', 'Policies. Block, redact or log, and replay each policy on past calls first.'),
   shot('agents', 'Posterra agents: one inventory with risk, owners and attestation', 'Agents. Every agent with its risk, its owner and when it was last confirmed.'),
   shot('savings', 'Posterra savings: ways to cut AI cost, each with its monthly saving', 'Savings. Ways to cut AI cost, from idle seats to a cheaper model shadow-tested on real calls.'),
@@ -240,7 +240,7 @@ export const OPEN_SOURCE = {
   points: [
     'Posterra is licensed under the Apache License 2.0, which includes an explicit patent grant. You can run, change and redistribute it.',
     'It runs on your own infrastructure. The Bayes Group does not host it or receive your data, and Posterra turns off the usage reporting of the open-source components it ships.',
-    'It is built on open-source components that keep their own licences. Grafana, Loki and Tempo (AGPL-3.0) run as separate, unmodified programs. The commercial parts of LiteLLM and Langfuse are not used.',
+    'It is built on open-source components that keep their own licenses. Grafana, Loki and Tempo (AGPL-3.0) run as separate, unmodified programs. The commercial parts of LiteLLM and Langfuse are not used.',
     'Support from The Bayes Group is a professional service, not a vendor service-level agreement.',
   ],
   builtOn: ['Langflow', 'LiteLLM', 'Open Policy Agent', 'Keycloak', 'OpenTelemetry', 'Grafana', 'Langfuse', 'PostgreSQL', 'Kubernetes'],

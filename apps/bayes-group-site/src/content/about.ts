@@ -1,5 +1,20 @@
-export const MISSION = 'Our mission is to empower organizations with evidence-driven AI solutions that deliver real business value.';
+export const INTRO =
+  'The Bayes Group LLC is an AI consultancy based in Milwaukee, Wisconsin. We help organizations decide where AI pays off, build the systems that deliver it, and run them so they last, from a half-day workshop for a small business to a multi-system program for an enterprise.';
+export const MISSION = 'To help organizations get measurable value from AI, and to prove it with evidence.';
 export const WHY_BAYES = 'The name comes from Bayesian reasoning: say what you believe before the evidence arrives, test it, and update the plan as the evidence comes in. We run every engagement that way.';
+// Delivery model: John confirmed 2026-12-07 that specialists are independent subcontractors (not LLC staff),
+// always contracted through the LLC, in these four areas.
+export const TEAM = {
+  eyebrow: 'How we staff engagements',
+  heading: 'A senior lead, and the right specialists',
+  lead: 'Every engagement is led by a senior member of The Bayes Group. When the work needs more hands or deeper expertise, we bring in independent specialists we know and trust, so the expertise on your project fits the job, whatever the size of your organization.',
+  points: [
+    { title: 'One accountable lead', text: 'A senior lead from The Bayes Group runs your engagement from the first conversation to handover, and answers for the result.' },
+    { title: 'Specialists when needed', text: 'Data engineering, software development, cloud, platform and security, and training and change management, added as the work requires.' },
+    { title: 'One contract', text: 'Specialists work as our subcontractors, to our standards and under our direction. You have one contract and one point of contact.' },
+    { title: 'Sized to the work', text: 'A small business may work with one person for two weeks. An enterprise program gets a team that grows and shrinks with each phase.' },
+  ],
+};
 export const FOUNDERS = [
   {
     name: 'John Platais',
@@ -12,8 +27,8 @@ export const FOUNDERS = [
       'Lean Six Sigma Green Belt',
     ],
     bio: [
-      'John is an enterprise AI and data platform leader. He spent twelve years in financial technology leading machine-learning work and building a data science team, and today leads enterprise AI and data platforms in manufacturing. He is a listed inventor on 35 US patents.',
-      "His master's research applied gradient boosting and graph neural networks to enterprise configuration management databases. He founded The Bayes Group to bring the same rigor to businesses of every size, and he sets the standard every engagement is held to.",
+      'John is an enterprise AI and data platform leader. He spent twelve years in financial technology leading machine-learning work and building a data science team, and today leads enterprise AI and data platforms in manufacturing.',
+      "His master's research applied gradient boosting and graph neural networks to enterprise configuration management databases. He founded The Bayes Group to bring the same rigor to organizations of every size, and he sets the standard every engagement is held to.",
     ],
     image: {
       src: '/images/founder-john-platais.jpg',
@@ -27,8 +42,8 @@ export const FOUNDERS = [
   },
 ];
 export const VALUES = [
-  { title: 'Evidence over hype', description: 'We base recommendations on data and proven methods.' },
-  { title: 'Build to transfer', description: 'We ensure teams can maintain and extend solutions.' },
-  { title: 'Vendor-neutral', description: 'We advise the best tools regardless of vendor.' },
-  { title: 'Responsible by design', description: 'We embed responsible AI principles from the start.' },
+  { title: 'Evidence over hype', description: 'We recommend what data and proven methods support, and we say so when AI is not the answer.' },
+  { title: 'Build to transfer', description: 'Your team can run, maintain and extend what we build, without depending on us.' },
+  { title: 'Vendor-neutral', description: 'We recommend the best tool for the job, whoever makes it, even when that is not our own.' },
+  { title: 'Responsible by design', description: 'Privacy, security and human oversight are designed in from the start, not added at the end.' },
 ];
