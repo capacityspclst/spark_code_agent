@@ -114,7 +114,7 @@ export default function PosterraPage() {
         <div className="container">
           <div className="section-head">
             <p className="eyebrow">A look inside</p>
-            <h2 id="gallery-title">Real screens from Posterra {RELEASE.version}</h2>
+            <h2 id="gallery-title">Real screens from Posterra</h2>
             <p className="section-head__intro">{GALLERY_NOTE}</p>
           </div>
           <ul className="shot-gallery">
