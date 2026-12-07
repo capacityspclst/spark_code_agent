@@ -176,6 +176,13 @@ export const GALLERY: Shot[] = [
   shot('my-ai', 'My AI: a person’s own AI use, keys and limits', 'My AI. What Posterra records about you, shown to you.'),
 ];
 
+/** The console screen shown beside each pillar on /posterra/capabilities. Build and Connect have none yet: they get an illustration. */
+export const PILLAR_SHOTS: Record<string, Shot> = {
+  observe: GALLERY.find((g) => g.id === 'ai-usage')!,
+  govern: GALLERY.find((g) => g.id === 'policies')!,
+  optimize: GALLERY.find((g) => g.id === 'savings')!,
+};
+
 export const GALLERY_NOTE = 'Taken in December 2026 from the current console, the same one as the live demo. Every screen uses Posterra’s built-in sample organization, so no real company data is shown. Select a screen to open it full size.';
 
 /** What Posterra sees, and what each part needs. Brief: show required integrations and boundaries. */

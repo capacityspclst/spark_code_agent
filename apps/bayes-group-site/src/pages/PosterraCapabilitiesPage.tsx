@@ -1,7 +1,8 @@
 import * as React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
-import { PILLARS, RELEASE, LINKS, BETA_NOTE } from '../content/posterra';
+import { PILLARS, PILLAR_SHOTS, RELEASE, LINKS, BETA_NOTE } from '../content/posterra';
+import { PillarArt } from '../components/Illustrations';
 import { IconTile } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
 import ContactBand from '../components/ContactBand';
@@ -73,12 +74,27 @@ export default function PosterraCapabilitiesPage() {
           aria-labelledby={`${p.id}-title`}
         >
           <div className="container">
-            <div className="pillar-section__head">
-              <IconTile name={p.icon} />
-              <div>
-                <h2 id={`${p.id}-title`}>{p.name}</h2>
-                <p>{p.summary}</p>
+            <div className="pillar-section__top">
+              <div className="pillar-section__head">
+                <IconTile name={p.icon} />
+                <div>
+                  <h2 id={`${p.id}-title`}>{p.name}</h2>
+                  <p>{p.summary}</p>
+                </div>
               </div>
+              {PILLAR_SHOTS[p.id] ? (
+                <figure className="pillar-media">
+                  <div className="screen-frame">
+                    <div className="screen-frame__bar" aria-hidden="true"><span /><span /><span /></div>
+                    <img src={PILLAR_SHOTS[p.id].src} width="1300" height="813" loading="lazy" decoding="async" alt={PILLAR_SHOTS[p.id].alt} />
+                  </div>
+                  <figcaption>{PILLAR_SHOTS[p.id].caption}</figcaption>
+                </figure>
+              ) : (
+                <div className="pillar-media">
+                  <PillarArt id={p.id} />
+                </div>
+              )}
             </div>
             <ul className={`capability-grid capability-grid--n${p.capabilities.length}`}>
               {p.capabilities.map((c) => (

@@ -23,7 +23,20 @@ export type ResearchItem = {
   /** Why it matters to a business. */
   why: string;
   related: { label: string; to: string };
+  /** A small figure of the published numbers, shown under the finding. Only figures already in `detail`. */
+  figure?: ResearchFigure;
 };
+
+/** One bar: what is measured, its value on the figure's scale, and the figure as published. */
+export type FigureBar = { label: string; value: number; display: string; focus?: boolean };
+
+export type ResearchFigure =
+  /** Bars against a common scale (percent unless `max` says otherwise); the `focus` bar is the point. */
+  | { kind: 'bars'; caption?: string; max?: number; bars: FigureBar[] }
+  /** Dates in order, each with what applies from then. */
+  | { kind: 'dates'; dates: { iso: string; label: string; text: string }[] }
+  /** NIST AI RMF: Govern runs across Map, Measure and Manage. */
+  | { kind: 'functions'; across: string; steps: string[] };
 
 export type ResearchTheme = { id: string; title: string; items: ResearchItem[] };
 
@@ -47,6 +60,7 @@ export const RESEARCH_THEMES: ResearchTheme[] = [
           "MIT NANDA's preliminary 2025 study (more than 300 public AI initiatives, interviews at 52 organizations and 153 senior leaders) found 95% of organizations getting zero return, despite $30–40 billion of enterprise investment. It traces the gap to approach, with tools that don't learn or fit how people work, not to model quality.",
         why: 'Decide where AI should pay off before funding it, and measure the result from the start.',
         related: { label: 'Fractional AI Leadership', to: '/services/fractional-ai-leadership' },
+        figure: { kind: 'bars', bars: [{ label: 'Organizations getting zero return from generative AI', value: 95, display: '95%', focus: true }] },
       },
       {
         id: 'r2',
@@ -55,6 +69,7 @@ export const RESEARCH_THEMES: ResearchTheme[] = [
         detail: 'In the same study, only 5% of custom enterprise AI tools reached production.',
         why: 'Build for production from the first week: evaluation, tracing, an owner and a plan for running it.',
         related: { label: 'Agentic AI Engineering', to: '/services/agentic-ai-engineering' },
+        figure: { kind: 'bars', bars: [{ label: 'Custom enterprise AI tools that reached production', value: 5, display: '5%', focus: true }] },
       },
       {
         id: 'r8',
@@ -67,6 +82,15 @@ export const RESEARCH_THEMES: ResearchTheme[] = [
           'The AI Index reports organizational AI adoption at 88% of surveyed organizations in 2025, up from 55% in 2023. Generative AI is used in at least one business function at 70% of organizations, while AI agent deployment is in the single digits across nearly all business functions.',
         why: 'Most of the value of agents is still ahead, for the teams that can run them reliably.',
         related: { label: 'Agentic AI Engineering', to: '/services/agentic-ai-engineering' },
+        figure: {
+          kind: 'bars',
+          caption: 'Share of surveyed organizations',
+          bars: [
+            { label: 'Using AI, 2023', value: 55, display: '55%' },
+            { label: 'Using AI, 2025', value: 88, display: '88%', focus: true },
+            { label: 'Using generative AI in at least one function, 2025', value: 70, display: '70%' },
+          ],
+        },
       },
     ],
   },
@@ -82,6 +106,14 @@ export const RESEARCH_THEMES: ResearchTheme[] = [
           "MIT NANDA's 2025 study found that while only 40% of companies had bought an official LLM subscription, workers at over 90% of the companies surveyed regularly used personal AI tools for work.",
         why: "You can't govern, secure or price AI you can't see.",
         related: { label: 'Posterra: see the AI people use', to: '/posterra/capabilities#observe' },
+        figure: {
+          kind: 'bars',
+          caption: 'Share of companies surveyed',
+          bars: [
+            { label: 'Workers regularly use personal AI tools for work', value: 90, display: 'Over 90%', focus: true },
+            { label: 'Bought an official LLM subscription', value: 40, display: '40%' },
+          ],
+        },
       },
       {
         id: 'r4',
@@ -94,6 +126,7 @@ export const RESEARCH_THEMES: ResearchTheme[] = [
           "Microsoft's 2024 Work Trend Index, a survey of 31,000 knowledge workers in 31 markets, found 78% of AI users bringing their own AI tools to work.",
         why: 'An AI policy has to cover the tools people already use, not only the ones IT approved.',
         related: { label: 'AI FinOps & Governance', to: '/services/ai-finops-governance' },
+        figure: { kind: 'bars', bars: [{ label: 'AI users bringing their own AI tools to work', value: 78, display: '78%', focus: true }] },
       },
       {
         id: 'r5',
@@ -106,6 +139,15 @@ export const RESEARCH_THEMES: ResearchTheme[] = [
           "Microsoft's 2026 Work Trend Index (20,000 AI users in 10 countries) reports the number of active agents growing 15x year over year, and says IT should treat agents as managed entities with identities, permissions, policy enforcement and lifecycle management.",
         why: 'Every agent needs an owner, limits and a way to switch it off.',
         related: { label: 'Posterra: govern agents and keys', to: '/posterra/capabilities#govern' },
+        figure: {
+          kind: 'bars',
+          caption: 'Active agents, a year earlier = 1x',
+          max: 15,
+          bars: [
+            { label: 'A year earlier', value: 1, display: '1x' },
+            { label: 'At the 2026 report', value: 15, display: '15x', focus: true },
+          ],
+        },
       },
     ],
   },
@@ -124,6 +166,13 @@ export const RESEARCH_THEMES: ResearchTheme[] = [
           "IBM's 2026 report (602 organizations, breaches between March 2025 and February 2026) found more than 20% of organizations reporting a breach that targeted AI models or applications, and 92% of the organizations with an AI-related breach lacked proper AI access controls. The average breach cost a record USD 4.99 million.",
         why: 'Access to models, keys and data needs the same controls as any other critical system.',
         related: { label: 'AI FinOps & Governance', to: '/services/ai-finops-governance' },
+        figure: {
+          kind: 'bars',
+          bars: [
+            { label: 'Organizations reporting a breach that targeted AI models or applications', value: 20, display: 'More than 20%' },
+            { label: 'Organizations with an AI-related breach that lacked proper AI access controls', value: 92, display: '92%', focus: true },
+          ],
+        },
       },
       {
         id: 'r9',
@@ -136,6 +185,15 @@ export const RESEARCH_THEMES: ResearchTheme[] = [
           'Bans on prohibited AI practices and AI-literacy duties have applied since 2 February 2025, and obligations for general-purpose AI models since 2 August 2025. After the AI Omnibus (in force 27 July 2026), the rules for high-risk systems listed in Annex III apply from 2 December 2027, and for AI in regulated products (Annex I) from 2 August 2028.',
         why: 'A record of how AI is used takes time to build, so start well before the deadline. This is a summary, not legal advice.',
         related: { label: 'Posterra: compliance evidence', to: '/posterra/capabilities#govern' },
+        figure: {
+          kind: 'dates',
+          dates: [
+            { iso: '2025-02-02', label: '2 February 2025', text: 'Prohibited practices banned; AI-literacy duties' },
+            { iso: '2025-08-02', label: '2 August 2025', text: 'General-purpose AI models' },
+            { iso: '2027-12-02', label: '2 December 2027', text: 'High-risk systems in Annex\u00a0III' },
+            { iso: '2028-08-02', label: '2 August 2028', text: 'AI in regulated products (Annex\u00a0I)' },
+          ],
+        },
       },
       {
         id: 'r10',
@@ -148,6 +206,7 @@ export const RESEARCH_THEMES: ResearchTheme[] = [
           "NIST's AI Risk Management Framework, released on 26 January 2023, is intended for voluntary use and is organized around four functions: Govern, Map, Measure and Manage. A Generative AI Profile followed on 26 July 2024, and NIST says the framework is being revised under the White House AI Action Plan.",
         why: 'It gives a business a shared structure for AI risk without waiting for regulation.',
         related: { label: 'AI FinOps & Governance', to: '/services/ai-finops-governance' },
+        figure: { kind: 'functions', across: 'Govern', steps: ['Map', 'Measure', 'Manage'] },
       },
     ],
   },
@@ -166,6 +225,15 @@ export const RESEARCH_THEMES: ResearchTheme[] = [
           "The FinOps Foundation's State of FinOps 2026 (1,192 respondents, more than $83 billion in annual cloud spend) found 98% of respondents managing AI spend, up from 63% in 2025 and 31% in 2024. AI cost management is the number-one skill teams say they need to develop.",
         why: 'AI is now a budget line like cloud: it needs an owner, a forecast and chargeback.',
         related: { label: 'AI FinOps & Governance', to: '/services/ai-finops-governance' },
+        figure: {
+          kind: 'bars',
+          caption: 'Respondents managing AI spend',
+          bars: [
+            { label: '2024', value: 31, display: '31%' },
+            { label: '2025', value: 63, display: '63%' },
+            { label: '2026', value: 98, display: '98%', focus: true },
+          ],
+        },
       },
     ],
   },

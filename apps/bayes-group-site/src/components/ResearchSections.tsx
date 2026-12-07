@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { RESEARCH_REVIEWED, RESEARCH_THEMES } from '../content/research';
 import { ArrowIcon } from './Icons';
 import ExternalLink from './ExternalLink';
+import ResearchFigure from './ResearchFigure';
 
 /** The research findings on /insights: a note on how to read them, then one section per theme. */
 export default function ResearchSections() {
@@ -37,6 +38,7 @@ export default function ResearchSections() {
                     {r.source} <span aria-hidden="true">·</span> {r.date}
                   </p>
                   <h3>{r.finding}</h3>
+                  {r.figure && <ResearchFigure figure={r.figure} />}
                   <p>{r.detail}</p>
                   <p className="research-card__why">
                     <span>Why it matters</span> {r.why}
