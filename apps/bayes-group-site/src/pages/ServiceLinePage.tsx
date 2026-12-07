@@ -7,6 +7,7 @@ import { ArrowIcon, CheckIcon, ClockIcon, IconTile } from '../components/Icons';
 import { DataGridMotif, ServiceArt } from '../components/Motifs';
 import ContactBand from '../components/ContactBand';
 import NotFoundPage from './NotFoundPage';
+import ResearchCitation from '../components/ResearchCitation';
 
 const ART: Record<string, string> = {
   'fractional-ai-leadership': 'enablement',
@@ -68,6 +69,7 @@ export default function ServiceLinePage() {
             <p className="eyebrow">The problem</p>
             <h2 id="problem-title">What we hear</h2>
             <p className="problem-grid__text">{line.problem}</p>
+            <ResearchCitation page={line.slug} />
           </div>
           <div className="audience-panel">
             <h3>Who it is for</h3>

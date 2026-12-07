@@ -171,6 +171,7 @@ describe('generated sitemap', () => {
         'https://thebayesgroup.com/about',
         'https://thebayesgroup.com/contact',
         'https://thebayesgroup.com/insights',
+        'https://thebayesgroup.com/insights/research',
         'https://thebayesgroup.com/solutions',
         'https://thebayesgroup.com/industries',
         'https://thebayesgroup.com/services/fractional-ai-leadership',

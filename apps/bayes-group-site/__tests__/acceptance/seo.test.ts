@@ -21,6 +21,7 @@ const EXPECTED_PAGES: Array<[string, string]> = [
   ['/about', 'About The Bayes Group | Milwaukee AI Consultancy'],
   ['/contact', 'Contact The Bayes Group | Book an AI Consultation'],
   ['/insights', 'AI Insights for Business Leaders | The Bayes Group'],
+  ['/insights/research', 'AI Research and Statistics for Business Leaders | The Bayes Group'],
   // Phase 3 pages
   ['/solutions', 'AI Solutions by Business Problem | The Bayes Group'],
   ['/industries', 'AI for Manufacturing, Financial and Professional Services | The Bayes Group'],
@@ -48,10 +49,11 @@ describe('seo metadata (src/seo.ts)', () => {
     const articleKeys = ARTICLE_PAGES.map(key);
     const articlePaths = ARTICLE_PAGES.map((a) => a[0]);
     // Main pages (eight existing pages plus /insights) with their new titles.
-    const main = all.filter((p) => !p[0].startsWith('/insights/')).map(key).sort();
+    // Phase 5: /insights/research is a page of its own, not an article.
+    const main = all.filter((p) => !articlePaths.includes(p[0])).map(key).sort();
     expect(main).toEqual(EXPECTED_PAGES.map(key).sort());
     // Article entries, if PAGES lists them, carry "<article title> | The Bayes Group".
-    for (const p of all.filter((x) => x[0].startsWith('/insights/'))) {
+    for (const p of all.filter((x) => x[0].startsWith('/insights/') && x[0] !== '/insights/research')) {
       expect(articlePaths).toContain(p[0]);
       expect(articleKeys).toContain(key(p));
     }

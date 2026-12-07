@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { useLocation } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { ARTICLES } from '../content/insights';
 import ArticleCard from '../components/ArticleCard';
 import CtaBand from '../components/CtaBand';
@@ -26,6 +26,18 @@ export default function InsightsPage() {
               <ArticleCard key={a.slug} article={a} level="h2" />
             ))}
           </div>
+        </div>
+      </section>
+      <section className="section" aria-labelledby="research-teaser-title">
+        <div className="container research-teaser">
+          <div>
+            <p className="eyebrow">Research</p>
+            <h2 id="research-teaser-title">What the research says</h2>
+            <p>Independent findings on AI returns, shadow AI, security, regulation and AI spend, each linked to the original report.</p>
+          </div>
+          <Link to="/insights/research" className="btn btn-primary">
+            Read the findings
+          </Link>
         </div>
       </section>
       <CtaBand />
