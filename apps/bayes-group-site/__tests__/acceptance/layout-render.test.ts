@@ -123,7 +123,7 @@ describe.each(ROUTES)('page %s', (path, title, h1Text) => {
     const text = norm(footer.textContent);
     expect(text).toContain('The Bayes Group');
     expect(text).toContain('Fractional AI leadership, AI FinOps and governance, agentic AI engineering and training.');
-    expect(text).toContain('\u00a9 2026 The Bayes Group');
+    expect(text).toContain('\u00a9 2026 The Bayes Group LLC');
     const internal = Array.from(footer.querySelectorAll('a'))
       .map((a) => [norm(a.textContent), a.getAttribute('href') || ''])
       .filter(([, href]) => href.startsWith('/') && href !== '/');

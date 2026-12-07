@@ -48,6 +48,7 @@ export function buildJsonLd(pathname: string): string {
       '@type': ['Organization', 'ProfessionalService'],
       '@id': ORG_ID,
       name: SITE_NAME,
+      legalName: 'The Bayes Group LLC',
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/icon-192.png`,
       image: OG_IMAGE,
