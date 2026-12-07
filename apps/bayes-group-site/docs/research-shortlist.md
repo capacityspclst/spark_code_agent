@@ -2,6 +2,8 @@
 
 **Approved by the founder 2026-12-07:** R1 to R10 approved; R11 to R13 (Gartner) dropped; page title "What the research says"; citations on all four pages in section 3. Built on branch `bayes-phase5` (`src/content/research.ts`, `/insights/research`). Phase 5 (Insights), brief section 18: verify research claims against credible primary sources, make sure cited links work, and do not publish unsupported conclusions.
 
+**Update 2026-12-07 (founder):** the research page was combined into `/insights`, with the findings at the top and the articles below; `/insights/research` now redirects (301) to `/insights`, and citations link to `/insights#rX`.
+
 **How each finding was checked.** Every figure below was read on the publisher's own page or in the report itself, not in a blog quoting it. "Verified" means the figure and its wording were read at the source on 2026-12-07. "Confirm in browser" means the publisher blocks automated reading: the title and headline figure come from the publisher's own page as shown in search results, and the founder should open the link once before approving.
 
 **How to approve.** For each row, mark Approve, Edit or Drop in the last column. Approved findings go on a new page, `/insights/research` ("What the research says"), and the ones marked for a page also appear there as a single short citation next to the pitch.

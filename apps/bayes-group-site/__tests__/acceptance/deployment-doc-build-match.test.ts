@@ -123,7 +123,6 @@ describe('DEPLOYMENT.md prerendered file list matches npm run build', () => {
         'dist/systems/index.html',
         'dist/training/index.html',
         'dist/insights/index.html',
-        'dist/insights/research/index.html',
         'dist/insights/measure-ai-roi-before-you-build/index.html',
         'dist/insights/where-does-your-ai-money-go/index.html',
         'dist/insights/ai-use-policy-small-business/index.html',

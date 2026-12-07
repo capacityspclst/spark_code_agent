@@ -64,7 +64,7 @@ function canonical(d: Document): string[] {
 }
 
 const INSIGHTS_D =
-  'Practical, evidence-driven articles on putting AI to work: measuring ROI, controlling AI spend and writing an AI policy your team will follow.';
+  'What independent research says about AI returns, shadow AI, security, regulation and AI spend, plus practical articles on measuring ROI, controlling AI spend and writing an AI policy.';
 
 const PAGE_FILES = [
   'index.html',
@@ -171,7 +171,6 @@ describe('generated sitemap', () => {
         'https://thebayesgroup.com/about',
         'https://thebayesgroup.com/contact',
         'https://thebayesgroup.com/insights',
-        'https://thebayesgroup.com/insights/research',
         'https://thebayesgroup.com/solutions',
         'https://thebayesgroup.com/industries',
         'https://thebayesgroup.com/services/fractional-ai-leadership',

@@ -35,7 +35,7 @@ const ABOUT_D =
 const CONTACT_D =
   'Book a consultation with The Bayes Group in Milwaukee, Wisconsin, or remotely, and get a reply within one business day.';
 const INSIGHTS_D =
-  'Practical, evidence-driven articles on putting AI to work: measuring ROI, controlling AI spend and writing an AI policy your team will follow.';
+  'What independent research says about AI returns, shadow AI, security, regulation and AI spend, plus practical articles on measuring ROI, controlling AI spend and writing an AI policy.';
 const PRODUCTS_D =
   'Posterra is one open-source control plane for your AI ecosystem: build agents, connect local and cloud models, and observe, govern and optimize AI in one Helm chart.';
 const TRAINING_D =

@@ -1,41 +1,14 @@
 import * as React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { useDocumentTitle } from '../lib/useDocumentTitle';
+import { Link } from 'react-router-dom';
 import { RESEARCH_REVIEWED, RESEARCH_THEMES } from '../content/research';
-import { DataGridMotif } from '../components/Motifs';
-import { ArrowIcon } from '../components/Icons';
-import ExternalLink from '../components/ExternalLink';
-import CtaBand from '../components/CtaBand';
+import { ArrowIcon } from './Icons';
+import ExternalLink from './ExternalLink';
 
-export default function ResearchPage() {
-  const { pathname } = useLocation();
-  useDocumentTitle(pathname);
+/** The research findings on /insights: a note on how to read them, then one section per theme. */
+export default function ResearchSections() {
   return (
-    <div className="research-page">
-      <section className="page-hero hero band-navy" aria-labelledby="research-title">
-        <DataGridMotif className="band-motif" />
-        <div className="container band-content">
-          <nav aria-label="Breadcrumb" className="breadcrumb breadcrumb--on-dark">
-            <Link to="/insights">Insights</Link> <span aria-hidden="true">/</span> <span aria-current="page">What the research says</span>
-          </nav>
-          <p className="eyebrow">Research</p>
-          <h1 id="research-title">What the research says</h1>
-          <p className="lead">
-            Independent research on what AI is delivering, where it goes wrong and what it costs. Each finding links to the original report.
-          </p>
-          <nav aria-label="Themes on this page" className="jump-links">
-            <ul>
-              {RESEARCH_THEMES.map((t) => (
-                <li key={t.id}>
-                  <a href={`#${t.id}`}>{t.title}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </div>
-      </section>
-
-      <section className="section section-tight" aria-label="About these findings">
+    <>
+      <section className="section section-tight" aria-label="About the research">
         <div className="container research-intro">
           <p>
             We summarize each finding in our own words; the figures are as the publisher reports them. The publishers
@@ -55,6 +28,7 @@ export default function ResearchPage() {
           aria-labelledby={`${t.id}-title`}
         >
           <div className="container">
+            {idx === 0 && <p className="eyebrow">What the research says</p>}
             <h2 id={`${t.id}-title`}>{t.title}</h2>
             <ul className={`research-grid research-grid--n${t.items.length}`}>
               {t.items.map((r) => (
@@ -81,8 +55,6 @@ export default function ResearchPage() {
           </div>
         </section>
       ))}
-
-      <CtaBand />
-    </div>
+    </>
   );
 }

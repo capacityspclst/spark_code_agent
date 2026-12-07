@@ -1,43 +1,57 @@
 import * as React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
 import { ARTICLES } from '../content/insights';
+import { RESEARCH_THEMES } from '../content/research';
 import ArticleCard from '../components/ArticleCard';
 import CtaBand from '../components/CtaBand';
+import ResearchSections from '../components/ResearchSections';
 import { DataGridMotif } from '../components/Motifs';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 
+// Insights (Phase 5, founder 2026-12-07): independent research first, our own articles after it.
 export default function InsightsPage() {
   const { pathname } = useLocation();
   useDocumentTitle(pathname);
   return (
     <div className="insights-page">
-      <section className="page-hero hero band-navy">
+      <section className="page-hero hero band-navy" aria-labelledby="insights-title">
         <DataGridMotif className="band-motif" />
         <div className="container band-content">
           <p className="eyebrow">INSIGHTS</p>
-          <h1>Insights</h1>
-          <p className="lead">Practical, evidence-driven thinking on putting AI to work.</p>
+          <h1 id="insights-title">Insights</h1>
+          <p className="lead">
+            What independent research says about AI returns, risk and cost, with each finding linked to the original
+            report. Then our own practical guidance.
+          </p>
+          <nav aria-label="Sections on this page" className="jump-links">
+            <ul>
+              {RESEARCH_THEMES.map((t) => (
+                <li key={t.id}>
+                  <a href={`#${t.id}`}>{t.title}</a>
+                </li>
+              ))}
+              <li>
+                <a href="#articles">Our articles</a>
+              </li>
+            </ul>
+          </nav>
         </div>
       </section>
-      <section className="section section-surface">
+
+      <ResearchSections />
+
+      <section className="section section-surface" id="articles" aria-labelledby="articles-title">
         <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Articles</p>
+            <h2 id="articles-title">Our articles</h2>
+            <p className="section-head__intro">Practical guidance from our own work on putting AI to work.</p>
+          </div>
           <div className="article-grid">
             {ARTICLES.map((a) => (
-              <ArticleCard key={a.slug} article={a} level="h2" />
+              <ArticleCard key={a.slug} article={a} level="h3" />
             ))}
           </div>
-        </div>
-      </section>
-      <section className="section" aria-labelledby="research-teaser-title">
-        <div className="container research-teaser">
-          <div>
-            <p className="eyebrow">Research</p>
-            <h2 id="research-teaser-title">What the research says</h2>
-            <p>Independent findings on AI returns, shadow AI, security, regulation and AI spend, each linked to the original report.</p>
-          </div>
-          <Link to="/insights/research" className="btn btn-primary">
-            Read the findings
-          </Link>
         </div>
       </section>
       <CtaBand />
