@@ -71,6 +71,7 @@ const ORG = {
   '@type': ['Organization', 'ProfessionalService'],
   '@id': 'https://thebayesgroup.com/#organization',
   name: 'The Bayes Group',
+  legalName: 'The Bayes Group LLC',
   url: 'https://thebayesgroup.com/',
   logo: 'https://thebayesgroup.com/icon-192.png',
   image: 'https://thebayesgroup.com/images/og-card.png',
