@@ -149,6 +149,12 @@ All motifs are original inline SVG in `src/components/Motifs.tsx`, coloured from
 | `NetworkGraph` | Custom Development tile and section | Systems joined through one orchestrating hub |
 | `BellCurveIllustration` | 404 page | Small prior and posterior |
 | `ArchitectureDiagram` | Systems page | The reference architecture, light and dark palettes |
+| `HeroArt` (`src/components/Illustrations.tsx`) | Page headers: Services, Fractional AI Leadership, Agentic AI Engineering, Engagements, Industries, Solutions, Insights, Training, About | One scene per page on the navy instrument panel: four service lines around one hub; value/effort matrix and roadmap; documents to agent to systems with a human approval step; Start/Build/Run steps; five sectors around one method; tangled inputs to one clear choice; report, trend and a closer look; lead, core and specialists; one learning path, three rooms. Beside the text from 768px, hidden on phones |
+| `IndustryArt` | Industries, under each industry's introduction | Light scenes: plant to forecast with a maintenance flag; documents, shield and risk bars; inbox to agent to client folders; stocked shelves and a demand forecast; storefront and a laptop trend |
+
+**Illustration rules.** Indigo line work, amber for the one thing that matters in each scene, rounded cards with bars standing in for text. No words, people, robots, brains or circuit boards. Decorative (`aria-hidden`); the meaning is in the page text.
+
+**Engagements timeline.** Indicative durations from `TIMELINE` in `src/content/engagements.ts`, drawn as SVG bars (the CSP forbids style attributes): 0 to 8 weeks fill 80% of the track, the rest is "ongoing"; solid to the shortest duration, tinted to the longest; monthly work as month blocks fading out; "scoped with you" as a dashed outline. Stage colours: Start indigo, Build amber, Run navy.
 
 **Photography.** Only the founder portrait (real, 600 × 600 with a 320 × 320 variant) and real Posterra screenshots (1300 × 813, dated filenames). Every image has width and height attributes, `loading="lazy"` below the fold and `decoding="async"`.
 

@@ -5,6 +5,7 @@ import { INTRO, MISSION, WHY_BAYES, TEAM, FOUNDERS, VALUES } from '../content/ab
 import { IconTile } from '../components/Icons';
 import type { IconName } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
+import { HeroArt } from '../components/Illustrations';
 
 const VALUE_ICONS: IconName[] = ['chart', 'handshake', 'compass', 'shield'];
 const TEAM_ICONS: IconName[] = ['target', 'users', 'layers'];
@@ -17,10 +18,13 @@ export default function AboutPage() {
     <div className="about-page">
       <section className="page-hero hero band-navy">
         <DataGridMotif className="band-motif" />
-        <div className="container band-content">
-          <p className="eyebrow">Who we are</p>
-          <h1>About</h1>
-          <p className="lead">{INTRO}</p>
+        <div className="container band-content page-hero__grid">
+          <div className="page-hero__text">
+            <p className="eyebrow">Who we are</p>
+            <h1>About</h1>
+            <p className="lead">{INTRO}</p>
+          </div>
+          <HeroArt name="team" />
         </div>
       </section>
       <section className="section mission">

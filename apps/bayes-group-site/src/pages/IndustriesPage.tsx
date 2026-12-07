@@ -6,6 +6,7 @@ import { getServiceLine } from '../content/portfolio';
 import { ArrowIcon, IconTile } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
 import ContactBand from '../components/ContactBand';
+import { HeroArt, IndustryArt } from '../components/Illustrations';
 
 export default function IndustriesPage() {
   const { pathname } = useLocation();
@@ -15,19 +16,22 @@ export default function IndustriesPage() {
     <div className="industries-page">
       <section className="page-hero hero band-navy" aria-labelledby="industries-title">
         <DataGridMotif className="band-motif" />
-        <div className="container band-content">
-          <p className="eyebrow">Industries</p>
-          <h1 id="industries-title">Where we apply AI</h1>
-          <p className="lead">{INDUSTRIES_INTRO}</p>
-          <nav aria-label="Industries on this page" className="jump-links">
-            <ul>
-              {INDUSTRIES.map((i) => (
-                <li key={i.id}>
-                  <a href={`#${i.id}`}>{i.name}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
+        <div className="container band-content page-hero__grid">
+          <div className="page-hero__text">
+            <p className="eyebrow">Industries</p>
+            <h1 id="industries-title">Where we apply AI</h1>
+            <p className="lead">{INDUSTRIES_INTRO}</p>
+            <nav aria-label="Industries on this page" className="jump-links">
+              <ul>
+                {INDUSTRIES.map((i) => (
+                  <li key={i.id}>
+                    <a href={`#${i.id}`}>{i.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
+          </div>
+          <HeroArt name="industries" />
         </div>
       </section>
 
@@ -51,6 +55,7 @@ export default function IndustriesPage() {
                 </p>
               )}
               {ind.note && <p className="industry__note">{ind.note}</p>}
+              <IndustryArt id={ind.id} />
             </div>
             <div>
               <h3 className="industry__h">Where AI helps</h3>

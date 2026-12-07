@@ -5,6 +5,7 @@ import type { IconName } from '../components/Icons';
 import { useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { COURSES, filterCourses, COURSE_FILTERS, AUDIENCES } from '../content/courses';
+import { HeroArt } from '../components/Illustrations';
 
 const FORMAT_ICONS: Record<string, IconName> = {
   'Half-day briefing': 'briefcase',
@@ -24,10 +25,13 @@ export default function TrainingPage() {
     <div className="training-page">
       <section className="training-banner">
         <DataGridMotif className="band-motif" />
-        <div className="container banner-text">
-          <p className="eyebrow">Courses</p>
-          <h1>Training</h1>
-          <p className="lead">Practical courses that build lasting AI capability, from the boardroom to the engineering team.</p>
+        <div className="container page-hero__grid">
+          <div className="banner-text">
+            <p className="eyebrow">Courses</p>
+            <h1>Training</h1>
+            <p className="lead">Practical courses that build lasting AI capability, from the boardroom to the engineering team.</p>
+          </div>
+          <HeroArt name="training" />
         </div>
       </section>
       <div className="container section">
