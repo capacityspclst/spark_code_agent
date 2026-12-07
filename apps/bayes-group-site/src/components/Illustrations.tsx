@@ -47,7 +47,7 @@ const LIGHT: Palette = {
 };
 
 /** Animation classes: kind plus order, e.g. a('in', 2) -> "ha-in d2". */
-const a = (kind: 'in' | 'pop' | 'draw' | 'fade' | 'grow', step: number) => `ha-${kind} d${step}`;
+const a = (kind: 'in' | 'pop' | 'draw' | 'fade' | 'grow' | 'grow-x', step: number) => `ha-${kind} d${step}`;
 
 /**
  * Plays an element's animations when it scrolls into view. Server HTML and no-JS visitors see the finished
@@ -873,4 +873,311 @@ export function IndustryArt({ id, className }: { id: string; className?: string 
   );
 }
 
-export default { HeroArt, IndustryArt };
+/* ----------------------------------------------------------------------------------------------
+ * Article header diagrams (light, 720 x 250): the article's method in one picture, left to right.
+ * -------------------------------------------------------------------------------------------- */
+
+/** Measure ROI first: a measured baseline, a decision rule agreed up front, a pilot that clears it, a decision. */
+function RoiScene() {
+  const p = LIGHT;
+  const base = 196;
+  return (
+    <g transform="translate(28 0)">
+      {/* 1. Baseline: a stopwatch over steady bars */}
+      <g className={a('in', 1)}>
+        <Card x={24} y={40} w={176} h={180} p={p} r={10} />
+        <circle cx={70} cy={88} r={22} stroke={p.line} strokeWidth={2} />
+        <path d="M70 60 V66 M64 58 H76 M70 88 L82 78" stroke={p.line} strokeWidth={2} />
+        <Skel x={104} y={80} w={70} p={p} />
+        <Skel x={104} y={94} w={50} p={p} />
+        <path d={`M44 ${base} H180`} stroke={p.cardStroke} strokeWidth={1.5} />
+      </g>
+      {[46, 50, 44, 48].map((h, i) => (
+        <rect key={i} x={54 + i * 32} y={base - h} width={18} height={h} rx={2} fill={p.line} opacity={0.35} className={a('grow', 2)} />
+      ))}
+      <Arrow d="M206 130 H246" head="M240 124 L247 130 L240 136" color={p.line} step={3} />
+      {/* 2. Pilot: the decision rule is drawn first, then the pilot clears it */}
+      <g className={a('in', 3)}>
+        <Card x={254} y={20} w={232} h={210} p={p} r={10} />
+        <path d={`M276 ${base} H466`} stroke={p.cardStroke} strokeWidth={1.5} />
+      </g>
+      <path d={`M276 ${base - 48} H466`} stroke={p.line} strokeWidth={1.5} strokeDasharray="4 6" opacity={0.6} className={a('fade', 4)} />
+      <path d="M276 104 H466" stroke={p.line} strokeWidth={2} pathLength={1} className={a('draw', 4)} />
+      {[46, 50].map((h, i) => (
+        <rect key={i} x={290 + i * 36} y={base - h} width={22} height={h} rx={2} fill={p.line} opacity={0.35} className={a('grow', 5)} />
+      ))}
+      <rect x={362} y={base - 78} width={22} height={78} rx={2} fill={p.line} opacity={0.7} className={a('grow', 6)} />
+      <rect x={398} y={base - 112} width={22} height={112} rx={2} fill={p.amber} className={a('grow', 7)} />
+      <Arrow d="M492 130 H532" head="M526 124 L533 130 L526 136" color={p.line} step={7} />
+      {/* 3. Decide, and write it down */}
+      <g className={a('pop', 8)}>
+        <circle cx={600} cy={108} r={42} fill={p.card} stroke={p.amber} strokeWidth={3} />
+        <Check x={600} y={108} s={2.2} color={p.amber} />
+      </g>
+      <g className={a('in', 9)}>
+        <Skel x={556} y={170} w={88} p={p} />
+        <Skel x={566} y={184} w={68} p={p} />
+        <Skel x={576} y={198} w={48} p={p} />
+      </g>
+    </g>
+  );
+}
+
+/** Where AI money goes: every source through one gateway, then charged to the teams that use it, under budget. */
+function MoneyScene() {
+  const p = LIGHT;
+  const gate = { x: 300, y: 125 };
+  const ys = [42, 94, 146, 198];
+  const bars = [150, 96, 168, 64];
+  return (
+    <>
+      {/* Sources: chat, code, card and key */}
+      {ys.map((y, i) => (
+        <g key={y} className={a('in', 1 + (i > 1 ? 1 : 0))}>
+          <Card x={24} y={y - 20} w={136} h={40} p={p} r={8} />
+          <Skel x={70} y={y - 3} w={70} p={p} />
+        </g>
+      ))}
+      <g stroke={p.line} strokeWidth={1.75} className={a('in', 1)}>
+        <path d="M38 34 h22 a4 4 0 0 1 4 4 v8 a4 4 0 0 1 -4 4 h-12 l-6 5 v-5 h-4 a4 4 0 0 1 -4 -4 v-8 a4 4 0 0 1 4 -4 z" />
+        <path d="M44 88 l-6 6 l6 6 M56 88 l6 6 l-6 6" />
+      </g>
+      <g stroke={p.line} strokeWidth={1.75} className={a('in', 2)}>
+        <rect x={36} y={138} width={28} height={18} rx={3} />
+        <path d="M36 144 H64" />
+        <circle cx={44} cy={198} r={6} />
+        <path d="M50 198 H64 M58 198 V204 M63 198 V202" />
+      </g>
+      {/* Every source through one gateway */}
+      {ys.map((y) => (
+        <path
+          key={y}
+          d={`M160 ${y} C 220 ${y}, 230 ${gate.y}, ${gate.x - 30} ${gate.y}`}
+          stroke={p.line}
+          strokeWidth={1.75}
+          opacity={0.7}
+          pathLength={1}
+          className={a('draw', 3)}
+        />
+      ))}
+      <g className={a('pop', 4)}>
+        <path d={`M${gate.x} ${gate.y - 32} L${gate.x + 28} ${gate.y - 16} V${gate.y + 16} L${gate.x} ${gate.y + 32} L${gate.x - 28} ${gate.y + 16} V${gate.y - 16} Z`} fill={p.card} stroke={p.amber} strokeWidth={3} />
+        <circle cx={gate.x} cy={gate.y} r={7} fill={p.amber} />
+      </g>
+      <Arrow d={`M${gate.x + 30} ${gate.y} H372`} head={`M366 ${gate.y - 6} L373 ${gate.y} L366 ${gate.y + 6}`} color={p.line} step={5} />
+      {/* The ledger: each team's cost against its budget */}
+      <g className={a('in', 5)}>
+        <Card x={380} y={20} w={316} h={210} p={p} r={10} />
+        <Skel x={400} y={38} w={96} p={p} />
+      </g>
+      {bars.map((w, i) => (
+        <g key={i}>
+          <g className={a('in', 6)}>
+            <rect x={400} y={66 + i * 40} width={14} height={14} rx={3} fill={p.line} opacity={0.25 + i * 0.15} />
+            <Skel x={422} y={70 + i * 40} w={36} p={p} />
+          </g>
+          <rect x={470} y={66 + i * 40} width={w} height={14} rx={3} fill={p.line} opacity={0.55} className={a('grow-x', 7)} />
+        </g>
+      ))}
+      <path d="M660 58 V218" stroke={p.amber} strokeWidth={2} strokeDasharray="4 5" className={a('fade', 8)} />
+    </>
+  );
+}
+
+/** A one-page AI use policy: approved tools feed it, its five sections are checked, and it has an owner. */
+function PolicyScene() {
+  const p = LIGHT;
+  const tools = [50, 125, 200];
+  return (
+    <g transform="translate(14 0)">
+      {/* Tools people use: two approved, one not */}
+      {tools.map((y, i) => (
+        <g key={y} className={a('in', 1)}>
+          <rect x={60} y={y - 24} width={120} height={48} rx={10} fill={p.card} stroke={p.cardStroke} strokeWidth={1.5} strokeDasharray={i === 2 ? '4 5' : undefined} />
+          <circle cx={88} cy={y} r={11} stroke={p.line} strokeWidth={2} opacity={i === 2 ? 0.4 : 1} />
+          <Skel x={108} y={y - 3} w={52} p={p} />
+        </g>
+      ))}
+      {tools.slice(0, 2).map((y) => (
+        <path key={y} d={`M180 ${y} C 220 ${y}, 228 ${y + (125 - y) * 0.4}, 262 ${y + (125 - y) * 0.4}`} stroke={p.line} strokeWidth={1.75} pathLength={1} className={a('draw', 2)} />
+      ))}
+      <path d="M180 200 H214 M206 192 l16 16 M222 192 l-16 16" stroke={p.line} strokeWidth={1.75} opacity={0.4} className={a('fade', 2)} />
+      {/* The one-page policy */}
+      <g className={a('in', 2)}>
+        <Card x={264} y={14} w={196} h={224} p={p} r={10} />
+        <rect x={284} y={32} width={110} height={10} rx={5} fill={p.line} opacity={0.8} />
+      </g>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i}>
+          <g className={a('in', 3)}>
+            <rect x={284} y={62 + i * 34} width={18} height={18} rx={4} stroke={p.line} strokeWidth={1.5} fill={p.card} />
+            <Skel x={312} y={68 + i * 34} w={[112, 96, 120, 88, 104][i]} p={p} />
+          </g>
+          <path d={`M288 ${71 + i * 34} l4 4 l7 -8`} stroke={p.line} strokeWidth={2.2} pathLength={1} className={a('draw', 4 + (i > 2 ? 1 : 0))} />
+        </g>
+      ))}
+      {/* An owner who keeps it current */}
+      <path d="M460 125 H540" stroke={p.line} strokeWidth={1.75} pathLength={1} className={a('draw', 6)} />
+      <g className={a('pop', 7)}>
+        <path d="M590 74 L636 92 V124 C 636 152, 616 170, 590 180 C 564 170, 544 152, 544 124 V92 Z" fill={p.card} stroke={p.amber} strokeWidth={3} />
+        <Check x={590} y={126} s={2} color={p.amber} />
+      </g>
+      <g className={a('in', 8)}>
+        <circle cx={590} cy={206} r={7} stroke={p.line} strokeWidth={2} />
+        <path d="M597 206 H624 M616 206 V213 M622 206 V211" stroke={p.line} strokeWidth={2} />
+      </g>
+    </g>
+  );
+}
+
+const ARTICLE_SCENES = {
+  'measure-ai-roi-before-you-build': RoiScene,
+  'where-does-your-ai-money-go': MoneyScene,
+  'ai-use-policy-small-business': PolicyScene,
+} as const;
+
+export const ARTICLE_ART_SLUGS = Object.keys(ARTICLE_SCENES);
+
+/** The diagram at the top of an article. Plays on load (it sits near the top of the page). */
+export function ArticleArt({ slug }: { slug: string }) {
+  const Scene = (ARTICLE_SCENES as Record<string, () => React.ReactElement>)[slug];
+  if (!Scene) return null;
+  return (
+    <div className="article-art" aria-hidden="true">
+      <Svg viewBox="0 0 720 250" className="article-art__svg">
+        <Scene />
+      </Svg>
+    </div>
+  );
+}
+
+/* ----------------------------------------------------------------------------------------------
+ * Posterra pillars without a console screenshot (light, 480 x 300)
+ * -------------------------------------------------------------------------------------------- */
+
+/** Build: a catalog of approved parts, an agent assembled on a canvas, and a review before it goes live. */
+function BuildScene() {
+  const p = LIGHT;
+  const nodes: Array<[number, number]> = [
+    [176, 150],
+    [272, 96],
+    [272, 204],
+    [372, 150],
+  ];
+  return (
+    <>
+      <g className={a('in', 1)}>
+        <Card x={16} y={24} w={100} h={252} p={p} r={10} />
+        {[0, 1, 2, 3, 4].map((i) => (
+          <g key={i}>
+            <rect x={32} y={44 + i * 44} width={22} height={22} rx={5} fill={p.skel} />
+            <Skel x={62} y={52 + i * 44} w={38} p={p} />
+          </g>
+        ))}
+      </g>
+      <g className={a('in', 2)}>
+        <rect x={132} y={24} width={332} height={252} rx={10} fill={p.ground} stroke={p.cardStroke} strokeWidth={1.5} />
+      </g>
+      <path d="M118 66 C 140 66, 136 150, 146 150" stroke={p.line} strokeWidth={1.5} strokeDasharray="3 5" className={a('fade', 3)} />
+      {[
+        [0, 1],
+        [0, 2],
+        [1, 3],
+        [2, 3],
+      ].map(([f, t]) => (
+        <path
+          key={`${f}-${t}`}
+          d={`M${nodes[f][0] + 30} ${nodes[f][1]} C ${nodes[f][0] + 60} ${nodes[f][1]}, ${nodes[t][0] - 60} ${nodes[t][1]}, ${nodes[t][0] - 30} ${nodes[t][1]}`}
+          stroke={p.line}
+          strokeWidth={1.75}
+          pathLength={1}
+          className={a('draw', 4)}
+        />
+      ))}
+      {nodes.map(([x, y], i) => (
+        <g key={i} className={a('in', 3)}>
+          <rect x={x - 30} y={y - 18} width={60} height={36} rx={8} fill={p.card} stroke={p.line} strokeWidth={1.75} />
+          <Skel x={x - 18} y={y - 3} w={36} p={p} />
+        </g>
+      ))}
+      <g className={a('pop', 5)}>
+        <circle cx={430} cy={246} r={20} fill={p.card} stroke={p.amber} strokeWidth={3} />
+        <Check x={430} y={246} s={1.2} color={p.amber} />
+      </g>
+    </>
+  );
+}
+
+/** Connect: apps and agents on one side, models and business systems on the other, one gateway between them. */
+function ConnectScene() {
+  const p = LIGHT;
+  const gate = { x: 240, y: 150 };
+  const left = [70, 150, 230];
+  const right = [54, 118, 182, 246];
+  return (
+    <>
+      {left.map((y, i) => (
+        <g key={y} className={a('in', 1)}>
+          <Card x={20} y={y - 24} w={100} h={48} p={p} r={8} />
+          {i === 1 ? (
+            <g>
+              <circle cx={46} cy={y} r={10} stroke={p.line} strokeWidth={2} />
+              <circle cx={46} cy={y} r={3.5} fill={p.line} />
+            </g>
+          ) : (
+            <rect x={36} y={y - 10} width={20} height={20} rx={4} stroke={p.line} strokeWidth={2} />
+          )}
+          <Skel x={64} y={y - 3} w={40} p={p} />
+        </g>
+      ))}
+      {left.map((y) => (
+        <path key={y} d={`M120 ${y} C 170 ${y}, 170 ${gate.y}, ${gate.x - 32} ${gate.y}`} stroke={p.line} strokeWidth={1.75} pathLength={1} className={a('draw', 2)} />
+      ))}
+      <g className={a('pop', 3)}>
+        <path d={`M${gate.x} ${gate.y - 34} L${gate.x + 30} ${gate.y - 17} V${gate.y + 17} L${gate.x} ${gate.y + 34} L${gate.x - 30} ${gate.y + 17} V${gate.y - 17} Z`} fill={p.card} stroke={p.amber} strokeWidth={3} />
+        <circle cx={gate.x} cy={gate.y} r={7} fill={p.amber} />
+      </g>
+      {right.map((y) => (
+        <path key={y} d={`M${gate.x + 32} ${gate.y} C 310 ${gate.y}, 310 ${y}, 360 ${y}`} stroke={p.line} strokeWidth={1.75} pathLength={1} className={a('draw', 4)} />
+      ))}
+      {right.map((y) => (
+        <g key={y} className={a('in', 5)}>
+          <Card x={360} y={y - 24} w={100} h={48} p={p} r={8} />
+          <Skel x={406} y={y - 3} w={40} p={p} />
+        </g>
+      ))}
+      <g stroke={p.line} strokeWidth={1.75} className={a('in', 5)}>
+        {/* cloud model */}
+        <path d="M378 62 h22 a7 7 0 0 0 0 -14 a10 10 0 0 0 -19 -2 a6 6 0 0 0 -3 16 z" />
+        {/* local model server */}
+        <rect x={378} y={108} width={22} height={9} rx={2} />
+        <rect x={378} y={119} width={22} height={9} rx={2} />
+        {/* business system database */}
+        <ellipse cx={389} cy={174} rx={11} ry={4} />
+        <path d="M378 174 V190 a11 4 0 0 0 22 0 V174" />
+        {/* connector plug */}
+        <path d="M383 236 V242 M395 236 V242 M379 242 H399 V248 a10 8 0 0 1 -20 0 Z M389 256 V260" />
+      </g>
+    </>
+  );
+}
+
+const PILLAR_SCENES = { build: BuildScene, connect: ConnectScene } as const;
+
+export const PILLAR_ART_IDS = Object.keys(PILLAR_SCENES);
+
+/** Illustration for a Posterra pillar that has no console screenshot. Plays when scrolled into view. */
+export function PillarArt({ id }: { id: string }) {
+  const [ref, revealClass] = useReveal<HTMLDivElement>();
+  const Scene = (PILLAR_SCENES as Record<string, () => React.ReactElement>)[id];
+  if (!Scene) return null;
+  return (
+    <div ref={ref} className={`pillar-art reveal${revealClass}`} aria-hidden="true">
+      <Svg viewBox="0 0 480 300" className="pillar-art__svg">
+        <Scene />
+      </Svg>
+    </div>
+  );
+}
+
+export default { HeroArt, IndustryArt, ArticleArt, PillarArt };

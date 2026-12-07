@@ -6,6 +6,7 @@ import ArticleBody from '../components/ArticleBody';
 import CtaBand from '../components/CtaBand';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import NotFoundPage from './NotFoundPage';
+import { ArticleArt } from '../components/Illustrations';
 
 export default function ArticlePage() {
   const { slug } = useParams<{ slug: string }>();
@@ -34,6 +35,7 @@ export default function ArticlePage() {
           <p className="byline muted">
             {`By ${article.author} \u00b7 ${formatArticleDate(article.date)} \u00b7 ${readingMinutes(article)} min read`}
           </p>
+          <ArticleArt slug={article.slug} />
           <ArticleBody body={article.body} />
           <div className="more-insights">
             <h2>More insights</h2>
