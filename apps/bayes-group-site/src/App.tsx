@@ -13,7 +13,6 @@ import PosterraPage from './pages/PosterraPage';
 import PosterraCapabilitiesPage from './pages/PosterraCapabilitiesPage';
 import PosterraArchitecturePage from './pages/PosterraArchitecturePage';
 import InsightsPage from './pages/InsightsPage';
-import ResearchPage from './pages/ResearchPage';
 import ArticlePage from './pages/ArticlePage';
 import ServiceLinePage from './pages/ServiceLinePage';
 import SolutionsPage from './pages/SolutionsPage';
@@ -39,7 +38,8 @@ export function AppRoutes() {
         <Route path='/about' element={<AboutPage />} />
         <Route path='/contact' element={<ContactPage />} />
         <Route path='/insights' element={<InsightsPage />} />
-        <Route path='/insights/research' element={<ResearchPage />} />
+        {/* Research moved onto /insights (founder 2026-12-07); public/_redirects answers 301. */}
+        <Route path='/insights/research' element={<Navigate to='/insights' replace />} />
         <Route path='/insights/:slug' element={<ArticlePage />} />
         <Route path='*' element={<NotFoundPage />} />
       </Route>

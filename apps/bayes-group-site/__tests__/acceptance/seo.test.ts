@@ -21,7 +21,6 @@ const EXPECTED_PAGES: Array<[string, string]> = [
   ['/about', 'About The Bayes Group | Milwaukee AI Consultancy'],
   ['/contact', 'Contact The Bayes Group | Book an AI Consultation'],
   ['/insights', 'AI Insights for Business Leaders | The Bayes Group'],
-  ['/insights/research', 'AI Research and Statistics for Business Leaders | The Bayes Group'],
   // Phase 3 pages
   ['/solutions', 'AI Solutions by Business Problem | The Bayes Group'],
   ['/industries', 'AI for Manufacturing, Financial and Professional Services | The Bayes Group'],

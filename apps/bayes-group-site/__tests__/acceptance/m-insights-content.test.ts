@@ -194,10 +194,11 @@ describe('formatted article dates', () => {
     const main = screen.getByRole('main');
     for (const e of EXPECTED) {
       const others = EXPECTED.filter((o) => o !== e).map((o) => o.title);
+      // Since 2026-12-07 the articles sit under an "Our articles" h2, so their titles are h3.
       const heading = within(main)
-        .getAllByRole('heading', { level: 2 })
+        .getAllByRole('heading', { level: 3 })
         .find((h) => norm(h.textContent) === e.title);
-      if (!heading) throw new Error(`No h2 "${e.title}" on /insights`);
+      if (!heading) throw new Error(`No h3 "${e.title}" on /insights`);
       let card: Element = heading;
       while (
         card.parentElement &&

@@ -16,7 +16,7 @@ export default function ResearchCitation({ page, className }: { page: keyof type
         <p className="research-cite__source">
           Source: <ExternalLink href={r.href}>{r.source}, {r.report}</ExternalLink>
           <span aria-hidden="true"> · </span>
-          <Link to={`/insights/research#${r.id}`}>What the research says</Link>
+          <Link to={`/insights#${r.id}`}>More research</Link>
         </p>
       </div>
     </aside>

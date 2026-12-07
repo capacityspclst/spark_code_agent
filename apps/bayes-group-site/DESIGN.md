@@ -30,7 +30,7 @@ Phase 2 changed the look of every page, rebuilt Home, and introduced the grouped
 
 ## Pages
 - `/`, `/solutions`, `/industries`, `/services`, `/services/fractional-ai-leadership`, `/services/ai-finops-governance`, `/services/agentic-ai-engineering`, `/services/posterra-implementation`, `/posterra`, `/posterra/capabilities`, `/posterra/architecture` (`/products` answers 301 to `/posterra`), `/systems` ("How we build"), `/training`, `/engagements`, `/about`, `/contact`, `/insights` and three articles, `404.html`. An unknown `/services/{slug}` renders Page not found.
-- Prerendering follows `PAGES` in `src/seo.ts`. `sitemap.xml` (21 URLs) and `robots.txt`.
+- Prerendering follows `PAGES` in `src/seo.ts`. `sitemap.xml` (20 URLs) and `robots.txt`.
 
 ## Home (`/`)
 Section letters follow the brief. Content lives in `src/content/home.ts`; the page is `src/pages/HomePage.tsx`.
@@ -80,10 +80,10 @@ Content: `src/content/posterra.ts`; positioning and sources: `docs/posterra-prod
 - **Training:** the banner photo is replaced by the data-grid motif; the catalog has a visually hidden h2.
 - **Contact:** generated photo removed. Topics now follow the service lines (see below).
 
-## Research (Phase 5)
-- **`/insights/research`, "What the research says":** navy hero with breadcrumb (Insights › What the research says), jump links to four themes (AI value and getting to production; Shadow AI and agents; Security and regulation; The cost of AI); a note that findings are in our words, figures as published, publishers don't endorse us, and "Last reviewed"; then a card per finding (source · date, finding as h3, the figures, "Why it matters", the report link in a new tab and the related service or Posterra page). Content: `src/content/research.ts` (R1-R10 of `docs/research-shortlist.md`, founder-approved 2026-12-07).
-- **Citations:** `ResearchCitation` under "What we hear" on Fractional AI Leadership (R1, 95%), Agentic AI Engineering (R2, 5%) and AI FinOps & Governance (R7, 98%), and in Why Posterra (R3, over 90%): the figure, one sentence, the source (new tab) and a link to the finding on the research page.
-- **Insights:** a "What the research says" band under the articles links to the page.
+## Insights and research (Phase 5)
+- **`/insights`:** research first, then our articles (founder 2026-12-07: the independent findings are the more credible, better-known part). Navy hero ("Insights", jump links to the four research themes and "Our articles"); a note that findings are in our words, figures as published, publishers don't endorse us, and "Last reviewed"; four theme sections (AI value and getting to production; Shadow AI and agents; Security and regulation; The cost of AI), each a grid of finding cards (source · date, finding as h3, the figures, "Why it matters", the report link in a new tab and the related service or Posterra page, `id="r1"`...); then "Our articles" (`id="articles"`, article cards with h3 titles). Content: `src/content/research.ts` (R1-R10 of `docs/research-shortlist.md`), `ResearchSections`.
+- **`/insights/research`** (live 2026-12-07 for a few hours) answers 301 to `/insights` (`public/_redirects`; `Navigate` in the app).
+- **Citations:** `ResearchCitation` under "What we hear" on Fractional AI Leadership (R1, 95%), Agentic AI Engineering (R2, 5%) and AI FinOps & Governance (R7, 98%), and in Why Posterra (R3, over 90%): the figure, one sentence, the source (new tab) and "More research" linking to the finding on `/insights`.
 
 ## Accessibility
 See `docs/brand-and-design-system.md` section 8. Page-specific:

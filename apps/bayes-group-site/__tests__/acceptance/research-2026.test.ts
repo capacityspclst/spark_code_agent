@@ -1,7 +1,8 @@
 /**
  * @jest-environment jsdom
  */
-// Phase 5: "What the research says" (/insights/research) and the one-line citations.
+// Phase 5: research findings at the top of /insights (founder 2026-12-07: research first, articles after),
+// /insights/research redirecting there, and the one-line citations.
 // Findings R1-R10 of docs/research-shortlist.md, approved by the founder 2026-12-07; Gartner (R11-R13) dropped.
 import * as React from 'react';
 import { render, screen, within, cleanup } from '@testing-library/react';
@@ -17,7 +18,7 @@ g.scrollTo = jest.fn();
 
 const { MemoryRouter } = require('react-router-dom');
 const { AppRoutes } = require('../../src/App');
-const { PAGES, getPageMeta, buildSitemapXml } = require('../../src/seo');
+const { PAGES, buildSitemapXml } = require('../../src/seo');
 
 const norm = (s: string | null | undefined) => (s || '').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
 function renderAt(p: string) {
@@ -87,19 +88,40 @@ describe('research content', () => {
   });
 });
 
-describe('/insights/research page', () => {
-  test('title, description and sitemap entry', () => {
-    expect((PAGES as any[]).map((p) => p.path)).toContain('/insights/research');
-    expect(getPageMeta('/insights/research').title).toBe('AI Research and Statistics for Business Leaders | The Bayes Group');
-    expect(buildSitemapXml()).toContain('<loc>https://thebayesgroup.com/insights/research</loc>');
+describe('research on /insights', () => {
+  test('no separate research page: /insights/research is a redirect, not a sitemap entry', () => {
+    expect((PAGES as any[]).map((p) => p.path)).not.toContain('/insights/research');
+    expect(buildSitemapXml()).not.toContain('/insights/research');
+    const redirects = require('fs').readFileSync(require('path').join(__dirname, '..', '..', 'public', '_redirects'), 'utf8');
+    expect(redirects).toMatch(/^\/insights\/research \/insights 301$/m);
+    expect(redirects).toMatch(/^\/insights\/research\/ \/insights 301$/m);
+  });
+
+  test('the app sends /insights/research to /insights', () => {
+    renderAt('/insights/research');
+    expect(within(screen.getByRole('main')).getByRole('heading', { level: 1, name: 'Insights' })).toBeTruthy();
+  });
+
+  test('research comes first, then the articles', () => {
+    renderAt('/insights');
+    const main = screen.getByRole('main');
+    const h2s = Array.from(main.querySelectorAll('h2')).map((h) => norm(h.textContent));
+    const firstTheme = h2s.indexOf(RESEARCH_THEMES[0].title);
+    const articles = h2s.indexOf('Our articles');
+    expect(firstTheme).toBeGreaterThanOrEqual(0);
+    expect(articles).toBeGreaterThan(h2s.indexOf(RESEARCH_THEMES[RESEARCH_THEMES.length - 1].title));
+    expect(RESEARCH_THEMES.map((t) => h2s.indexOf(t.title))).toEqual([...RESEARCH_THEMES.keys()].map((k) => firstTheme + k));
+    const jump = within(main).getByRole('navigation', { name: 'Sections on this page' });
+    expect(Array.from(jump.querySelectorAll('a')).map((a) => a.getAttribute('href'))).toEqual([
+      ...RESEARCH_THEMES.map((t) => `#${t.id}`),
+      '#articles',
+    ]);
+    expect(norm(main.textContent)).toContain("The publishers don't endorse The Bayes Group.");
   });
 
   test('renders every finding with its source link, why it matters and the related page', () => {
-    renderAt('/insights/research');
+    renderAt('/insights');
     const main = screen.getByRole('main');
-    expect(within(main).getByRole('heading', { level: 1, name: 'What the research says' })).toBeTruthy();
-    expect(norm(main.textContent)).toContain("The publishers don't endorse The Bayes Group.");
-    for (const t of RESEARCH_THEMES) expect(within(main).getByRole('heading', { level: 2, name: t.title })).toBeTruthy();
     for (const r of RESEARCH) {
       const card = main.querySelector(`#${r.id}`) as HTMLElement;
       expect(card).toBeTruthy();
@@ -113,12 +135,6 @@ describe('/insights/research page', () => {
       expect(ext.getAttribute('rel')).toBe('noopener noreferrer');
       expect(Array.from(card.querySelectorAll('a')).some((a) => a.getAttribute('href') === r.related.to)).toBe(true);
     }
-  });
-
-  test('Insights links to it', () => {
-    renderAt('/insights');
-    const link = within(screen.getByRole('main')).getByRole('link', { name: 'Read the findings' });
-    expect(link.getAttribute('href')).toBe('/insights/research');
   });
 });
 
@@ -138,7 +154,7 @@ describe('citations next to the pitch', () => {
     expect(text).toContain(norm(c.text));
     const hrefs = Array.from(aside.querySelectorAll('a')).map((a) => a.getAttribute('href'));
     expect(hrefs).toContain(r.href);
-    expect(hrefs).toContain(`/insights/research#${r.id}`);
+    expect(hrefs).toContain(`/insights#${r.id}`);
   });
 
   test('Posterra Implementation & Support has no citation', () => {

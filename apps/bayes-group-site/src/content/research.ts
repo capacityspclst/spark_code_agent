@@ -6,7 +6,7 @@
 export const RESEARCH_REVIEWED = { iso: '2026-12-07', label: '7 December 2026' };
 
 export type ResearchItem = {
-  /** Anchor on /insights/research and the shortlist ID (r1 = R1). */
+  /** Anchor on /insights and the shortlist ID (r1 = R1). */
   id: string;
   /** Who published it. */
   source: string;
