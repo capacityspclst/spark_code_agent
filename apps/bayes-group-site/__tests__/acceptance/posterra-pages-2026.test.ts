@@ -177,6 +177,28 @@ describe('/posterra/capabilities', () => {
     }
   });
 
+  test('Beta matches what Posterra marks Beta (founder 2026-12-07), and no blanket testing claim', () => {
+    renderAt('/posterra/capabilities');
+    const main = screen.getByRole('main');
+    const beta = Array.from(main.querySelectorAll('.capability-card'))
+      .filter((c) => c.querySelector('.status-badge--beta'))
+      .map((c) => norm(c.querySelector('h3')!.textContent));
+    expect(beta.sort()).toEqual(['AI estate', 'AI ledger', 'AI usage', 'Connector Hub', 'Model aliases', 'Savings']);
+    for (const c of Array.from(main.querySelectorAll('.capability-card'))) {
+      expect(norm(c.querySelector('.status-badge')!.textContent)).toBe(`Available in ${RELEASE.version}`);
+    }
+    const legend = norm(main.querySelector('.status-legend')!.textContent);
+    expect(legend).toContain('Beta');
+    expect(legend).toContain('checks against real provider accounts');
+    expect(norm(main.textContent)).not.toMatch(/tested against real systems/i);
+    cleanup();
+    renderAt('/posterra');
+    const chips = Array.from(screen.getByRole('main').querySelectorAll('.pillar-card__list li')).map((l) => norm(l.textContent));
+    expect(chips).toContain('AI estate Beta');
+    expect(chips).toContain('AI gateway');
+    expect(norm(screen.getByRole('main').textContent)).not.toMatch(/tested against real systems/i);
+  });
+
   test('documentation links are named for their capability', () => {
     renderAt('/posterra/capabilities');
     const a = screen.getByRole('link', { name: 'Documentation for AI ledger (opens in a new tab)' });
