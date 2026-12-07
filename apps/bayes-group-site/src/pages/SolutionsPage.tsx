@@ -7,6 +7,7 @@ import { getOffering } from '../content/engagements';
 import { IconTile } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
 import ContactBand from '../components/ContactBand';
+import { HeroArt } from '../components/Illustrations';
 
 function serviceOf(id: string): { title: string; to: string } {
   if (id === 'training') return { title: 'Training', to: TRAINING_LINE.link.to };
@@ -22,13 +23,16 @@ export default function SolutionsPage() {
     <div className="solutions-page">
       <section className="page-hero hero band-navy" aria-labelledby="solutions-title">
         <DataGridMotif className="band-motif" />
-        <div className="container band-content">
-          <p className="eyebrow">Solutions</p>
-          <h1 id="solutions-title">Start from your problem</h1>
-          <p className="lead">{SOLUTIONS_INTRO}</p>
-          <p className="band-links">
-            Prefer to browse by sector? <Link to="/industries">See industries</Link>
-          </p>
+        <div className="container band-content page-hero__grid">
+          <div className="page-hero__text">
+            <p className="eyebrow">Solutions</p>
+            <h1 id="solutions-title">Start from your problem</h1>
+            <p className="lead">{SOLUTIONS_INTRO}</p>
+            <p className="band-links">
+              Prefer to browse by sector? <Link to="/industries">See industries</Link>
+            </p>
+          </div>
+          <HeroArt name="solutions" />
         </div>
       </section>
 

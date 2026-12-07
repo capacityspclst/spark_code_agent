@@ -6,6 +6,7 @@ import { OFFERINGS, STAGES } from '../content/engagements';
 import { ArrowIcon, CheckIcon, IconTile } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
 import ContactBand from '../components/ContactBand';
+import { HeroArt } from '../components/Illustrations';
 
 export default function ServicesPage() {
   const { pathname } = useLocation();
@@ -15,10 +16,13 @@ export default function ServicesPage() {
     <div className="services-page">
       <section className="page-hero hero band-navy" aria-labelledby="services-title">
         <DataGridMotif className="band-motif" />
-        <div className="container band-content">
-          <p className="eyebrow">What we do</p>
-          <h1 id="services-title">Services</h1>
-          <p className="services-intro lead">{SERVICES_INTRO}</p>
+        <div className="container band-content page-hero__grid">
+          <div className="page-hero__text">
+            <p className="eyebrow">What we do</p>
+            <h1 id="services-title">Services</h1>
+            <p className="services-intro lead">{SERVICES_INTRO}</p>
+          </div>
+          <HeroArt name="services" />
         </div>
       </section>
 

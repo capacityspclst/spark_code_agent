@@ -122,7 +122,7 @@ States: hover (colour change), active (1px press), focus-visible (3px ring, 2px 
 
 **Cards** (`.card`): white, 1px `--color-border`, radius 8px, `--shadow-1`. Hover raises to `--shadow-2` with a stronger border. Linked cards are whole-card links with one accessible name.
 
-**Bento** (`.bento`, Home capabilities): a 12-column grid at 1024px+. The AI Operations tile is the feature tile with a real Posterra screenshot. The Custom Development tile carries the network illustration from 768px.
+**Bento** (`.bento`, Home capabilities): a 12-column grid at 1024px+. The AI Operations tile is the feature tile with a real Posterra screenshot. The Agentic AI Engineering tile carries the Agentic scene (`HeroArt name="agentic" reveal`) from 768px; it builds when scrolled into view.
 
 **Icon tile** (`.icon-tile`): 48px square, indigo tint, indigo 24px line icon, `aria-hidden`.
 
@@ -146,9 +146,15 @@ All motifs are original inline SVG in `src/components/Motifs.tsx`, coloured from
 | `BellCurveMotif` | Dark bands | Faint overlapping curves |
 | `DataGridMotif` | Page bands, Training banner | 32px grid with node dots, 8 to 14% opacity |
 | `CollaborationLoop` | Home collaboration, Training art | Two loops, people (indigo) and AI (amber), meeting at one point |
-| `NetworkGraph` | Custom Development tile and section | Systems joined through one orchestrating hub |
+| `NetworkGraph` | Not used since 2026-12-07 (the Home tile now uses the Agentic scene) | Systems joined through one orchestrating hub |
 | `BellCurveIllustration` | 404 page | Small prior and posterior |
 | `ArchitectureDiagram` | Systems page | The reference architecture, light and dark palettes |
+| `HeroArt` (`src/components/Illustrations.tsx`) | Home Agentic AI Engineering tile (with `reveal`); page headers: Services, Fractional AI Leadership, Agentic AI Engineering, Engagements, Industries, Solutions, Insights, Training, About | One scene per page on the navy instrument panel: four service lines around one hub; value/effort matrix and roadmap; documents to agent to systems with a human approval step; Start/Build/Run steps; five sectors around one method; tangled inputs to one clear choice; report, trend and a closer look; lead, core and specialists; one learning path, three rooms. Beside the text from 768px, hidden on phones |
+| `IndustryArt` | Industries, under each industry's introduction | Light scenes: plant to forecast with a maintenance flag; documents, shield and risk bars; inbox to agent to client folders; stocked shelves and a demand forecast; storefront and a laptop trend |
+
+**Illustration rules.** Indigo line work, amber for the one thing that matters in each scene, rounded cards with bars standing in for text. No words, people, robots, brains or circuit boards. Decorative (`aria-hidden`); the meaning is in the page text.
+
+**Engagements timeline.** Indicative durations from `TIMELINE` in `src/content/engagements.ts`, drawn as SVG bars (the CSP forbids style attributes): 0 to 8 weeks fill 80% of the track, the rest is "ongoing"; solid to the shortest duration, tinted to the longest; monthly work as month blocks fading out; "scoped with you" as a dashed outline. Stage colours: Start indigo, Build amber, Run navy.
 
 **Photography.** Only the founder portrait (real, 600 × 600 with a 320 × 320 variant) and real Posterra screenshots (1300 × 813, dated filenames). Every image has width and height attributes, `loading="lazy"` below the fold and `decoding="async"`.
 
@@ -163,7 +169,7 @@ All motifs are original inline SVG in `src/components/Motifs.tsx`, coloured from
 | `--ease-standard` | `cubic-bezier(0.2, 0, 0, 1)` | Default |
 | `--ease-emphasized` | `cubic-bezier(0.3, 0, 0, 1)` | Larger moves |
 
-The hero chart animates once on load: the prior fades in, the evidence dots arrive one by one, the posterior draws. Keyframes are written so the final state is the default (`animation-fill-mode: backwards`). Under `prefers-reduced-motion: reduce`, every animation and transition is off and the chart is shown complete. Nothing loops, nothing parallaxes, nothing autoplays.
+The hero chart animates once on load: the prior fades in, the evidence dots arrive one by one, the posterior draws. The page-header illustrations use the same language (`ha-*` classes in `global.css`): each scene builds once on load in story order (cards rise in, lines draw themselves, bars grow from their base, the amber focal point arrives last with a small pop), in under three seconds. The industry illustrations and the Engagements timeline do the same when they scroll into view (`useReveal`); if they are already on screen at load they stay still rather than flash. Keyframes are written so the final state is the default (`animation-fill-mode: backwards`). Under `prefers-reduced-motion: reduce`, every animation and transition is off and the chart is shown complete. Nothing loops, nothing parallaxes, nothing autoplays.
 
 ## 8. Accessibility rules
 

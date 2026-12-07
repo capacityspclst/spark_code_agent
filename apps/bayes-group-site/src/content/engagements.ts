@@ -213,3 +213,28 @@ export const NOT_SURE = {
 export function getOffering(id: string): Offering | undefined {
   return OFFERINGS.find((o) => o.id === id);
 }
+
+/*
+ * Engagements timeline: the approved indicative durations above, drawn as bars (weeks).
+ * weeks: [shortest, longest]. 'monthly' runs on for an agreed term; 'scoped' has no standard length.
+ */
+export type TimelineSpan = { kind: 'weeks'; weeks: [number, number] } | { kind: 'monthly' } | { kind: 'scoped' };
+
+export const TIMELINE = {
+  eyebrow: 'At a glance',
+  heading: 'How long each engagement runs',
+  intro: 'Indicative durations, in weeks. Every engagement is scoped with you before it begins.',
+  maxWeeks: 8,
+  spans: {
+    'executive-ai-workshop': { kind: 'weeks', weeks: [0.1, 0.2] },
+    'ai-opportunity-assessment': { kind: 'weeks', weeks: [1, 2] },
+    'ai-spend-governance-assessment': { kind: 'weeks', weeks: [2, 4] },
+    'ai-strategy-jumpstart': { kind: 'weeks', weeks: [2, 4] },
+    'agentic-ai-accelerator': { kind: 'weeks', weeks: [4, 8] },
+    'private-ai-deployment': { kind: 'scoped' },
+    'posterra-implementation': { kind: 'weeks', weeks: [2, 4] },
+    'fractional-chief-ai-officer': { kind: 'monthly' },
+    'managed-ai-operations': { kind: 'monthly' },
+    'managed-ai-engineering': { kind: 'monthly' },
+  } as Record<string, TimelineSpan>,
+};

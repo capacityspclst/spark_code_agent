@@ -4,17 +4,12 @@ import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { getServiceLine, SUPPORTING } from '../content/portfolio';
 import { getOffering } from '../content/engagements';
 import { ArrowIcon, CheckIcon, ClockIcon, IconTile } from '../components/Icons';
-import { DataGridMotif, ServiceArt } from '../components/Motifs';
+import { DataGridMotif } from '../components/Motifs';
 import ContactBand from '../components/ContactBand';
 import NotFoundPage from './NotFoundPage';
 import ResearchCitation from '../components/ResearchCitation';
+import { HeroArt } from '../components/Illustrations';
 
-const ART: Record<string, string> = {
-  'fractional-ai-leadership': 'enablement',
-  'ai-finops-governance': 'ai-operations',
-  'agentic-ai-engineering': 'custom-development',
-  'posterra-implementation': 'posterra',
-};
 
 export default function ServiceLinePage() {
   const { slug = '' } = useParams();
@@ -58,7 +53,7 @@ export default function ServiceLinePage() {
               />
             </div>
           ) : (
-            <ServiceArt kind={ART[line.slug]} className="service-hero__art" />
+            <HeroArt name={line.slug === 'agentic-ai-engineering' ? 'agentic' : 'leadership'} className="service-hero__art" />
           )}
         </div>
       </section>

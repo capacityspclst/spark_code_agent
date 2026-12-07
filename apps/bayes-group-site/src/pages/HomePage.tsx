@@ -17,7 +17,8 @@ import { ArrowIcon, CheckIcon, IconTile } from '../components/Icons';
 import type { IconName } from '../components/Icons';
 import ArticleCard from '../components/ArticleCard';
 import { ARTICLES } from '../content/insights';
-import { BellCurveMotif, CollaborationLoop, DataGridMotif, EvidenceUpdateChart, ServiceArt } from '../components/Motifs';
+import { BellCurveMotif, CollaborationLoop, DataGridMotif, EvidenceUpdateChart } from '../components/Motifs';
+import { HeroArt } from '../components/Illustrations';
 
 const CAPABILITY_ICONS: Record<string, IconName> = {
   'ai-operations': 'gauge',
@@ -121,7 +122,7 @@ export default function HomePage() {
                     Learn more<span className="visually-hidden"> about {c.title}</span> <ArrowIcon />
                   </Link>
                 </div>
-                {c.id === 'custom-development' && <ServiceArt kind="custom-development" className="bento__art" />}
+                {c.id === 'custom-development' && <HeroArt name="agentic" reveal className="bento__art" />}
                 {c.image && (
                   <div className="bento__media">
                     <img
