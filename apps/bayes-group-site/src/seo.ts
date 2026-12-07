@@ -27,6 +27,7 @@ export const PAGES: PageMeta[] = [
   { path: '/posterra/capabilities', title: 'Posterra Capabilities: Build, Connect, Observe, Govern, Optimize | The Bayes Group', description: 'Every Posterra capability that ships today, from the agent builder and AI gateway to policies, the AI ledger and compliance evidence, with its documentation and roadmap.' },
   { path: '/posterra/architecture', title: 'Posterra Architecture, Deployment and Integrations | The Bayes Group', description: 'How Posterra sits between your people, models and systems, what it needs to see each part, where it runs, and what it connects to.' },
   { path: '/insights', title: 'AI Insights for Business Leaders | The Bayes Group', description: 'Practical, evidence-driven articles on putting AI to work: measuring ROI, controlling AI spend and writing an AI policy your team will follow.' },
+  { path: '/insights/research', title: 'AI Research and Statistics for Business Leaders | The Bayes Group', description: 'What independent research says about AI returns, shadow AI, security, regulation and AI spend, with each finding linked to the original report.' },
 ];
 export const NOT_FOUND_PAGE: PageMeta = {
   path: '/404',

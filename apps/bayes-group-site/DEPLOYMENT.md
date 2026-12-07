@@ -22,6 +22,7 @@
 - `dist/posterra/capabilities/index.html`
 - `dist/posterra/architecture/index.html`
 - `dist/insights/index.html`
+- `dist/insights/research/index.html`
 - `dist/insights/measure-ai-roi-before-you-build/index.html`
 - `dist/insights/where-does-your-ai-money-go/index.html`
 - `dist/insights/ai-use-policy-small-business/index.html`
@@ -56,7 +57,7 @@ The live site runs on Cloudflare Workers static assets, built by Workers Builds 
 `.github/workflows/bayes-site-ci.yml` (at the repository root) runs on every pull request to `main` that changes this app: a gitleaks secret scan (the binary's checksum is verified), `npm ci`, the type check, the tests and the build. It also runs `npm audit --omit=dev`, report only until the known react-router advisories are fixed (Phase 7). Actions are pinned to commit SHAs and the job can only read the repository. To make it a gate, protect `main` in GitHub: require a pull request, and require the status check `checks` from `bayes-site-ci` to pass before merging. A merge to `main` is what deploys, so nothing reaches thebayesgroup.com without passing these checks.
 
 ## SEO files
-`dist/` also contains `robots.txt` (allows everything and points to the sitemap), `sitemap.xml` (generated at build by the prerender step; it lists the eight pages at https://thebayesgroup.com: `/`, `/services`, `/posterra`, `/systems`, `/training`, `/engagements`, `/about`, `/contact`, plus `/insights` and the three articles `/insights/measure-ai-roi-before-you-build`, `/insights/where-does-your-ai-money-go` and `/insights/ai-use-policy-small-business`), `favicon.svg` (linked from every page), `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `images/og-card.png` (the link-sharing card) and `dist/images/` (holds the site's photos). All of these except `sitemap.xml` are copied from `public/`.
+`dist/` also contains `robots.txt` (allows everything and points to the sitemap), `sitemap.xml` (generated at build by the prerender step; it lists the eight pages at https://thebayesgroup.com: `/`, `/services`, `/posterra`, `/systems`, `/training`, `/engagements`, `/about`, `/contact`, plus `/insights`, the research page `/insights/research` and the three articles `/insights/measure-ai-roi-before-you-build`, `/insights/where-does-your-ai-money-go` and `/insights/ai-use-policy-small-business`), `favicon.svg` (linked from every page), `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `images/og-card.png` (the link-sharing card) and `dist/images/` (holds the site's photos). All of these except `sitemap.xml` are copied from `public/`.
 
 ## Redirects
 `public/_redirects` (copied to `dist/_redirects`) answers `/products` and `/products/` with a 301 to `/posterra`, the Posterra overview's address since Phase 4. The app also sends `/products` to `/posterra` in the browser, for in-app links and local preview servers that ignore `_redirects`. After a deploy, check: `curl -sI https://thebayesgroup.com/products` returns `301` with `location: /posterra`.

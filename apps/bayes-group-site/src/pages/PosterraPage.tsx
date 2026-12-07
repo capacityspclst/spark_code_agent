@@ -9,6 +9,7 @@ import { DataGridMotif } from '../components/Motifs';
 import ContactBand from '../components/ContactBand';
 import PosterraNav from '../components/PosterraNav';
 import ExternalLink from '../components/ExternalLink';
+import ResearchCitation from '../components/ResearchCitation';
 
 
 export default function PosterraPage() {
@@ -57,6 +58,7 @@ export default function PosterraPage() {
             {PROBLEM.text.map((t) => (
               <p key={t}>{t}</p>
             ))}
+            <ResearchCitation page="posterra" />
           </div>
         </div>
       </section>
