@@ -6,7 +6,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import * as React from 'react';
-import { render, screen, within, cleanup, fireEvent } from '@testing-library/react';
+import { render, screen, within, cleanup, fireEvent, act } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {
   HERO,
@@ -30,6 +30,7 @@ g.scrollTo = jest.fn();
 
 const { MemoryRouter } = require('react-router-dom');
 const { AppRoutes } = require('../../src/App');
+const { HOVER_OPEN_MS, HOVER_CLOSE_MS } = require('../../src/components/Header');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 
@@ -356,6 +357,74 @@ describe('header navigation', () => {
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
     expect(menu.hidden).toBe(true);
     expect(document.activeElement).toBe(toggle);
+  });
+
+  describe('with a mouse, the menus open on hover', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => jest.useRealTimers());
+    const setup = () => {
+      const user = userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+      renderAt('/');
+      const nav = screen.getByRole('navigation', { name: 'Main' });
+      const item = (label: string) => within(nav).getByRole('button', { name: `${label} pages` });
+      return { user, nav, item, wrap: (label: string) => item(label).closest('.nav-item') as HTMLElement };
+    };
+    const wait = (ms: number) => act(() => void jest.advanceTimersByTime(ms));
+
+    test('after a short rest, and closes shortly after the pointer leaves', async () => {
+      const { user, item, wrap } = setup();
+      await user.hover(wrap('Services'));
+      expect(item('Services').getAttribute('aria-expanded')).toBe('false');
+      await wait(HOVER_OPEN_MS);
+      expect(item('Services').getAttribute('aria-expanded')).toBe('true');
+      // Moving into the menu keeps it open.
+      const menu = document.getElementById(item('Services').getAttribute('aria-controls')!)!;
+      await user.hover(within(menu).getAllByRole('link')[1]);
+      await wait(HOVER_CLOSE_MS * 2);
+      expect(item('Services').getAttribute('aria-expanded')).toBe('true');
+      await user.unhover(wrap('Services'));
+      expect(item('Services').getAttribute('aria-expanded')).toBe('true');
+      await wait(HOVER_CLOSE_MS);
+      expect(item('Services').getAttribute('aria-expanded')).toBe('false');
+    });
+
+    test('passing over a section without resting opens nothing', async () => {
+      const { user, item, wrap } = setup();
+      await user.hover(wrap('Services'));
+      await wait(HOVER_OPEN_MS / 2);
+      await user.unhover(wrap('Services'));
+      await wait(HOVER_OPEN_MS * 2);
+      expect(item('Services').getAttribute('aria-expanded')).toBe('false');
+    });
+
+    test('a click on the chevron of a hovered menu keeps it open after the pointer leaves', async () => {
+      const { user, item, wrap } = setup();
+      await user.hover(wrap('Services'));
+      await wait(HOVER_OPEN_MS);
+      await user.click(item('Services'));
+      expect(item('Services').getAttribute('aria-expanded')).toBe('true');
+      await user.unhover(wrap('Services'));
+      await wait(HOVER_CLOSE_MS * 2);
+      expect(item('Services').getAttribute('aria-expanded')).toBe('true');
+    });
+
+    test('opening one menu closes the other', async () => {
+      const { user, item, wrap } = setup();
+      await user.click(item('Services'));
+      expect(item('Services').getAttribute('aria-expanded')).toBe('true');
+      await user.hover(wrap('Posterra'));
+      await wait(HOVER_OPEN_MS);
+      expect(item('Posterra').getAttribute('aria-expanded')).toBe('true');
+      expect(item('Services').getAttribute('aria-expanded')).toBe('false');
+    });
+
+    test('touch does not open on hover (a tap on the chevron still does)', async () => {
+      const { item, wrap } = setup();
+      fireEvent.pointerOver(wrap('Services'), { pointerType: 'touch' });
+      fireEvent.pointerEnter(wrap('Services'), { pointerType: 'touch' });
+      await wait(HOVER_OPEN_MS * 2);
+      expect(item('Services').getAttribute('aria-expanded')).toBe('false');
+    });
   });
 
   test('a click outside closes the submenu', async () => {
