@@ -254,7 +254,7 @@ export const SUPPORTING = {
 export const TRAINING_LINE = {
   id: 'training',
   title: 'AI Education & Workforce Enablement',
-  text: 'Executive briefings, team workshops and hands-on technical training, built for the people in the room.',
+  text: 'Executive briefings, team workshops and hands-on technical training, fully customized and presented by trained, professional educators.',
   icon: 'graduation' as IconName,
   link: { label: 'See training', to: '/training' },
 };

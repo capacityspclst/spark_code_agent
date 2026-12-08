@@ -68,7 +68,7 @@ export const CAPABILITIES = {
     {
       id: 'training',
       title: 'Training',
-      text: 'Executive briefings, team workshops and hands-on technical training.',
+      text: 'Executive briefings, team workshops and hands-on technical training, customized to your team.',
       tags: ['Executives', 'Teams', 'Engineers'],
       to: '/training',
       feature: false,

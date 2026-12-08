@@ -12,7 +12,7 @@ const ROOT = path.resolve(__dirname, '..', '..');
 
 const HOME_D =
   'AI consulting, custom development and AI operations in Milwaukee and across the US: we build AI systems and help you track, govern and cut AI spend.';
-const TRAINING_D = 'Practical AI courses for executives, managers and technical teams, taught by a working data scientist.';
+const TRAINING_D = 'AI training for executives, managers and technical teams, fully customized to your needs and presented by trained, professional educators.';
 const ABOUT_D =
   'The Bayes Group is an AI consultancy based in Milwaukee, Wisconsin: senior-led engagements, the expertise each project needs, and the values that guide our work.';
 
