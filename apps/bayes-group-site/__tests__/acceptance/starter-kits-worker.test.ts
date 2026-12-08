@@ -5,7 +5,8 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { TERMS_VERSION } from '../../src/content/starterKits';
-import { handleKitDownload, resetSchemaCache, SCHEMA, KIT_API_PATH, type KitApiEnv } from '../../worker/starterKitApi';
+import { SKILL_TERMS_VERSION } from '../../src/content/skillBuilder';
+import { handleKitDownload, handleSkillDownload, resetSchemaCache, SCHEMA, SKILL_SCHEMA, KIT_API_PATH, SKILL_API_PATH, type KitApiEnv } from '../../worker/starterKitApi';
 import worker from '../../worker/index';
 
 type Run = { sql: string; values: unknown[] };
@@ -100,6 +101,43 @@ describe('POST /api/starter-kits/download', () => {
   });
 });
 
+describe('POST /api/skill-builder/download', () => {
+  const SKILL = { email: 'Dana@Lakeside.Test', tool: 'copilot', accepted: true, termsVersion: SKILL_TERMS_VERSION, updates: false, website: '' };
+  const skillReq = (body: unknown) =>
+    new Request(`https://thebayesgroup.com${SKILL_API_PATH}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: 'https://thebayesgroup.com', 'CF-Connecting-IP': '203.0.113.9' },
+      body: JSON.stringify(body),
+    });
+
+  test('records the email, AI tool, terms version, opt-in and time in its own table', async () => {
+    const { db, runs } = fakeDb();
+    const res = await handleSkillDownload(skillReq(SKILL), { DB: db }, new Date('2026-12-08T16:00:00Z'));
+    expect(res.status).toBe(200);
+    expect(runs[0].sql).toBe(SKILL_SCHEMA);
+    expect(runs[1].sql).toContain('INSERT INTO skill_builder_downloads (created_at, email, tool,');
+    expect(runs[1].values).toEqual(['2026-12-08T16:00:00.000Z', 'dana@lakeside.test', 'copilot', SKILL_TERMS_VERSION, 0]);
+  });
+
+  test('each tool checks its own field, list and terms version', async () => {
+    const { db, runs } = fakeDb();
+    expect(await (await handleSkillDownload(skillReq({ ...SKILL, tool: 'emacs' }), { DB: db })).json()).toEqual({ ok: false, error: 'tool' });
+    expect(await (await handleSkillDownload(skillReq({ ...SKILL, tool: undefined, kit: 'faq-assistant' }), { DB: db })).json()).toEqual({ ok: false, error: 'tool' });
+    expect((await handleSkillDownload(skillReq({ ...SKILL, termsVersion: '2020-01-01' }), { DB: db })).status).toBe(409);
+    expect(await (await handleKitDownload(req({ ...GOOD, kit: undefined, tool: 'copilot' }), { DB: db })).json()).toEqual({ ok: false, error: 'kit' });
+    expect(runs).toHaveLength(0);
+  });
+
+  test('the table is created once per Worker instance, separately from the kits table', async () => {
+    const { db, runs } = fakeDb();
+    await handleSkillDownload(skillReq(SKILL), { DB: db });
+    await handleSkillDownload(skillReq(SKILL), { DB: db });
+    await handleKitDownload(req(GOOD), { DB: db });
+    expect(runs.filter((r) => r.sql === SKILL_SCHEMA)).toHaveLength(1);
+    expect(runs.filter((r) => r.sql === SCHEMA)).toHaveLength(1);
+  });
+});
+
 describe('the Worker', () => {
   const assets = { fetch: jest.fn(async () => new Response('static')) };
 
@@ -107,6 +145,12 @@ describe('the Worker', () => {
     const { db } = fakeDb();
     const env = { ASSETS: assets, DB: db };
     expect((await worker.fetch(req(GOOD), env)).status).toBe(200);
+    const skill = new Request(`https://thebayesgroup.com${SKILL_API_PATH}`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Origin: 'https://thebayesgroup.com' },
+      body: JSON.stringify({ email: 'a@b.test', tool: 'cursor', accepted: true, termsVersion: SKILL_TERMS_VERSION }),
+    });
+    expect((await worker.fetch(skill, env)).status).toBe(200);
     const other = await worker.fetch(new Request('https://thebayesgroup.com/api/other'), env);
     expect(other.status).toBe(404);
     expect(await (await worker.fetch(new Request('https://thebayesgroup.com/services'), env)).text()).toBe('static');

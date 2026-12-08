@@ -6,7 +6,7 @@ export const COPYRIGHT = '\u00a9 2026 The Bayes Group LLC';
 export const CONTACT_EMAIL = 'info@thebayesgroup.com';
 export type NavItem = { label: string; to: string; children?: { label: string; to: string; description?: string }[]; match?: string[] };
 
-// Primary navigation. Industries sits under Solutions to keep the bar to six items. Posterra lives at /posterra (Phase 4).
+// Primary navigation. Industries sits under Solutions. Posterra lives at /posterra (Phase 4). Free tools added 2026-12-08.
 export const NAV: NavItem[] = [
   {
     label: 'Solutions',
@@ -41,6 +41,16 @@ export const NAV: NavItem[] = [
       { label: 'Architecture and deployment', to: '/posterra/architecture', description: 'Where it sits, what it needs, where it runs' },
       { label: 'Starter kits', to: '/posterra/starter-kits', description: 'Build an agent to download and try, free' },
       { label: 'Implementation and support', to: '/services/posterra-implementation', description: 'Posterra deployed and run with you' },
+    ],
+  },
+  {
+    label: 'Free tools',
+    to: '/tools',
+    match: ['/tools'],
+    children: [
+      { label: 'All free tools', to: '/tools', description: 'Build it in your browser, then download it' },
+      { label: 'Skill builder', to: '/tools/skill-builder', description: 'Skills for Claude, Codex, Copilot, Cursor and Gemini CLI' },
+      { label: 'Starter kits', to: '/posterra/starter-kits', description: 'AI agents to download and run in Langflow' },
     ],
   },
   { label: 'Training', to: '/training' },

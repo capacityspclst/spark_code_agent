@@ -42,6 +42,8 @@ const NAV: Array<[string, string]> = [
   ['Architecture and deployment', '/posterra/architecture'],
   ['Starter kits', '/posterra/starter-kits'],
   ['Implementation and support', '/services/posterra-implementation'],
+  ['Free tools', '/tools'],
+  ['Skill builder', '/tools/skill-builder'],
   ['Training', '/training'],
   ['Insights', '/insights'],
   ['About', '/about'],
@@ -64,6 +66,7 @@ const FOOTER_LINKS: Array<[string, string]> = [
   ['Starter kits', '/posterra/starter-kits'],
   ['About', '/about'],
   ['Insights', '/insights'],
+  ['Free tools', '/tools'],
   ['Contact', '/contact'],
   ['Privacy', '/privacy'],
 ];
@@ -149,8 +152,9 @@ describe('mobile menu', () => {
     const panel = document.getElementById(controlsId as string);
     expect(panel).not.toBeNull();
     for (const [label, to] of NAV) {
-      const link = within(panel as HTMLElement).getByRole('link', { name: label });
-      expect(link.getAttribute('href')).toBe(to);
+      // Starter kits sits under both Posterra and Free tools.
+      const links = within(panel as HTMLElement).getAllByRole('link', { name: label });
+      expect(links.every((l) => l.getAttribute('href') === to)).toBe(true);
     }
     const cta = within(panel as HTMLElement).getByRole('link', { name: 'Book a consultation' });
     expect(cta.getAttribute('href')).toBe('/contact');

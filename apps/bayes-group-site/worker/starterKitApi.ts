@@ -1,9 +1,12 @@
 import { STARTER_KITS, TERMS_VERSION } from '../src/content/starterKits';
+import { SKILL_TARGETS, SKILL_TERMS_VERSION } from '../src/content/skillBuilder';
 
 /*
- * POST /api/starter-kits/download: records who downloaded which starter kit and that they accepted the terms.
- * The kit itself is built in the visitor's browser; nothing they typed into it reaches us. Stored: email, kit,
- * terms version, the opt-in for news, and the time. Not stored: IP address, browser details, kit settings.
+ * The free tools' download records. Both tools build their files in the visitor's browser; nothing typed into them
+ * reaches us. Each POST records only the email, which kit or AI tool was chosen, the terms version, the opt-in for
+ * news and the time. Not stored: IP address, browser details, anything the visitor typed into the tool.
+ *   POST /api/starter-kits/download   table starter_kit_downloads   (field "kit")
+ *   POST /api/skill-builder/download  table skill_builder_downloads (field "tool")
  * The records live in the site's own Cloudflare D1 database (binding DB); see DEPLOYMENT.md.
  */
 
@@ -13,21 +16,30 @@ export type RateLimiterLike = { limit(o: { key: string }): Promise<{ success: bo
 export type KitApiEnv = { DB?: D1Like; KIT_LIMIT?: RateLimiterLike };
 
 export const KIT_API_PATH = '/api/starter-kits/download';
+export const SKILL_API_PATH = '/api/skill-builder/download';
 export const ALLOWED_ORIGINS = ['https://thebayesgroup.com', 'https://www.thebayesgroup.com'];
 const MAX_BODY = 4096;
-const KIT_IDS = new Set<string>(STARTER_KITS.map((k) => k.id));
 
-export const SCHEMA = `CREATE TABLE IF NOT EXISTS starter_kit_downloads (
+/** One free tool's download record: where it is stored, which field names the choice, and the accepted values. */
+type Product = { table: string; field: 'kit' | 'tool'; column: string; allowed: Set<string>; termsVersion: string; schema: string };
+
+const schemaFor = (table: string, column: string) => `CREATE TABLE IF NOT EXISTS ${table} (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   created_at TEXT NOT NULL,
   email TEXT NOT NULL,
-  kit TEXT NOT NULL,
+  ${column} TEXT NOT NULL,
   terms_version TEXT NOT NULL,
   terms_accepted INTEGER NOT NULL,
   updates_opt_in INTEGER NOT NULL
 )`;
 
-let schemaReady = false;
+export const SCHEMA = schemaFor('starter_kit_downloads', 'kit');
+export const SKILL_SCHEMA = schemaFor('skill_builder_downloads', 'tool');
+
+const KITS: Product = { table: 'starter_kit_downloads', field: 'kit', column: 'kit', allowed: new Set(STARTER_KITS.map((k) => k.id)), termsVersion: TERMS_VERSION, schema: SCHEMA };
+const SKILLS: Product = { table: 'skill_builder_downloads', field: 'tool', column: 'tool', allowed: new Set(SKILL_TARGETS.map((t) => t.id)), termsVersion: SKILL_TERMS_VERSION, schema: SKILL_SCHEMA };
+
+const schemaReady = new Set<string>();
 
 function reply(status: number, body: Record<string, unknown>): Response {
   return new Response(JSON.stringify(body), {
@@ -44,7 +56,15 @@ export function isValidEmail(s: unknown): s is string {
   return typeof s === 'string' && s.length <= 254 && /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/.test(s);
 }
 
-export async function handleKitDownload(req: Request, env: KitApiEnv, now = new Date()): Promise<Response> {
+export function handleKitDownload(req: Request, env: KitApiEnv, now = new Date()): Promise<Response> {
+  return handleDownload(KITS, req, env, now);
+}
+
+export function handleSkillDownload(req: Request, env: KitApiEnv, now = new Date()): Promise<Response> {
+  return handleDownload(SKILLS, req, env, now);
+}
+
+async function handleDownload(product: Product, req: Request, env: KitApiEnv, now: Date): Promise<Response> {
   if (req.method !== 'POST') return reply(405, { ok: false, error: 'method' });
   const origin = req.headers.get('Origin');
   if (!origin || !ALLOWED_ORIGINS.includes(origin)) return reply(403, { ok: false, error: 'origin' });
@@ -65,9 +85,10 @@ export async function handleKitDownload(req: Request, env: KitApiEnv, now = new 
 
   const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
   if (!isValidEmail(email)) return reply(400, { ok: false, error: 'email' });
-  if (typeof body.kit !== 'string' || !KIT_IDS.has(body.kit)) return reply(400, { ok: false, error: 'kit' });
+  const choice = body[product.field];
+  if (typeof choice !== 'string' || !product.allowed.has(choice)) return reply(400, { ok: false, error: product.field });
   if (body.accepted !== true) return reply(400, { ok: false, error: 'terms' });
-  if (body.termsVersion !== TERMS_VERSION) return reply(409, { ok: false, error: 'terms-version' });
+  if (body.termsVersion !== product.termsVersion) return reply(409, { ok: false, error: 'terms-version' });
 
   if (env.KIT_LIMIT) {
     const key = req.headers.get('CF-Connecting-IP') || 'unknown';
@@ -77,14 +98,15 @@ export async function handleKitDownload(req: Request, env: KitApiEnv, now = new 
   if (!env.DB) return reply(503, { ok: false, error: 'unavailable' });
 
   try {
-    if (!schemaReady) {
-      await env.DB.prepare(SCHEMA).run();
-      schemaReady = true;
+    if (!schemaReady.has(product.table)) {
+      await env.DB.prepare(product.schema).run();
+      schemaReady.add(product.table);
     }
+    // Table and column names come from the constants above, never from the request.
     await env.DB.prepare(
-      'INSERT INTO starter_kit_downloads (created_at, email, kit, terms_version, terms_accepted, updates_opt_in) VALUES (?, ?, ?, ?, 1, ?)',
+      `INSERT INTO ${product.table} (created_at, email, ${product.column}, terms_version, terms_accepted, updates_opt_in) VALUES (?, ?, ?, ?, 1, ?)`,
     )
-      .bind(now.toISOString(), email, body.kit, TERMS_VERSION, body.updates === true ? 1 : 0)
+      .bind(now.toISOString(), email, choice, product.termsVersion, body.updates === true ? 1 : 0)
       .run();
   } catch {
     return reply(503, { ok: false, error: 'unavailable' });
@@ -94,5 +116,5 @@ export async function handleKitDownload(req: Request, env: KitApiEnv, now = new 
 
 /** For tests: forget that the table was created. */
 export function resetSchemaCache(): void {
-  schemaReady = false;
+  schemaReady.clear();
 }
