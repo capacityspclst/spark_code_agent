@@ -35,7 +35,7 @@ JSON_KEYS = {
 def request(method: str, path: str, token: str, body: bytes | None = None, ctype: str = "application/json") -> dict:
     req = urllib.request.Request(URL + path, data=body, method=method, headers={"Authorization": f"Bearer {token}", "Content-Type": ctype})
     try:
-        with urllib.request.urlopen(req, timeout=600) as r:
+        with urllib.request.urlopen(req, timeout=int(os.environ.get("RUN_TIMEOUT", "600"))) as r:
             return json.load(r)
     except urllib.error.HTTPError as e:
         return {"error": e.code, "detail": e.read().decode()[:2000]}
