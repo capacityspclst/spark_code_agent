@@ -1,5 +1,6 @@
 export const SITE_URL = 'https://thebayesgroup.com';
 export const SITE_NAME = 'The Bayes Group';
+export const LINKEDIN_URL = 'https://www.linkedin.com/company/the-bayes-group/';
 
 export interface PageMeta {
   path: string;
@@ -83,6 +84,7 @@ export function buildJsonLd(pathname: string): string {
         { '@type': 'Country', name: 'United States' },
       ],
       founder: { '@id': FOUNDER_ID },
+      sameAs: [LINKEDIN_URL],
       knowsAbout: ['Artificial intelligence', 'Machine learning', 'Data science', 'AI governance', 'AI training', 'Agentic AI', 'AI operations', 'AI cost management'],
     },
     {

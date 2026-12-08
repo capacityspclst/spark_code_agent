@@ -4,6 +4,7 @@ export const FOOTER_LINE = 'Fractional AI leadership, AI FinOps and governance, 
 export const LOCATION_LINE = 'Based in Milwaukee, Wisconsin. Working with clients across the US.';
 export const COPYRIGHT = '\u00a9 2026 The Bayes Group LLC';
 export const CONTACT_EMAIL = 'info@thebayesgroup.com';
+export { LINKEDIN_URL } from '../seo';
 export type NavItem = { label: string; to: string; children?: { label: string; to: string; description?: string }[]; match?: string[] };
 
 // Primary navigation. Industries sits under Solutions. Posterra lives at /posterra (Phase 4). Free tools added 2026-12-08.

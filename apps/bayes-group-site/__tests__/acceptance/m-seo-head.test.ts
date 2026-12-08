@@ -94,6 +94,7 @@ const ORG = {
     { '@type': 'Country', name: 'United States' },
   ],
   founder: { '@id': 'https://thebayesgroup.com/about#founder' },
+  sameAs: ['https://www.linkedin.com/company/the-bayes-group/'],
   knowsAbout: [
     'Artificial intelligence',
     'Machine learning',
