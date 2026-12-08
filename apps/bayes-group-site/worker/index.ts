@@ -1,4 +1,4 @@
-import { KIT_API_PATH, handleKitDownload, type KitApiEnv } from './starterKitApi';
+import { KIT_API_PATH, SKILL_API_PATH, handleKitDownload, handleSkillDownload, type KitApiEnv } from './starterKitApi';
 
 /*
  * The site's Worker. Static assets are served by Cloudflare directly; this script only runs for /api/*
@@ -10,6 +10,7 @@ export default {
   async fetch(req: Request, env: Env): Promise<Response> {
     const url = new URL(req.url);
     if (url.pathname === KIT_API_PATH) return handleKitDownload(req, env);
+    if (url.pathname === SKILL_API_PATH) return handleSkillDownload(req, env);
     if (url.pathname.startsWith('/api/')) {
       return new Response(JSON.stringify({ ok: false, error: 'not-found' }), {
         status: 404,

@@ -239,6 +239,7 @@ const GROUPS: Array<[string, Array<[string, string]>]> = [
     [
       ['About', '/about'],
       ['Insights', '/insights'],
+      ['Free tools', '/tools'],
       ['Contact', '/contact'],
       ['Privacy', '/privacy'],
     ],

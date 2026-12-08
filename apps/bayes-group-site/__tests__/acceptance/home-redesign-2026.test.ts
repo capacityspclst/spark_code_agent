@@ -468,6 +468,7 @@ describe('header navigation', () => {
       ['Industries'],
       ['Fractional AI Leadership', 'AI FinOps & Governance', 'Agentic AI Engineering', 'Posterra Implementation', 'Engagements', 'How we build'],
       ['Capabilities', 'Architecture and deployment', 'Starter kits', 'Implementation and support'],
+      ['Skill builder', 'Starter kits'],
     ]);
     expect(within(panel).getByRole('link', { name: 'Book a consultation' }).getAttribute('href')).toBe('/contact');
     await user.keyboard('{Escape}');

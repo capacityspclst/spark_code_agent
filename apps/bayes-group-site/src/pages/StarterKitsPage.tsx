@@ -17,18 +17,9 @@ import {
 } from '../content/starterKits';
 import { BASE_FLOW_URL, LICENSE_URLS, buildKitFiles, type Flow } from '../lib/starterKits';
 import { zip } from '../lib/zip';
-import { isValidEmail, CONTACT_EMAIL } from '../lib/contactForm';
-import { AlertIcon } from '../components/Icons';
+import DownloadGate, { type DownloadGateHandle } from '../components/DownloadGate';
 
 export const KIT_API = '/api/starter-kits/download';
-
-const ERRORS: Record<string, string> = {
-  email: 'Please enter a valid email address.',
-  terms: 'Please confirm that you accept the terms of use.',
-  'terms-version': 'The terms of use have changed since this page loaded. Please reload the page and read them again.',
-  rate: 'Too many downloads from your connection in the last minute. Please wait a minute and try again.',
-  default: `We couldn’t start the download. Please try again, or email us at ${CONTACT_EMAIL}.`,
-};
 
 function Field({ kit, field, value, onChange }: { kit: StarterKit; field: KitField; value: string; onChange: (v: string) => void }) {
   const id = `kit-${kit.id}-${field.id}`;
@@ -59,21 +50,13 @@ function Field({ kit, field, value, onChange }: { kit: StarterKit; field: KitFie
   );
 }
 
-type Status = { state: 'idle' } | { state: 'sending' } | { state: 'done' } | { state: 'error'; message: string };
-
 export default function StarterKitsPage() {
   const { pathname } = useLocation();
   useDocumentTitle(pathname);
 
   const [kitId, setKitId] = React.useState<StarterKit['id']>(STARTER_KITS[0].id);
   const [values, setValues] = React.useState<Record<string, KitValues>>(() => Object.fromEntries(STARTER_KITS.map((k) => [k.id, defaultValues(k)])));
-  const [email, setEmail] = React.useState('');
-  const [accepted, setAccepted] = React.useState(false);
-  const [updates, setUpdates] = React.useState(false);
-  const [website, setWebsite] = React.useState('');
-  const [errors, setErrors] = React.useState<{ email?: string; terms?: string }>({});
-  const [status, setStatus] = React.useState<Status>({ state: 'idle' });
-  const lastFile = React.useRef<{ url: string; name: string } | null>(null);
+  const gate = React.useRef<DownloadGateHandle>(null);
 
   const kit = STARTER_KITS.find((k) => k.id === kitId)!;
   const kitValues = values[kit.id];
@@ -81,58 +64,19 @@ export default function StarterKitsPage() {
 
   const setField = (fieldId: string, v: string) => setValues((all) => ({ ...all, [kit.id]: { ...all[kit.id], [fieldId]: v } }));
 
-  React.useEffect(
-    () => () => {
-      if (lastFile.current) URL.revokeObjectURL(lastFile.current.url);
-    },
-    [],
-  );
-
-  function save(url: string, name: string) {
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = name;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
+  async function buildZip() {
+    const [base, apache, langflow] = await Promise.all([
+      fetch(BASE_FLOW_URL).then((r) => r.json() as Promise<Flow>),
+      fetch(LICENSE_URLS.apache).then((r) => r.text()),
+      fetch(LICENSE_URLS.langflow).then((r) => r.text()),
+    ]);
+    const today = new Date().toISOString().slice(0, 10);
+    return { bytes: zip(buildKitFiles(kit, kitValues, { base, apache, langflow }, today)), name: `${kit.id}-starter-kit.zip` };
   }
 
-  async function onSubmit(e: React.FormEvent) {
+  function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    const next: typeof errors = {};
-    if (!isValidEmail(email)) next.email = ERRORS.email;
-    if (!accepted) next.terms = ERRORS.terms;
-    setErrors(next);
-    if (next.email || next.terms) {
-      document.getElementById(next.email ? 'kit-email' : 'kit-accept')?.focus();
-      return;
-    }
-    setStatus({ state: 'sending' });
-    try {
-      const res = await fetch(KIT_API, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email: email.trim(), kit: kit.id, accepted: true, termsVersion: TERMS_VERSION, updates, website }),
-      });
-      const body = await res.json().catch(() => ({}));
-      if (!res.ok || !body.ok) {
-        setStatus({ state: 'error', message: ERRORS[body.error] ?? ERRORS.default });
-        return;
-      }
-      const [base, apache, langflow] = await Promise.all([
-        fetch(BASE_FLOW_URL).then((r) => r.json() as Promise<Flow>),
-        fetch(LICENSE_URLS.apache).then((r) => r.text()),
-        fetch(LICENSE_URLS.langflow).then((r) => r.text()),
-      ]);
-      const today = new Date().toISOString().slice(0, 10);
-      const bytes = zip(buildKitFiles(kit, kitValues, { base, apache, langflow }, today));
-      if (lastFile.current) URL.revokeObjectURL(lastFile.current.url);
-      lastFile.current = { url: URL.createObjectURL(new Blob([bytes], { type: 'application/zip' })), name: `${kit.id}-starter-kit.zip` };
-      save(lastFile.current.url, lastFile.current.name);
-      setStatus({ state: 'done' });
-    } catch {
-      setStatus({ state: 'error', message: ERRORS.default });
-    }
+    void gate.current?.submit();
   }
 
   return (
@@ -223,84 +167,18 @@ export default function StarterKitsPage() {
               <p className="kit-step__intro">
                 A ZIP file with the agent as a Langflow {LANGFLOW_VERSION} flow, a README with how to run it, the terms of use and the licenses.
               </p>
-              <div className="kit-field">
-                <div className="field-head">
-                  <label htmlFor="kit-email">Email address</label>
-                  <span className="required-tag">Required</span>
-                </div>
-                <input
-                  id="kit-email"
-                  className="form-control"
-                  type="email"
-                  autoComplete="email"
-                  maxLength={254}
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  aria-invalid={errors.email ? 'true' : undefined}
-                  aria-describedby={errors.email ? 'kit-email-error' : undefined}
-                  required
-                  aria-required="true"
-                />
-                {errors.email && (
-                  <p id="kit-email-error" className="error-message">
-                    <AlertIcon />
-                    {errors.email}
-                  </p>
-                )}
-              </div>
-              <div className="kit-check">
-                <input
-                  id="kit-accept"
-                  type="checkbox"
-                  checked={accepted}
-                  onChange={(e) => setAccepted(e.target.checked)}
-                  aria-invalid={errors.terms ? 'true' : undefined}
-                  aria-describedby={errors.terms ? 'kit-accept-error' : undefined}
-                  required
-                  aria-required="true"
-                />
-                <label htmlFor="kit-accept">
-                  {TERMS.acknowledgement} <a href="#terms">Read the terms</a>
-                </label>
-              </div>
-              {errors.terms && (
-                <p id="kit-accept-error" className="error-message">
-                  <AlertIcon />
-                  {errors.terms}
-                </p>
-              )}
-              <div className="kit-check">
-                <input id="kit-updates" type="checkbox" checked={updates} onChange={(e) => setUpdates(e.target.checked)} />
-                <label htmlFor="kit-updates">Optional: send me occasional news about Posterra and The Bayes Group.</label>
-              </div>
-              <div className="kit-trap" aria-hidden="true">
-                <label htmlFor="kit-website">Leave this field empty</label>
-                <input id="kit-website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
-              </div>
-              <p className="kit-download__privacy">
-                We keep your email, the kit you chose, your acceptance of the terms and your choice about news. <Link to="/privacy">Privacy notice</Link>
-              </p>
-              <div className="button-row">
-                <button type="submit" className="btn btn-primary" disabled={status.state === 'sending'}>
-                  {status.state === 'sending' ? 'Preparing your kit…' : `Download the ${kit.name} kit`}
-                </button>
-              </div>
-              <div className="kit-status" role="status" aria-live="polite">
-                {status.state === 'done' && (
-                  <p className="kit-status__ok">
-                    Your download has started.{' '}
-                    <button type="button" className="text-button" onClick={() => lastFile.current && save(lastFile.current.url, lastFile.current.name)}>
-                      Download it again
-                    </button>
-                  </p>
-                )}
-                {status.state === 'error' && (
-                  <p className="error-message">
-                    <AlertIcon />
-                    {status.message}
-                  </p>
-                )}
-              </div>
+              <DownloadGate
+                ref={gate}
+                idPrefix="kit"
+                apiPath={KIT_API}
+                choice={{ kit: kit.id }}
+                termsVersion={TERMS_VERSION}
+                acknowledgement={TERMS.acknowledgement}
+                privacy="We keep your email, the kit you chose, your acceptance of the terms and your choice about news."
+                buttonLabel={`Download the ${kit.name} kit`}
+                busyLabel="Preparing your kit…"
+                build={buildZip}
+              />
             </section>
           </form>
         </div>

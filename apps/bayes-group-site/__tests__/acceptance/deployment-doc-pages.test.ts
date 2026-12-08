@@ -90,13 +90,13 @@ describe('DEPLOYMENT.md: SEO files', () => {
 });
 
 describe('DEPLOYMENT.md: other statements kept', () => {
-  test('upload dist/ as it is to any static host; only the starter kit download needs the Worker', () => {
+  test('upload dist/ as it is to any static host; only the free tool downloads need the Worker', () => {
     const s = norm(section('Static deployment'));
     expect(s).toMatch(/upload/i);
     expect(s).toMatch(/as it is/i);
     expect(s).toMatch(/static host/i);
-    // Since 2026-12-08 one feature needs the Worker: the doc must say which.
-    expect(s).toMatch(/without a backend except the starter kit download/i);
+    // Since 2026-12-08 the free tool downloads need the Worker: the doc must say which.
+    expect(s).toMatch(/without a backend except the downloads on `?\/posterra\/starter-kits`? and `?\/tools\/skill-builder`?/i);
   });
 
   test('no SPA rewrite rule or fallback, every page its own file', () => {

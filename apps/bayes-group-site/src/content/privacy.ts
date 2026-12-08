@@ -1,4 +1,4 @@
-// Privacy notice (/privacy), added 2026-12-08 with the starter kit downloads, the first place the site stores
+// Privacy notice (/privacy), added 2026-12-08 with the starter kit downloads (skill builder added the same day), the first place the site stores
 // personal data. Keep it true to what the site does: check it whenever a form, an analytics tool or a cookie is added.
 // Flagged for review by counsel before launch.
 
@@ -16,7 +16,8 @@ export const PRIVACY: { heading: string; paragraphs: string[]; points?: string[]
     paragraphs: ['We collect as little as we can.'],
     points: [
       'Starter kit downloads. When you download a starter kit we keep your email address, the kit you chose, the version of the terms of use you accepted, whether you asked for news, and the date and time. We keep this as a record that the terms were accepted, and, only if you ask for news, to send you occasional updates about Posterra and The Bayes Group.',
-      'What you type into a starter kit stays in your browser. The kit is built on your own device; we never receive its settings or content.',
+      'Skill builder downloads. When you download a skill we keep your email address, the AI tool you chose, the version of the terms of use you accepted, whether you asked for news, and the date and time, for the same reasons.',
+      'What you type into a starter kit or the skill builder stays in your browser. The file is built on your own device; we never receive its settings or content.',
       'Contact form. The contact form opens your own email app with your message ready to send. We receive only what you choose to send, and use it to reply to you.',
       'Technical data. Cloudflare, which hosts this website, processes technical information such as IP addresses to deliver the site and protect it from abuse. We do not use it to identify you.',
     ],

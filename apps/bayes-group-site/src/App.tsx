@@ -13,6 +13,8 @@ import PosterraPage from './pages/PosterraPage';
 import PosterraCapabilitiesPage from './pages/PosterraCapabilitiesPage';
 import PosterraArchitecturePage from './pages/PosterraArchitecturePage';
 import StarterKitsPage from './pages/StarterKitsPage';
+import ToolsPage from './pages/ToolsPage';
+import SkillBuilderPage from './pages/SkillBuilderPage';
 import PrivacyPage from './pages/PrivacyPage';
 import InsightsPage from './pages/InsightsPage';
 import ArticlePage from './pages/ArticlePage';
@@ -33,6 +35,8 @@ export function AppRoutes() {
         <Route path='/posterra/capabilities' element={<PosterraCapabilitiesPage />} />
         <Route path='/posterra/architecture' element={<PosterraArchitecturePage />} />
         <Route path='/posterra/starter-kits' element={<StarterKitsPage />} />
+        <Route path='/tools' element={<ToolsPage />} />
+        <Route path='/tools/skill-builder' element={<SkillBuilderPage />} />
         <Route path='/privacy' element={<PrivacyPage />} />
         {/* Old address: the host answers 301 (public/_redirects); this covers in-app links and local dev. */}
         <Route path='/products' element={<Navigate to='/posterra' replace />} />
