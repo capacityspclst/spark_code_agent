@@ -161,6 +161,7 @@ export default function HomePage() {
               </div>
               <p className="posterra-showcase__links">
                 <Link to={POSTERRA.more.to} className="text-link">{POSTERRA.more.label} <ArrowIcon /></Link>
+                <Link to={POSTERRA.kits.to} className="text-link">{POSTERRA.kits.label} <ArrowIcon /></Link>
                 <Link to={POSTERRA.operate.to} className="text-link">{POSTERRA.operate.label} <ArrowIcon /></Link>
                 <Link to={POSTERRA.implement.to} className="text-link">{POSTERRA.implement.label} <ArrowIcon /></Link>
               </p>

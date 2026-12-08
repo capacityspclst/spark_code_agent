@@ -3,6 +3,7 @@ import { Link, useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import {
   HERO, LINKS, RELEASE, PROBLEM, PILLARS, AUDIENCES, GALLERY, GALLERY_NOTE, BOUNDARY_NOTE, PATHS,
+  KITS_NOTE,
 } from '../content/posterra';
 import { ArrowIcon, IconTile } from '../components/Icons';
 import { DataGridMotif } from '../components/Motifs';
@@ -174,6 +175,13 @@ export default function PosterraPage() {
               </li>
             ))}
           </ul>
+          <p className="path-note">
+            {KITS_NOTE.text}{' '}
+            <Link to={KITS_NOTE.link.to} className="text-link">
+              {KITS_NOTE.link.label} <ArrowIcon />
+            </Link>{' '}
+            <span className="path-note__after">{KITS_NOTE.after}</span>
+          </p>
         </div>
       </section>
 
