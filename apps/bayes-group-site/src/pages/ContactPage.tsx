@@ -11,7 +11,7 @@ import {
   ContactValues,
   COMPANY_SIZE_OPTIONS,
 } from '../lib/contactForm';
-import { CONTACT_EMAIL } from '../content/site';
+import { CONTACT_EMAIL, LINKEDIN_URL } from '../content/site';
 import { DataGridMotif } from '../components/Motifs';
 import { AlertIcon, CheckIcon } from '../components/Icons';
 import { openMailto } from '../lib/openMailto';
@@ -82,6 +82,12 @@ export default function ContactPage() {
           <p className="lead">Tell us what you're working on and we'll reply within one business day.</p>
           <p className="band-email">Prefer email? <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
           <p className="band-location">{LOCATION_LINE}</p>
+          <p className="band-email">
+            Follow us on{' '}
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer">
+              LinkedIn<span className="visually-hidden"> (opens in a new tab)</span>
+            </a>
+          </p>
         </div>
       </section>
       <section className="section contact-section">

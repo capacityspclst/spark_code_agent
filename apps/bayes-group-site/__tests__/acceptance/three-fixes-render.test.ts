@@ -241,6 +241,7 @@ const GROUPS: Array<[string, Array<[string, string]>]> = [
       ['Insights', '/insights'],
       ['Free tools', '/tools'],
       ['Contact', '/contact'],
+      ['LinkedIn', 'https://www.linkedin.com/company/the-bayes-group/'],
       ['Privacy', '/privacy'],
     ],
   ],

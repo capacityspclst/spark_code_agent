@@ -1,7 +1,7 @@
 import * as React from 'react';
 import { Link } from 'react-router-dom';
 import { Wordmark } from './Wordmark';
-import { COPYRIGHT, FOOTER_LINE, CONTACT_EMAIL, LOCATION_LINE } from '../content/site';
+import { COPYRIGHT, FOOTER_LINE, CONTACT_EMAIL, LOCATION_LINE, LINKEDIN_URL } from '../content/site';
 import { POSTERRA_DEMO_URL, POSTERRA_REPO } from '../content/posterra';
 
 type FooterLink = { label: string; to?: string; href?: string };
@@ -44,6 +44,7 @@ const GROUPS: { title: string; links: FooterLink[] }[] = [
       { label: 'Insights', to: '/insights' },
       { label: 'Free tools', to: '/tools' },
       { label: 'Contact', to: '/contact' },
+      { label: 'LinkedIn', href: LINKEDIN_URL },
       { label: 'Privacy', to: '/privacy' },
     ],
   },
