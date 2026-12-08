@@ -152,51 +152,46 @@ export default function StarterKitsPage() {
         </div>
       </section>
 
-      <section className="section section-tight kit-notice-section" aria-label="Demonstration only">
+      <div className="section kit-builder-wrap">
         <div className="container">
-          <div className="kit-notice" role="note">
-            <p>
-              <strong>For demonstration only.</strong> The starter kits are free to use and share. They are provided as is, without warranty of any kind, and The Bayes Group LLC accepts no liability for their use. Review and test anything you build before using it with real data. <a href="#terms">Read the terms of use</a>.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <form className="kit-builder" onSubmit={onSubmit} noValidate aria-labelledby="kits-title">
-        <section className="section" aria-labelledby="choose-title">
-          <div className="container">
-            <div className="section-head">
-              <p className="eyebrow">Step 1</p>
-              <h2 id="choose-title">Choose a starting point</h2>
+          <form className="kit-builder" onSubmit={onSubmit} noValidate aria-labelledby="kits-title">
+            <div className="kit-notice" role="note">
+              <p>
+                <strong>For demonstration only.</strong> The starter kits are free to use and share. They are provided as is, without warranty of any kind, and The Bayes Group LLC accepts no liability for their use. Review and test anything you build before using it with real data. <a href="#terms">Read the terms of use</a>.
+              </p>
             </div>
-            <fieldset className="kit-choices">
-              <legend className="visually-hidden">Starter kit</legend>
-              {STARTER_KITS.map((k) => (
-                <label key={k.id} className={`kit-choice${k.id === kit.id ? ' is-selected' : ''}`}>
-                  <input type="radio" name="kit" value={k.id} checked={k.id === kit.id} onChange={() => setKitId(k.id)} />
-                  <span className="kit-choice__name">{k.name}</span>
-                  <span className="kit-choice__summary">{k.summary}</span>
-                </label>
-              ))}
-            </fieldset>
-          </div>
-        </section>
 
-        <section className="section section-alt" aria-labelledby="customize-title">
-          <div className="container kit-customize">
-            <div className="kit-customize__form">
-              <div className="section-head">
-                <p className="eyebrow">Step 2</p>
-                <h2 id="customize-title">Make it yours</h2>
-                <p className="section-head__intro">{kit.does}</p>
+            <section className="kit-step kit-step--choose" aria-labelledby="choose-title">
+              <div className="kit-step__head">
+                <span className="kit-step__num" aria-hidden="true">1</span>
+                <h2 id="choose-title">Choose a starting point</h2>
               </div>
+              <fieldset className="kit-choices">
+                <legend className="visually-hidden">Starter kit</legend>
+                {STARTER_KITS.map((k) => (
+                  <label key={k.id} className={`kit-choice${k.id === kit.id ? ' is-selected' : ''}`}>
+                    <input type="radio" name="kit" value={k.id} checked={k.id === kit.id} onChange={() => setKitId(k.id)} />
+                    <span className="kit-choice__name">{k.name}</span>
+                    <span className="kit-choice__summary">{k.summary}</span>
+                  </label>
+                ))}
+              </fieldset>
+            </section>
+
+            <section className="kit-step kit-step--customize" aria-labelledby="customize-title">
+              <div className="kit-step__head">
+                <span className="kit-step__num" aria-hidden="true">2</span>
+                <h2 id="customize-title">Make it yours</h2>
+                <button type="button" className="text-button kit-reset" onClick={() => setValues((all) => ({ ...all, [kit.id]: defaultValues(kit) }))}>
+                  Reset this kit
+                </button>
+              </div>
+              <p className="kit-step__intro">{kit.does}</p>
               {kit.fields.map((f) => (
                 <Field key={`${kit.id}-${f.id}`} kit={kit} field={f} value={kitValues[f.id]} onChange={(v) => setField(f.id, v)} />
               ))}
-              <button type="button" className="btn btn-secondary kit-reset" onClick={() => setValues((all) => ({ ...all, [kit.id]: defaultValues(kit) }))}>
-                Reset this kit
-              </button>
-            </div>
+            </section>
+
             <aside className="kit-preview" aria-labelledby="preview-title">
               <h3 id="preview-title">What your agent will do</h3>
               <ol className="kit-flow">
@@ -219,99 +214,97 @@ export default function StarterKitsPage() {
               </pre>
               <p className="kit-preview__note">Everything you type here stays in your browser. Only your email and the kit you choose are sent to us.</p>
             </aside>
-          </div>
-        </section>
 
-        <section className="section" id="download" aria-labelledby="download-title">
-          <div className="container kit-download">
-            <div className="section-head">
-              <p className="eyebrow">Step 3</p>
-              <h2 id="download-title">Download your kit</h2>
-              <p className="section-head__intro">
+            <section className="kit-step kit-step--download kit-download" id="download" aria-labelledby="download-title">
+              <div className="kit-step__head">
+                <span className="kit-step__num" aria-hidden="true">3</span>
+                <h2 id="download-title">Download your kit</h2>
+              </div>
+              <p className="kit-step__intro">
                 A ZIP file with the agent as a Langflow {LANGFLOW_VERSION} flow, a README with how to run it, the terms of use and the licenses.
               </p>
-            </div>
-            <div className="kit-field">
-              <div className="field-head">
-                <label htmlFor="kit-email">Email address</label>
-                <span className="required-tag">Required</span>
+              <div className="kit-field">
+                <div className="field-head">
+                  <label htmlFor="kit-email">Email address</label>
+                  <span className="required-tag">Required</span>
+                </div>
+                <input
+                  id="kit-email"
+                  className="form-control"
+                  type="email"
+                  autoComplete="email"
+                  maxLength={254}
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  aria-invalid={errors.email ? 'true' : undefined}
+                  aria-describedby={errors.email ? 'kit-email-error' : undefined}
+                  required
+                  aria-required="true"
+                />
+                {errors.email && (
+                  <p id="kit-email-error" className="error-message">
+                    <AlertIcon />
+                    {errors.email}
+                  </p>
+                )}
               </div>
-              <input
-                id="kit-email"
-                className="form-control"
-                type="email"
-                autoComplete="email"
-                maxLength={254}
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                aria-invalid={errors.email ? 'true' : undefined}
-                aria-describedby={errors.email ? 'kit-email-error' : undefined}
-                required
-                aria-required="true"
-              />
-              {errors.email && (
-                <p id="kit-email-error" className="error-message">
+              <div className="kit-check">
+                <input
+                  id="kit-accept"
+                  type="checkbox"
+                  checked={accepted}
+                  onChange={(e) => setAccepted(e.target.checked)}
+                  aria-invalid={errors.terms ? 'true' : undefined}
+                  aria-describedby={errors.terms ? 'kit-accept-error' : undefined}
+                  required
+                  aria-required="true"
+                />
+                <label htmlFor="kit-accept">
+                  {TERMS.acknowledgement} <a href="#terms">Read the terms</a>
+                </label>
+              </div>
+              {errors.terms && (
+                <p id="kit-accept-error" className="error-message">
                   <AlertIcon />
-                  {errors.email}
+                  {errors.terms}
                 </p>
               )}
-            </div>
-            <div className="kit-check">
-              <input
-                id="kit-accept"
-                type="checkbox"
-                checked={accepted}
-                onChange={(e) => setAccepted(e.target.checked)}
-                aria-invalid={errors.terms ? 'true' : undefined}
-                aria-describedby={errors.terms ? 'kit-accept-error' : undefined}
-                required
-                aria-required="true"
-              />
-              <label htmlFor="kit-accept">
-                {TERMS.acknowledgement} <a href="#terms">Read the terms</a>
-              </label>
-            </div>
-            {errors.terms && (
-              <p id="kit-accept-error" className="error-message">
-                <AlertIcon />
-                {errors.terms}
+              <div className="kit-check">
+                <input id="kit-updates" type="checkbox" checked={updates} onChange={(e) => setUpdates(e.target.checked)} />
+                <label htmlFor="kit-updates">Optional: send me occasional news about Posterra and The Bayes Group.</label>
+              </div>
+              <div className="kit-trap" aria-hidden="true">
+                <label htmlFor="kit-website">Leave this field empty</label>
+                <input id="kit-website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
+              </div>
+              <p className="kit-download__privacy">
+                We keep your email, the kit you chose, your acceptance of the terms and your choice about news. <Link to="/privacy">Privacy notice</Link>
               </p>
-            )}
-            <div className="kit-check">
-              <input id="kit-updates" type="checkbox" checked={updates} onChange={(e) => setUpdates(e.target.checked)} />
-              <label htmlFor="kit-updates">Optional: send me occasional news about Posterra and The Bayes Group.</label>
-            </div>
-            <div className="kit-trap" aria-hidden="true">
-              <label htmlFor="kit-website">Leave this field empty</label>
-              <input id="kit-website" type="text" tabIndex={-1} autoComplete="off" value={website} onChange={(e) => setWebsite(e.target.value)} />
-            </div>
-            <p className="kit-download__privacy">
-              We keep your email, the kit you chose, your acceptance of the terms and your choice about news. <Link to="/privacy">Privacy notice</Link>
-            </p>
-            <div className="button-row">
-              <button type="submit" className="btn btn-primary" disabled={status.state === 'sending'}>
-                {status.state === 'sending' ? 'Preparing your kit…' : `Download the ${kit.name} kit`}
-              </button>
-            </div>
-            <div className="kit-status" role="status" aria-live="polite">
-              {status.state === 'done' && (
-                <p className="kit-status__ok">
-                  Your download has started.{' '}
-                  <button type="button" className="text-button" onClick={() => lastFile.current && save(lastFile.current.url, lastFile.current.name)}>
-                    Download it again
-                  </button>
-                </p>
-              )}
-              {status.state === 'error' && (
-                <p className="error-message">
-                  <AlertIcon />
-                  {status.message}
-                </p>
-              )}
-            </div>
-          </div>
-        </section>
-      </form>
+              <div className="button-row">
+                <button type="submit" className="btn btn-primary" disabled={status.state === 'sending'}>
+                  {status.state === 'sending' ? 'Preparing your kit…' : `Download the ${kit.name} kit`}
+                </button>
+              </div>
+              <div className="kit-status" role="status" aria-live="polite">
+                {status.state === 'done' && (
+                  <p className="kit-status__ok">
+                    Your download has started.{' '}
+                    <button type="button" className="text-button" onClick={() => lastFile.current && save(lastFile.current.url, lastFile.current.name)}>
+                      Download it again
+                    </button>
+                  </p>
+                )}
+                {status.state === 'error' && (
+                  <p className="error-message">
+                    <AlertIcon />
+                    {status.message}
+                  </p>
+                )}
+              </div>
+            </section>
+          </form>
+        </div>
+      </div>
 
       <section className="section section-alt" aria-labelledby="run-title">
         <div className="container">
@@ -342,10 +335,12 @@ export default function StarterKitsPage() {
 
       <section className="section" id="terms" aria-labelledby="terms-title">
         <div className="container kit-terms">
-          <h2 id="terms-title">{TERMS.title}</h2>
-          <p className="muted small">Version {TERMS_VERSION}</p>
-          <p>{TERMS.intro}</p>
-          <ul>
+          <div className="kit-terms__head">
+            <h2 id="terms-title">{TERMS.title}</h2>
+            <p className="muted small">Version {TERMS_VERSION}</p>
+            <p>{TERMS.intro}</p>
+          </div>
+          <ul className="kit-terms__list">
             {TERMS.points.map((p) => (
               <li key={p}>{p}</li>
             ))}
