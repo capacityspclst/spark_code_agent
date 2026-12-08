@@ -9,6 +9,7 @@ import {
   ACCESS,
   COMMANDS_FIELD,
   FIELD_GROUPS,
+  SKILL_FAQ,
   SKILL_PATTERNS,
   SKILL_TARGETS,
   SKILL_TERMS,
@@ -336,7 +337,27 @@ export default function SkillBuilderPage() {
         </div>
       </section>
 
-      <section className="section section-alt" id="terms" aria-labelledby="terms-title">
+      <section className="section section-alt" aria-labelledby="faq-title">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">Questions</p>
+            <h2 id="faq-title">Questions about AI skills</h2>
+          </div>
+          <dl className="skill-faq">
+            {SKILL_FAQ.map((f) => (
+              <div key={f.q}>
+                <dt>{f.q}</dt>
+                <dd>{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="skill-faq__more">
+            More detail in our guide, <Link to="/insights/how-to-write-an-ai-skill">How to write an AI skill your team can reuse in Claude, Codex and Copilot</Link>.
+          </p>
+        </div>
+      </section>
+
+      <section className="section" id="terms" aria-labelledby="terms-title">
         <div className="container kit-terms">
           <div className="kit-terms__head">
             <h2 id="terms-title">{SKILL_TERMS.title}</h2>

@@ -39,7 +39,7 @@ const INSIGHTS_D =
 const PRODUCTS_D =
   'Posterra is one open-source control plane for your AI ecosystem: build agents, connect local and cloud models, and observe, govern and optimize AI in one Helm chart.';
 const TRAINING_D =
-  'Practical AI courses for executives, managers and technical teams, taught by a working data scientist.';
+  'AI training for executives, managers and technical teams, fully customized to your needs and presented by trained, professional educators.';
 
 const TITLES: Array<[string, string]> = [
   ['/', 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group'],

@@ -66,3 +66,31 @@ export function filterCourses(courses: Course[], filter: typeof COURSE_FILTERS[n
   if (filter === 'All') return [...courses];
   return courses.filter((c) => c.audience === filter);
 }
+
+/** How training works (added 2026-12-08 at John's request: fully customized, presented by trained, professional educators). */
+export const TRAINING_LEAD =
+  'AI training fully customized to your team, presented by trained, professional educators. From the boardroom to the engineering team.';
+
+export const TRAINING_APPROACH = {
+  eyebrow: 'How it works',
+  heading: 'Built around your team',
+  points: [
+    {
+      icon: 'target',
+      title: 'Fully customized',
+      text: 'We start with who is in the room, the tools they use and what they need to do with AI. Then we shape the content, cases and exercises around your work, not a generic syllabus.',
+    },
+    {
+      icon: 'graduation',
+      title: 'Professional educators',
+      text: 'Every session is presented by trained, professional educators, so the material lands with each audience, from executives to engineers.',
+    },
+    {
+      icon: 'calendar',
+      title: 'A format that fits',
+      text: 'A half-day briefing, a one-day workshop or a multi-week bootcamp, scheduled around your team and your goals.',
+    },
+  ],
+  catalogHeading: 'Courses to start from',
+  catalogIntro: 'Starting points, not fixed syllabi. We adapt each one to your team, or build a new course with you.',
+} as const;

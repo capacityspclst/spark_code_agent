@@ -1030,7 +1030,50 @@ function PolicyScene() {
   );
 }
 
+/** A skill: one SKILL.md (name, description, numbered steps, a safety rule) read by several AI tools. */
+function SkillScene() {
+  const p = LIGHT;
+  const tools = [52, 125, 198];
+  return (
+    <g transform="translate(14 0)">
+      {/* The skill folder and its SKILL.md */}
+      <g className={a('in', 1)}>
+        <path d="M70 22 H140 L154 36 H300 A10 10 0 0 1 310 46 V228 A10 10 0 0 1 300 238 H80 A10 10 0 0 1 70 228 Z" fill={p.card} stroke={p.cardStroke} strokeWidth={1.5} />
+        <rect x={92} y={52} width={64} height={8} rx={4} fill={p.line} opacity={0.85} />
+        <Skel x={92} y={70} w={176} p={p} />
+        <Skel x={92} y={82} w={140} p={p} />
+        <path d="M92 100 H288" stroke={p.cardStroke} strokeWidth={1.5} />
+      </g>
+      {[0, 1, 2].map((i) => (
+        <g key={i} className={a('in', 2 + i)}>
+          <circle cx={100} cy={122 + i * 28} r={9} fill={p.ground} stroke={p.line} strokeWidth={1.5} />
+          <circle cx={100} cy={122 + i * 28} r={3} fill={p.line} />
+          <Skel x={118} y={119 + i * 28} w={[150, 124, 138][i]} p={p} />
+        </g>
+      ))}
+      <g className={a('pop', 5)}>
+        <path d="M100 200 L112 205 V214 C 112 222, 106 227, 100 230 C 94 227, 88 222, 88 214 V205 Z" fill={p.card} stroke={p.amber} strokeWidth={2} />
+        <Skel x={118} y={211} w={96} p={p} amber />
+      </g>
+      {/* Read by every tool that supports the format */}
+      {tools.map((y, i) => (
+        <path key={y} d={`M310 130 C 380 130, 380 ${y}, 450 ${y}`} stroke={p.line} strokeWidth={1.75} pathLength={1} className={a('draw', 6 + i)} />
+      ))}
+      {tools.map((y, i) => (
+        <g key={y} className={a('in', 7 + i)}>
+          <Card x={450} y={y - 26} w={190} h={52} p={p} r={10} />
+          <rect x={466} y={y - 12} width={24} height={24} rx={6} fill={p.ground} stroke={p.line} strokeWidth={1.5} />
+          <path d={`M473 ${y - 3} l5 3 l-5 3`} stroke={p.line} strokeWidth={1.75} />
+          <Skel x={502} y={y - 3} w={[86, 104, 72][i]} p={p} />
+          <Check x={620} y={y} color={p.amber} />
+        </g>
+      ))}
+    </g>
+  );
+}
+
 const ARTICLE_SCENES = {
+  'how-to-write-an-ai-skill': SkillScene,
   'measure-ai-roi-before-you-build': RoiScene,
   'where-does-your-ai-money-go': MoneyScene,
   'ai-use-policy-small-business': PolicyScene,

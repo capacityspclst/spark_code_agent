@@ -4,8 +4,9 @@ import { IconTile } from '../components/Icons';
 import type { IconName } from '../components/Icons';
 import { useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
-import { COURSES, filterCourses, COURSE_FILTERS, AUDIENCES } from '../content/courses';
+import { COURSES, filterCourses, COURSE_FILTERS, AUDIENCES, TRAINING_LEAD, TRAINING_APPROACH } from '../content/courses';
 import { HeroArt } from '../components/Illustrations';
+import ContactBand from '../components/ContactBand';
 
 const FORMAT_ICONS: Record<string, IconName> = {
   'Half-day briefing': 'briefcase',
@@ -29,13 +30,33 @@ export default function TrainingPage() {
           <div className="banner-text">
             <p className="eyebrow">Courses</p>
             <h1>Training</h1>
-            <p className="lead">Practical courses that build lasting AI capability, from the boardroom to the engineering team.</p>
+            <p className="lead">{TRAINING_LEAD}</p>
           </div>
           <HeroArt name="training" />
         </div>
       </section>
+      <section className="section section-alt" aria-labelledby="training-approach-title">
+        <div className="container">
+          <div className="section-head">
+            <p className="eyebrow">{TRAINING_APPROACH.eyebrow}</p>
+            <h2 id="training-approach-title">{TRAINING_APPROACH.heading}</h2>
+          </div>
+          <ul className="training-approach">
+            {TRAINING_APPROACH.points.map((pt) => (
+              <li key={pt.title} className="training-approach__item">
+                <IconTile name={pt.icon as IconName} />
+                <h3>{pt.title}</h3>
+                <p>{pt.text}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
       <div className="container section">
-        <h2 className="visually-hidden">Course catalog</h2>
+        <div className="section-head">
+          <h2>{TRAINING_APPROACH.catalogHeading}</h2>
+          <p className="section-head__intro">{TRAINING_APPROACH.catalogIntro}</p>
+        </div>
         <div className="filter-bar" role="group" aria-label="Filter courses by audience">
           {COURSE_FILTERS.map((f) => (
             <button
@@ -87,6 +108,12 @@ export default function TrainingPage() {
           ))}
         </div>
       </div>
+      <ContactBand
+        heading="Plan training for your team."
+        text="Tell us who is in the room and what they need to do with AI. We will design the training around them."
+        label="Ask about training"
+        secondary={{ label: 'Build an AI skill, free', to: '/tools/skill-builder' }}
+      />
     </div>
   );
 }

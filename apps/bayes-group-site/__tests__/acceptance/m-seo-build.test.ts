@@ -195,6 +195,6 @@ describe('generated sitemap', () => {
       else if (e.loc === 'https://thebayesgroup.com/insights') expect([e.loc, e.lastmod]).toEqual([e.loc, newest]);
       else expect([e.loc, e.lastmod]).toEqual([e.loc, null]);
     }
-    expect(newest).toBe('2026-12-02');
+    expect(newest).toBe('2026-12-08');
   });
 });

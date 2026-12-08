@@ -106,7 +106,7 @@ describe('content model', () => {
   });
 
   test('solutions point to real services, engagements and resources', () => {
-    expect(SOLUTIONS).toHaveLength(8);
+    expect(SOLUTIONS).toHaveLength(9);
     for (const s of SOLUTIONS) {
       expect([s.id, s.service === 'training' || SLUGS.includes(s.service)]).toEqual([s.id, true]);
       expect([s.id, OFFER_IDS.includes(s.engagement)]).toEqual([s.id, true]);

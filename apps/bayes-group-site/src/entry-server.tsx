@@ -2,7 +2,7 @@ import * as React from 'react';
 import { renderToString } from 'react-dom/server';
 import { StaticRouter } from 'react-router-dom/server';
 import { AppRoutes } from './App';
-import { getPageMeta, NOT_FOUND_PAGE, buildJsonLd, buildSitemapXml } from './seo';
+import { getPageMeta, NOT_FOUND_PAGE, buildJsonLd, buildSitemapXml, ogImageFor } from './seo';
 import { ARTICLES } from './content/insights';
 
 export { buildSitemapXml, ARTICLES };
@@ -38,12 +38,13 @@ export function buildPageHtml(template: string, url: string): string {
   const isNotFound = meta.path === NOT_FOUND_PAGE.path;
   const isArticle = meta.path.startsWith('/insights/');
   const ogType = `<meta property="og:type" content="${isArticle ? 'article' : 'website'}">`;
-  const OG_IMAGE = 'https://thebayesgroup.com/images/og-card.png';
+  const og = ogImageFor(meta.path);
+  const OG_IMAGE = og.src;
   const extra = [
     `<meta property="og:image" content="${OG_IMAGE}">`,
     `<meta property="og:image:width" content="1200">`,
     `<meta property="og:image:height" content="630">`,
-    `<meta property="og:image:alt" content="The Bayes Group: evidence-driven AI, built for your business">`,
+    `<meta property="og:image:alt" content="${escapeAttr(og.alt)}">`,
     `<meta name="twitter:card" content="summary_large_image">`,
     `<meta name="twitter:title" content="${escapeAttr(meta.title)}">`,
     `<meta name="twitter:description" content="${escapeAttr(meta.description)}">`,

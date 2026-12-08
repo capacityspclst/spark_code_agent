@@ -19,7 +19,7 @@ export const PAGES: PageMeta[] = [
   { path: '/services/agentic-ai-engineering', title: 'Agentic AI Engineering and Automation | The Bayes Group', description: 'Working AI agents, workflow automation, document processing and copilots, integrated with your systems, evaluated and ready to run.' },
   { path: '/services/posterra-implementation', title: 'Posterra Implementation and Support | The Bayes Group', description: 'Posterra deployed on your Kubernetes, connected to your identity provider, models and business systems, with dashboards, policies and training.' },
   { path: '/systems', title: 'Agentic AI Systems Engineering | The Bayes Group', description: 'Agentic and multi-system AI, designed to be observable from day one and built to be sustained by your team.' },
-  { path: '/training', title: 'AI Training for Executives and Teams | The Bayes Group', description: 'Practical AI courses for executives, managers and technical teams, taught by a working data scientist.' },
+  { path: '/training', title: 'AI Training for Executives and Teams | The Bayes Group', description: 'AI training for executives, managers and technical teams, fully customized to your needs and presented by trained, professional educators.' },
   { path: '/engagements', title: 'AI Consulting Engagements for SMBs and Enterprise | The Bayes Group', description: 'Ways to work with The Bayes Group: workshops and assessments to start, accelerators to build, and monthly leadership and operations to run.' },
   { path: '/about', title: 'About The Bayes Group | Milwaukee AI Consultancy', description: 'The Bayes Group is an AI consultancy based in Milwaukee, Wisconsin: senior-led engagements, the expertise each project needs, and the values that guide our work.' },
   { path: '/contact', title: 'Contact The Bayes Group | Book an AI Consultation', description: 'Book a consultation with The Bayes Group in Milwaukee, Wisconsin, or remotely, and get a reply within one business day.' },
@@ -43,6 +43,24 @@ import { ARTICLES } from './content/insights';
 const ORG_ID = `${SITE_URL}/#organization`;
 const FOUNDER_ID = `${SITE_URL}/about#founder`;
 const OG_IMAGE = `${SITE_URL}/images/og-card.png`;
+
+/** The picture shown when a page is shared (1200 x 630). Pages not listed use the site card. */
+export const OG_DEFAULT = { src: OG_IMAGE, alt: 'The Bayes Group: evidence-driven AI, built for your business' };
+const OG_PAGES: Record<string, { src: string; alt: string }> = {
+  '/tools': { src: `${SITE_URL}/images/og-skill-builder.png`, alt: 'Free AI skill builder from The Bayes Group' },
+  '/tools/skill-builder': { src: `${SITE_URL}/images/og-skill-builder.png`, alt: 'Free AI skill builder from The Bayes Group' },
+  '/insights/how-to-write-an-ai-skill': { src: `${SITE_URL}/images/og-skill-builder.png`, alt: 'Free AI skill builder from The Bayes Group' },
+  '/posterra/starter-kits': { src: `${SITE_URL}/images/og-starter-kits.png`, alt: 'Free AI agent starter kits from The Bayes Group' },
+};
+export function ogImageFor(path: string): { src: string; alt: string } {
+  return OG_PAGES[path] ?? OG_DEFAULT;
+}
+
+/** The free tools, described as web applications for search engines. */
+const WEB_APPS: Record<string, { name: string; category: string }> = {
+  '/tools/skill-builder': { name: 'AI Skill Builder', category: 'DeveloperApplication' },
+  '/posterra/starter-kits': { name: 'AI Agent Starter Kit Builder', category: 'DeveloperApplication' },
+};
 
 export function buildJsonLd(pathname: string): string {
   const meta = getPageMeta(pathname);
@@ -98,6 +116,20 @@ export function buildJsonLd(pathname: string): string {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@id': ORG_ID },
     });
+  } else if (WEB_APPS[meta.path]) {
+    graph.push({
+      '@type': 'WebApplication',
+      name: WEB_APPS[meta.path].name,
+      applicationCategory: WEB_APPS[meta.path].category,
+      operatingSystem: 'Any (runs in a web browser)',
+      browserRequirements: 'Requires JavaScript',
+      url: `${SITE_URL}${meta.path}`,
+      description: meta.description,
+      image: ogImageFor(meta.path).src,
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORG_ID },
+    });
   } else if (meta.path.startsWith('/insights/')) {
     const article = getArticle(meta.path.slice('/insights/'.length));
     if (article) {
@@ -108,7 +140,7 @@ export function buildJsonLd(pathname: string): string {
         description: article.description,
         datePublished: article.date,
         dateModified: article.date,
-        image: OG_IMAGE,
+        image: ogImageFor(meta.path).src,
         author: { '@type': 'Person', '@id': FOUNDER_ID, name: 'John Platais', url: `${SITE_URL}/about` },
         publisher: { '@id': ORG_ID },
         mainEntityOfPage: url,

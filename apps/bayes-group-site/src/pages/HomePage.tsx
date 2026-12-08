@@ -17,6 +17,7 @@ import { ArrowIcon, CheckIcon, IconTile } from '../components/Icons';
 import type { IconName } from '../components/Icons';
 import ArticleCard from '../components/ArticleCard';
 import { ARTICLES } from '../content/insights';
+import { FREE_TOOLS, HOME_TOOLS } from '../content/tools';
 import { BellCurveMotif, CollaborationLoop, DataGridMotif, EvidenceUpdateChart } from '../components/Motifs';
 import { HeroArt } from '../components/Illustrations';
 
@@ -138,6 +139,34 @@ export default function HomePage() {
               </article>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* D2. Free tools */}
+      <section className="section" aria-labelledby="home-tools-title">
+        <div className="container">
+          <div className="section-head section-head--split">
+            <div>
+              <p className="eyebrow">{HOME_TOOLS.eyebrow}</p>
+              <h2 id="home-tools-title">{HOME_TOOLS.heading}</h2>
+              <p className="section-head__intro">{HOME_TOOLS.intro}</p>
+            </div>
+            <Link to={HOME_TOOLS.link.to} className="text-link">
+              {HOME_TOOLS.link.label} <ArrowIcon />
+            </Link>
+          </div>
+          <ul className="tool-cards">
+            {FREE_TOOLS.map((t) => (
+              <li key={t.id} className="tool-card">
+                <p className="tool-card__tag">{t.tag}</p>
+                <h3>{t.title}</h3>
+                <p>{t.text}</p>
+                <Link to={t.link.to} className="text-link">
+                  {t.link.label} <ArrowIcon />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -330,9 +359,12 @@ export default function HomePage() {
             <Link to="/insights" className="text-link">All insights <ArrowIcon /></Link>
           </div>
           <div className="article-grid">
-            {ARTICLES.map((a) => (
-              <ArticleCard key={a.slug} article={a} level="h3" />
-            ))}
+            {[...ARTICLES]
+              .sort((x, y) => y.date.localeCompare(x.date))
+              .slice(0, 3)
+              .map((a) => (
+                <ArticleCard key={a.slug} article={a} level="h3" />
+              ))}
           </div>
         </div>
       </section>
