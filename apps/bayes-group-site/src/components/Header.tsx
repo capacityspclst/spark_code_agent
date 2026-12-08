@@ -18,25 +18,61 @@ function Chevron() {
   );
 }
 
-/** Desktop disclosure menu: the label is a real link, the chevron button opens the submenu. */
+/** How long the pointer must rest on a section before its menu opens, and how long a menu waits after the pointer leaves. */
+export const HOVER_OPEN_MS = 120;
+export const HOVER_CLOSE_MS = 250;
+const OPEN_EVENT = 'bayes:nav-menu-open';
+
+/**
+ * Desktop disclosure menu: the label is a real link, the chevron button opens the submenu.
+ * With a mouse the menu also opens on hover (after a short rest, so passing over the bar opens nothing) and closes
+ * shortly after the pointer leaves. Touch and keyboard keep the click/Enter behaviour. A menu opened by a click
+ * stays open until Escape, a click outside, or focus leaves it. Opening one menu closes the others.
+ */
 function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
   const [open, setOpen] = React.useState(false);
   const wrapRef = React.useRef<HTMLDivElement>(null);
   const buttonRef = React.useRef<HTMLButtonElement>(null);
+  const via = React.useRef<'hover' | 'click' | null>(null);
+  const timer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const menuId = `nav-menu-${item.label.toLowerCase().replace(/\W+/g, '-')}`;
 
-  React.useEffect(() => setOpen(false), [pathname]);
+  const clearTimer = () => {
+    if (timer.current) clearTimeout(timer.current);
+    timer.current = null;
+  };
+  const show = (how: 'hover' | 'click') => {
+    via.current = how;
+    setOpen(true);
+    window.dispatchEvent(new CustomEvent(OPEN_EVENT, { detail: menuId }));
+  };
+  const hide = () => {
+    clearTimer();
+    via.current = null;
+    setOpen(false);
+  };
+
+  React.useEffect(() => hide(), [pathname]);
+  React.useEffect(() => clearTimer, []);
+
+  React.useEffect(() => {
+    const onOther = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== menuId) hide();
+    };
+    window.addEventListener(OPEN_EVENT, onOther);
+    return () => window.removeEventListener(OPEN_EVENT, onOther);
+  }, [menuId]);
 
   React.useEffect(() => {
     if (!open) return undefined;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
-        setOpen(false);
+        hide();
         buttonRef.current?.focus();
       }
     };
     const onPointer = (e: MouseEvent) => {
-      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) setOpen(false);
+      if (wrapRef.current && !wrapRef.current.contains(e.target as Node)) hide();
     };
     document.addEventListener('keydown', onKey);
     document.addEventListener('mousedown', onPointer);
@@ -47,11 +83,29 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
   }, [open]);
 
   const onBlur = (e: React.FocusEvent<HTMLDivElement>) => {
-    if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setOpen(false);
+    if (!e.currentTarget.contains(e.relatedTarget as Node | null) && via.current !== 'hover') hide();
+  };
+
+  const onPointerEnter = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimer();
+    if (!open) timer.current = setTimeout(() => show('hover'), HOVER_OPEN_MS);
+  };
+  const onPointerLeave = (e: React.PointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    clearTimer();
+    if (open && via.current === 'hover') timer.current = setTimeout(hide, HOVER_CLOSE_MS);
+  };
+  // A click on the chevron of a menu the mouse already opened keeps it open (and pinned) instead of closing it.
+  const onToggle = () => {
+    clearTimer();
+    if (open && via.current === 'hover') via.current = 'click';
+    else if (open) hide();
+    else show('click');
   };
 
   return (
-    <div className={`nav-item has-menu${open ? ' is-open' : ''}`} ref={wrapRef} onBlur={onBlur}>
+    <div className={`nav-item has-menu${open ? ' is-open' : ''}`} ref={wrapRef} onBlur={onBlur} onPointerEnter={onPointerEnter} onPointerLeave={onPointerLeave}>
       <Link
         to={item.to}
         className="nav-link"
@@ -66,7 +120,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
         className="nav-menu-toggle"
         aria-expanded={open ? 'true' : 'false'}
         aria-controls={menuId}
-        onClick={() => setOpen((o) => !o)}
+        onClick={onToggle}
       >
         <span className="visually-hidden">{item.label} pages</span>
         <Chevron />
@@ -82,7 +136,7 @@ function NavDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
                 className="nav-menu__link"
                 aria-label={c.description ? c.label : undefined}
                 aria-describedby={descId}
-                onClick={() => setOpen(false)}
+                onClick={hide}
               >
                 <span className="nav-menu__label">{c.label}</span>
                 {c.description && <span className="nav-menu__desc" id={descId}>{c.description}</span>}
