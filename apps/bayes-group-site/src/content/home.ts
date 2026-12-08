@@ -99,6 +99,7 @@ export const POSTERRA = {
   implement: { label: 'Implementation and support', to: '/services/posterra-implementation' },
   operate: { label: 'Have us run it for you', to: '/engagements#managed-ai-operations' },
   more: { label: 'More about Posterra', to: '/posterra' },
+  kits: { label: 'Build a free starter kit', to: '/posterra/starter-kits' },
   diagram: {
     sources: { title: 'Your people and agents', items: ['Builders in Posterra Studio', 'AI agents', 'Apps and scripts'] },
     core: { title: 'Posterra', items: ['Gateway', 'Policies', 'Ledger', 'Inventory', 'Traces'] },

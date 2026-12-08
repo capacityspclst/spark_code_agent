@@ -104,6 +104,15 @@ describe('content rules (brief section 13)', () => {
 });
 
 describe('/posterra', () => {
+  test('under the ways to start, a note points to the free starter kits and says demonstration only', () => {
+    renderAt('/posterra');
+    const main = screen.getByRole('main');
+    const note = main.querySelector('#paths-title')!.closest('section')!.querySelector('.path-note') as HTMLElement;
+    const link = within(note).getByRole('link', { name: 'Build a free starter kit' });
+    expect(link.getAttribute('href')).toBe('/posterra/starter-kits');
+    expect(note.textContent).toContain('For demonstration only.');
+  });
+
   test('hero: tabs, h1, demo and source open in a new tab and say so, version line', () => {
     renderAt('/posterra');
     const main = screen.getByRole('main');

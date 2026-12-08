@@ -21,7 +21,7 @@ Phase 2 changed the look of every page, rebuilt Home, and introduced the grouped
 **Secondary paths**
 - Outcome links on Home → the service that delivers each outcome.
 - Capability tiles → `/services#…` (the old anchors, which land on the matching service-line card); **All services** → `/services`.
-- Posterra showcase → live demo (new tab), GitHub (new tab), **More about Posterra** (`/posterra`), **Have us run it for you** (`/engagements#managed-ai-operations`), **Implementation and support** (`/services/posterra-implementation`).
+- Posterra showcase → live demo (new tab), GitHub (new tab), **More about Posterra** (`/posterra`), **Build a free starter kit** (`/posterra/starter-kits`), **Have us run it for you** (`/engagements#managed-ai-operations`), **Implementation and support** (`/services/posterra-implementation`).
 - **Problem first:** Solutions → a problem → its service page, its first engagement (`/engagements#{id}`) or an article.
 - **Sector first:** Industries → a sector → the services that fit, or past work on Home (`/#past-work`).
 - **Service first:** Services → a line page → How to start (engagement cards) → Book a consultation.

@@ -262,6 +262,13 @@ export const PATHS: { id: string; title: string; text: string; link: { label: st
   { id: 'support', title: 'Explore ongoing support', text: 'We run AI spend and governance for you each month, on Posterra or the tools you have.', link: { label: 'Managed AI Operations', to: '/engagements#managed-ai-operations' } },
 ];
 
+/** One line under the ways to start: the free kits, for people who want something to run themselves. */
+export const KITS_NOTE = {
+  text: 'Want an agent to run on your own computer?',
+  link: { label: 'Build a free starter kit', to: '/posterra/starter-kits' },
+  after: 'Choose one of five, make it yours and download it for Langflow, the builder inside Posterra Studio. For demonstration only.',
+};
+
 export const SUBPAGES = [
   { to: '/posterra', label: 'Overview' },
   { to: '/posterra/capabilities', label: 'Capabilities' },

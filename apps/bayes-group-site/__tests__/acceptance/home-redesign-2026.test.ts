@@ -225,12 +225,14 @@ describe('E. Posterra showcase', () => {
       expect(norm(a.querySelector('.visually-hidden')!.textContent)).toBe('(opens in a new tab)');
     }
     const more = within(s).getByRole('link', { name: 'More about Posterra' });
+    const kits = within(s).getByRole('link', { name: 'Build a free starter kit' });
     const run = within(s).getByRole('link', { name: 'Have us run it for you' });
     const talk = within(s).getByRole('link', { name: 'Implementation and support' });
     expect(more.getAttribute('href')).toBe('/posterra');
+    expect(kits.getAttribute('href')).toBe('/posterra/starter-kits');
     expect(run.getAttribute('href')).toBe('/engagements#managed-ai-operations');
     expect(talk.getAttribute('href')).toBe('/services/posterra-implementation');
-    expect(follows(more, run) && follows(run, talk)).toBe(true);
+    expect(follows(more, kits) && follows(kits, run) && follows(run, talk)).toBe(true);
   });
 
   test('ledger screenshot with its alt text', () => {
