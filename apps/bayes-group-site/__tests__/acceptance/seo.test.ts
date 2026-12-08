@@ -15,6 +15,8 @@ const EXPECTED_PAGES: Array<[string, string]> = [
   ['/posterra', 'Posterra: Open-Source AI Control Plane | The Bayes Group'],
   ['/posterra/capabilities', 'Posterra Capabilities: Build, Connect, Observe, Govern, Optimize | The Bayes Group'],
   ['/posterra/architecture', 'Posterra Architecture, Deployment and Integrations | The Bayes Group'],
+  ['/posterra/starter-kits', 'Free AI Agent Starter Kits for Langflow | The Bayes Group'],
+  ['/privacy', 'Privacy Notice | The Bayes Group'],
   ['/systems', 'Agentic AI Systems Engineering | The Bayes Group'],
   ['/training', 'AI Training for Executives and Teams | The Bayes Group'],
   ['/engagements', 'AI Consulting Engagements for SMBs and Enterprise | The Bayes Group'],

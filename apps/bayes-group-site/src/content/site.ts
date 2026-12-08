@@ -39,6 +39,7 @@ export const NAV: NavItem[] = [
       { label: 'Overview', to: '/posterra', description: 'One control plane for your AI ecosystem' },
       { label: 'Capabilities', to: '/posterra/capabilities', description: 'What ships today, and what is planned' },
       { label: 'Architecture and deployment', to: '/posterra/architecture', description: 'Where it sits, what it needs, where it runs' },
+      { label: 'Starter kits', to: '/posterra/starter-kits', description: 'Build an agent to download and try, free' },
       { label: 'Implementation and support', to: '/services/posterra-implementation', description: 'Posterra deployed and run with you' },
     ],
   },

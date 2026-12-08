@@ -1,4 +1,4 @@
-// Cloudflare Workers static-assets deploy for thebayesgroup.com.
+// Cloudflare Workers deploy for thebayesgroup.com: static assets plus one small API (worker/index.ts).
 // Workers Builds runs `npm run build` (in apps/bayes-group-site), then `npx wrangler deploy`.
 {
   "name": "thebayesgroup",
@@ -7,11 +7,25 @@
   // Set here because a dashboard toggle is undone by the next `wrangler deploy` (it defaults workers_dev to true).
   "workers_dev": false,
   "preview_urls": false,
+  // Runs only for /api/* (run_worker_first below); every other request is a static asset.
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     // Unknown addresses get dist/404.html with a real 404 status.
     "not_found_handling": "404-page",
     // Pages live at /services (no trailing slash), matching the canonical links and sitemap.
     "html_handling": "drop-trailing-slash"
-  }
+  },
+  // Starter kit download records (email, kit, terms version, opt-in, time). Create once with
+  // `npx wrangler d1 create bayes-site` (or Cloudflare dashboard > Storage & databases > D1) and paste the id here.
+  // The table is created by the Worker on first use. A test refuses the placeholder.
+  "d1_databases": [
+    { "binding": "DB", "database_name": "bayes-site", "database_id": "e8d58ea1-763c-4f49-b703-617b06153a1e" }
+  ],
+  // At most 5 kit downloads a minute from one address.
+  "ratelimits": [
+    { "name": "KIT_LIMIT", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }
+  ]
 }

@@ -111,6 +111,8 @@ describe('DEPLOYMENT.md prerendered file list matches npm run build', () => {
         'dist/engagements/index.html',
         'dist/index.html',
         'dist/posterra/index.html',
+        'dist/posterra/starter-kits/index.html',
+        'dist/privacy/index.html',
         'dist/posterra/capabilities/index.html',
         'dist/posterra/architecture/index.html',
         'dist/services/index.html',

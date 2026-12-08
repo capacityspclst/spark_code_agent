@@ -40,6 +40,7 @@ const NAV: Array<[string, string]> = [
   ['Posterra', '/posterra'],
   ['Capabilities', '/posterra/capabilities'],
   ['Architecture and deployment', '/posterra/architecture'],
+  ['Starter kits', '/posterra/starter-kits'],
   ['Implementation and support', '/services/posterra-implementation'],
   ['Training', '/training'],
   ['Insights', '/insights'],
@@ -60,9 +61,11 @@ const FOOTER_LINKS: Array<[string, string]> = [
   ['Overview', '/posterra'],
   ['Capabilities', '/posterra/capabilities'],
   ['Architecture', '/posterra/architecture'],
+  ['Starter kits', '/posterra/starter-kits'],
   ['About', '/about'],
   ['Insights', '/insights'],
   ['Contact', '/contact'],
+  ['Privacy', '/privacy'],
 ];
 
 const ROUTES: Array<[string, string, string]> = [
