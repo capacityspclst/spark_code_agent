@@ -266,4 +266,5 @@ export const SUBPAGES = [
   { to: '/posterra', label: 'Overview' },
   { to: '/posterra/capabilities', label: 'Capabilities' },
   { to: '/posterra/architecture', label: 'Architecture' },
+  { to: '/posterra/starter-kits', label: 'Starter kits' },
 ];

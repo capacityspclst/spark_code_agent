@@ -112,6 +112,7 @@ describe('/posterra', () => {
       ['Overview', '/posterra'],
       ['Capabilities', '/posterra/capabilities'],
       ['Architecture', '/posterra/architecture'],
+      ['Starter kits', '/posterra/starter-kits'],
     ]);
     expect(within(tabs).getByRole('link', { name: 'Overview' }).getAttribute('aria-current')).toBe('page');
     expect(norm(within(main).getByRole('heading', { level: 1 }).textContent)).toBe('One control plane for your AI ecosystem.');
@@ -240,7 +241,7 @@ describe('/posterra/architecture', () => {
 });
 
 describe('navigation', () => {
-  test('the Posterra menu lists the three pages and implementation; Posterra is current on subpages', async () => {
+  test('the Posterra menu lists its pages and implementation; Posterra is current on subpages', async () => {
     const user = userEvent.setup();
     renderAt('/posterra/capabilities');
     const nav = screen.getByRole('navigation', { name: 'Main' });
@@ -249,7 +250,7 @@ describe('navigation', () => {
     await user.click(toggle);
     const menu = document.getElementById(toggle.getAttribute('aria-controls')!)!;
     expect(within(menu).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
-      '/posterra', '/posterra/capabilities', '/posterra/architecture', '/services/posterra-implementation',
+      '/posterra', '/posterra/capabilities', '/posterra/architecture', '/posterra/starter-kits', '/services/posterra-implementation',
     ]);
   });
 });

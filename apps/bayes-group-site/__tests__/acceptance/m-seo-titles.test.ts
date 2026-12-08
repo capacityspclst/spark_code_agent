@@ -135,6 +135,7 @@ describe('NAV_LINKS', () => {
       { label: 'Posterra', to: '/posterra' },
       { label: 'Capabilities', to: '/posterra/capabilities' },
       { label: 'Architecture and deployment', to: '/posterra/architecture' },
+      { label: 'Starter kits', to: '/posterra/starter-kits' },
       { label: 'Implementation and support', to: '/services/posterra-implementation' },
       { label: 'Training', to: '/training' },
       { label: 'Insights', to: '/insights' },

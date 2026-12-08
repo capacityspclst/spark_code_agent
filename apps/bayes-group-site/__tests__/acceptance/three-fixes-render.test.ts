@@ -229,6 +229,7 @@ const GROUPS: Array<[string, Array<[string, string]>]> = [
       ['Overview', '/posterra'],
       ['Capabilities', '/posterra/capabilities'],
       ['Architecture', '/posterra/architecture'],
+      ['Starter kits', '/posterra/starter-kits'],
       ['Live demo', 'https://demo.thebayesgroup.com/'],
       ['Source on GitHub', 'https://github.com/capacityspclst/posterra'],
     ],
@@ -239,6 +240,7 @@ const GROUPS: Array<[string, Array<[string, string]>]> = [
       ['About', '/about'],
       ['Insights', '/insights'],
       ['Contact', '/contact'],
+      ['Privacy', '/privacy'],
     ],
   ],
 ];

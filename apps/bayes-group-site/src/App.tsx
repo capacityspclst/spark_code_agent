@@ -12,6 +12,8 @@ import EngagementsPage from './pages/EngagementsPage';
 import PosterraPage from './pages/PosterraPage';
 import PosterraCapabilitiesPage from './pages/PosterraCapabilitiesPage';
 import PosterraArchitecturePage from './pages/PosterraArchitecturePage';
+import StarterKitsPage from './pages/StarterKitsPage';
+import PrivacyPage from './pages/PrivacyPage';
 import InsightsPage from './pages/InsightsPage';
 import ArticlePage from './pages/ArticlePage';
 import ServiceLinePage from './pages/ServiceLinePage';
@@ -30,6 +32,8 @@ export function AppRoutes() {
         <Route path='/posterra' element={<PosterraPage />} />
         <Route path='/posterra/capabilities' element={<PosterraCapabilitiesPage />} />
         <Route path='/posterra/architecture' element={<PosterraArchitecturePage />} />
+        <Route path='/posterra/starter-kits' element={<StarterKitsPage />} />
+        <Route path='/privacy' element={<PrivacyPage />} />
         {/* Old address: the host answers 301 (public/_redirects); this covers in-app links and local dev. */}
         <Route path='/products' element={<Navigate to='/posterra' replace />} />
         <Route path='/systems' element={<SystemsPage />} />

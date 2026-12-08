@@ -90,12 +90,13 @@ describe('DEPLOYMENT.md: SEO files', () => {
 });
 
 describe('DEPLOYMENT.md: other statements kept', () => {
-  test('upload dist/ as it is to any static host, no backend', () => {
+  test('upload dist/ as it is to any static host; only the starter kit download needs the Worker', () => {
     const s = norm(section('Static deployment'));
     expect(s).toMatch(/upload/i);
     expect(s).toMatch(/as it is/i);
     expect(s).toMatch(/static host/i);
-    expect(s).toMatch(/no backend/i);
+    // Since 2026-12-08 one feature needs the Worker: the doc must say which.
+    expect(s).toMatch(/without a backend except the starter kit download/i);
   });
 
   test('no SPA rewrite rule or fallback, every page its own file', () => {

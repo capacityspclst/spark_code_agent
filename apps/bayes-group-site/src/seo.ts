@@ -26,6 +26,8 @@ export const PAGES: PageMeta[] = [
   { path: '/posterra', title: 'Posterra: Open-Source AI Control Plane | The Bayes Group', description: 'Posterra is one open-source control plane for your AI ecosystem: build agents, connect local and cloud models, and observe, govern and optimize AI in one Helm chart.' },
   { path: '/posterra/capabilities', title: 'Posterra Capabilities: Build, Connect, Observe, Govern, Optimize | The Bayes Group', description: 'Every Posterra capability that ships today, from the agent builder and AI gateway to policies, the AI ledger and compliance evidence, with its documentation and roadmap.' },
   { path: '/posterra/architecture', title: 'Posterra Architecture, Deployment and Integrations | The Bayes Group', description: 'How Posterra sits between your people, models and systems, what it needs to see each part, where it runs, and what it connects to.' },
+  { path: '/posterra/starter-kits', title: 'Free AI Agent Starter Kits for Langflow | The Bayes Group', description: 'Build an AI agent in your browser and download it as a free, demonstration-only starter kit for Langflow, the open-source builder inside Posterra Studio.' },
+  { path: '/privacy', title: 'Privacy Notice | The Bayes Group', description: 'What The Bayes Group collects through this website, why, who it is shared with and how to ask us to see or delete it.' },
   { path: '/insights', title: 'AI Insights for Business Leaders | The Bayes Group', description: 'What independent research says about AI returns, shadow AI, security, regulation and AI spend, plus practical articles on measuring ROI, controlling AI spend and writing an AI policy.' },
 ];
 export const NOT_FOUND_PAGE: PageMeta = {

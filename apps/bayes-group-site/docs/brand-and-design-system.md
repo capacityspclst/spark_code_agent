@@ -136,6 +136,10 @@ States: hover (colour change), active (1px press), focus-visible (3px ring, 2px 
 
 **Form controls** (`.form-control`): 48px min height, 1.5px `--color-input-border`, radius 4px. Focus: indigo border plus the focus ring. Invalid: red border, set only through `aria-invalid="true"`, with a text message.
 
+**Posterra tabs** (`.posterra-nav`): one row in each Posterra hero. On narrow phones it scrolls sideways rather than wrapping, with no visible scrollbar, and the current tab (amber underline) is scrolled into view on load.
+
+**Starter kit builder** (`/posterra/starter-kits`): a three-step form. The `.kit-notice` (amber left rule) says "For demonstration only" before step 1. Step 1 is a set of `.kit-choice` radio cards (indigo border when chosen). Step 2 pairs the fields with a `.kit-preview` panel, sticky from 1024px, that shows the flow's four steps and the instructions as they are typed. Step 3 asks for an email and an unticked acknowledgement checkbox, and keeps the optional news box unticked. Errors use the form-control rules above. The kit is built in the browser; only the email, the kit's id and the two choices go to the Worker.
+
 ## 6. Motifs and illustration
 
 All motifs are original inline SVG in `src/components/Motifs.tsx`, coloured from `THEME`, `aria-hidden="true"`, `focusable="false"`. Any meaning is in nearby text.

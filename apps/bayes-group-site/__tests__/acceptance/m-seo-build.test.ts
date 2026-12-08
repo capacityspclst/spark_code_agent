@@ -165,6 +165,8 @@ describe('generated sitemap', () => {
         'https://thebayesgroup.com/posterra',
         'https://thebayesgroup.com/posterra/capabilities',
         'https://thebayesgroup.com/posterra/architecture',
+        'https://thebayesgroup.com/posterra/starter-kits',
+        'https://thebayesgroup.com/privacy',
         'https://thebayesgroup.com/systems',
         'https://thebayesgroup.com/training',
         'https://thebayesgroup.com/engagements',
