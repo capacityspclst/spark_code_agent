@@ -104,6 +104,7 @@ Name one person who keeps the list of approved tools, answers questions and revi
 - Revisit the policy in six months, based on what people actually ask about.
 ## Where we come in
 We help businesses write a policy that fits how they work, choose tools with the right data protections, and train teams to use AI well. If you want a policy your team will actually follow, [book a consultation](/contact).
+If your approved tools include an assistant that supports skills, such as Claude, GitHub Copilot or OpenAI Codex, you can write your data rules into the skills your team uses every day. Our free [skill builder](/tools/skill-builder) adds rules for secrets to every skill it makes, and rules for confidential information when you say the work involves it.
 `;
 
 function parseBody(raw: string): any[] {
@@ -155,8 +156,12 @@ function expectedMinutes(a: any): number {
 }
 
 describe('src/content/insights.ts', () => {
+  // Since 2026-12-08 the skill article leads the list (newest first); the original three follow in order.
+  const ORIGINAL = () => (ARTICLES as any[]).filter((a) => EXPECTED.some((e) => e.slug === a.slug));
   test('three articles in order with slugs, titles, descriptions, date and author', () => {
-    const arts: any[] = ARTICLES as any[];
+    expect((ARTICLES as any[])[0].slug).toBe('how-to-write-an-ai-skill');
+    expect((ARTICLES as any[])[0].date).toBe('2026-12-08');
+    const arts: any[] = ORIGINAL();
     expect(arts.map((a) => a.slug)).toEqual(EXPECTED.map((e) => e.slug));
     arts.forEach((a, i) => {
       expect(a.title).toBe(EXPECTED[i].title);
@@ -167,13 +172,13 @@ describe('src/content/insights.ts', () => {
   });
 
   test.each(EXPECTED.map((e, i) => [e.slug, i] as [string, number]))('%s body blocks are copied exactly', (_slug, i) => {
-    const a: any = (ARTICLES as any[])[i];
+    const a: any = ORIGINAL()[i];
     const blocks = a.body.map((b: any) => (b.type === 'ul' ? { type: 'ul', items: b.items } : { type: b.type, text: b.text }));
     expect(blocks).toEqual(EXPECTED[i].body);
   });
 
   test.each(EXPECTED.map((e, i) => [e.slug, i] as [string, number]))('readingMinutes(%s) = ceil(words / 220)', (_slug, i) => {
-    const a: any = (ARTICLES as any[])[i];
+    const a: any = ORIGINAL()[i];
     const n = expectedMinutes(EXPECTED[i]);
     expect(n).toBeGreaterThan(0);
     expect(readingMinutes(a)).toBe(n);

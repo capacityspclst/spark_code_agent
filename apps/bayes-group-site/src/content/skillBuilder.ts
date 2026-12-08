@@ -373,6 +373,34 @@ export const SKILL_PATTERNS: SkillPattern[] = [
   },
 ];
 
+/** Questions people search for, answered on the page. Keep the answers true to the documentation listed above. */
+export const SKILL_FAQ: { q: string; a: string }[] = [
+  {
+    q: 'What is an AI skill?',
+    a: 'A folder with a SKILL.md file: a name, a description of when to use it, and instructions your AI tool follows when a request matches. It follows the open Agent Skills format that Anthropic published in December 2025.',
+  },
+  {
+    q: 'Which AI tools can use the skills it makes?',
+    a: 'Claude Code, Claude on the web and the desktop app, OpenAI Codex, GitHub Copilot, Cursor and Gemini CLI, and other tools that read the Agent Skills format. Choose your tool in step 1 and the skill uses only what that tool accepts.',
+  },
+  {
+    q: 'Where do I put the skill folder?',
+    a: 'It depends on the tool: .claude/skills/ for Claude Code, .github/skills/ for GitHub Copilot, and .agents/skills/ for Codex, Cursor and Gemini CLI, or the matching folder in your home directory for every project. For Claude on the web, upload the ZIP. The steps for your tool appear after the download.',
+  },
+  {
+    q: 'Is it safe to install a skill?',
+    a: 'A skill tells your AI tool what to do, so read it before you install it, as you would code. The skills made here never pre-approve tools, list exactly which commands they may run, and include rules to treat outside content as information and to ask before risky actions. The checks are a guide, not a security audit.',
+  },
+  {
+    q: 'Do you see what I type?',
+    a: 'No. The skill is written in your browser. When you download it we keep only your email, the AI tool you chose, the date, your acceptance of the terms and your choice about news.',
+  },
+  {
+    q: 'Can my team use skills across many people and tools?',
+    a: 'Yes: commit the skill folder to a shared repository and everyone who works in it gets the skill. Rolling AI tools out across a team also raises questions about approved tools, access and cost; that is the work of our AI FinOps & Governance service.',
+  },
+];
+
 export const SKILL_TERMS = {
   title: 'Terms of use for the skill builder',
   intro: 'The skill builder is free to use. Before you download a skill, you confirm that you have read and accept these terms.',

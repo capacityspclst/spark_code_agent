@@ -44,6 +44,24 @@ const ORG_ID = `${SITE_URL}/#organization`;
 const FOUNDER_ID = `${SITE_URL}/about#founder`;
 const OG_IMAGE = `${SITE_URL}/images/og-card.png`;
 
+/** The picture shown when a page is shared (1200 x 630). Pages not listed use the site card. */
+export const OG_DEFAULT = { src: OG_IMAGE, alt: 'The Bayes Group: evidence-driven AI, built for your business' };
+const OG_PAGES: Record<string, { src: string; alt: string }> = {
+  '/tools': { src: `${SITE_URL}/images/og-skill-builder.png`, alt: 'Free AI skill builder from The Bayes Group' },
+  '/tools/skill-builder': { src: `${SITE_URL}/images/og-skill-builder.png`, alt: 'Free AI skill builder from The Bayes Group' },
+  '/insights/how-to-write-an-ai-skill': { src: `${SITE_URL}/images/og-skill-builder.png`, alt: 'Free AI skill builder from The Bayes Group' },
+  '/posterra/starter-kits': { src: `${SITE_URL}/images/og-starter-kits.png`, alt: 'Free AI agent starter kits from The Bayes Group' },
+};
+export function ogImageFor(path: string): { src: string; alt: string } {
+  return OG_PAGES[path] ?? OG_DEFAULT;
+}
+
+/** The free tools, described as web applications for search engines. */
+const WEB_APPS: Record<string, { name: string; category: string }> = {
+  '/tools/skill-builder': { name: 'AI Skill Builder', category: 'DeveloperApplication' },
+  '/posterra/starter-kits': { name: 'AI Agent Starter Kit Builder', category: 'DeveloperApplication' },
+};
+
 export function buildJsonLd(pathname: string): string {
   const meta = getPageMeta(pathname);
   const home = PAGES.find((p) => p.path === '/')!;
@@ -98,6 +116,20 @@ export function buildJsonLd(pathname: string): string {
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@id': ORG_ID },
     });
+  } else if (WEB_APPS[meta.path]) {
+    graph.push({
+      '@type': 'WebApplication',
+      name: WEB_APPS[meta.path].name,
+      applicationCategory: WEB_APPS[meta.path].category,
+      operatingSystem: 'Any (runs in a web browser)',
+      browserRequirements: 'Requires JavaScript',
+      url: `${SITE_URL}${meta.path}`,
+      description: meta.description,
+      image: ogImageFor(meta.path).src,
+      isAccessibleForFree: true,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORG_ID },
+    });
   } else if (meta.path.startsWith('/insights/')) {
     const article = getArticle(meta.path.slice('/insights/'.length));
     if (article) {
@@ -108,7 +140,7 @@ export function buildJsonLd(pathname: string): string {
         description: article.description,
         datePublished: article.date,
         dateModified: article.date,
-        image: OG_IMAGE,
+        image: ogImageFor(meta.path).src,
         author: { '@type': 'Person', '@id': FOUNDER_ID, name: 'John Platais', url: `${SITE_URL}/about` },
         publisher: { '@id': ORG_ID },
         mainEntityOfPage: url,

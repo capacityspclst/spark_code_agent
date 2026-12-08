@@ -18,6 +18,8 @@ export type ServiceLine = {
   outcomes: string[];
   situations: string[];
   posterra: { text: string; link?: { label: string; to: string } };
+  /** Free tools that let a visitor try the work first. */
+  tryFree?: { text: string; links: { label: string; to: string }[] };
   engagements: string[];
   related: string[];
   cta: string;
@@ -170,6 +172,13 @@ export const SERVICE_LINES: ServiceLine[] = [
     posterra: {
       text: "Agents we build can run through Posterra's gateway and policies for tracing, cost and control. You don't need Posterra: we build on the stack you have.",
       link: { label: 'See Posterra', to: '/posterra' },
+    },
+    tryFree: {
+      text: 'Want to see what an agent or a skill looks like before you commit? Build one in your browser and run it yourself.',
+      links: [
+        { label: 'Agent starter kits', to: '/posterra/starter-kits' },
+        { label: 'Skill builder', to: '/tools/skill-builder' },
+      ],
     },
     engagements: ['agentic-ai-accelerator', 'private-ai-deployment', 'managed-ai-engineering'],
     related: ['fractional-ai-leadership', 'ai-finops-governance'],

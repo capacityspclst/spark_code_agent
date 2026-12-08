@@ -6,6 +6,7 @@ import { useLocation } from 'react-router-dom';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import { COURSES, filterCourses, COURSE_FILTERS, AUDIENCES } from '../content/courses';
 import { HeroArt } from '../components/Illustrations';
+import ContactBand from '../components/ContactBand';
 
 const FORMAT_ICONS: Record<string, IconName> = {
   'Half-day briefing': 'briefcase',
@@ -87,6 +88,12 @@ export default function TrainingPage() {
           ))}
         </div>
       </div>
+      <ContactBand
+        heading="Plan training for your team."
+        text="Tell us who is in the room and what they need to do with AI. We will suggest a format, adapt a course or build one for you."
+        label="Ask about training"
+        secondary={{ label: 'Build an AI skill, free', to: '/tools/skill-builder' }}
+      />
     </div>
   );
 }

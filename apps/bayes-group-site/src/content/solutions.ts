@@ -70,6 +70,15 @@ export const SOLUTIONS: Solution[] = [
     resource: { label: 'An AI use policy a small business can actually follow', to: '/insights/ai-use-policy-small-business' },
   },
   {
+    id: 'ai-tool-rules',
+    problem: 'Our teams use AI assistants and coding agents with no shared rules',
+    text: 'Claude, Copilot and other agents can read files and run commands, and everyone sets them up differently.',
+    icon: 'code',
+    service: 'ai-finops-governance',
+    engagement: 'ai-spend-governance-assessment',
+    resource: { label: 'How to write an AI skill your team can reuse in Claude, Codex and Copilot', to: '/insights/how-to-write-an-ai-skill' },
+  },
+  {
     id: 'private-ai',
     problem: 'We need AI that keeps our data on our own infrastructure',
     text: 'Sensitive data, cost or policy rules out sending everything to a public model API.',

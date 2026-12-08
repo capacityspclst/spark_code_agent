@@ -19,6 +19,7 @@ import {
   FOUNDER,
   CLOSING,
 } from '../../src/content/home';
+import { HOME_TOOLS } from '../../src/content/tools';
 
 const nodeUtil = require('util');
 const g: any = globalThis as any;
@@ -79,6 +80,7 @@ describe('Home structure', () => {
     expect(h2s).toEqual([
       OUTCOMES.heading,
       CAPABILITIES.heading,
+      HOME_TOOLS.heading,
       POSTERRA.name,
       PAST_WORK.heading,
       METHOD.heading,
@@ -482,7 +484,7 @@ describe('site-wide rules from the redesign', () => {
   test('the generated stock photos and the Photo component are gone', () => {
     const imgs = fs.readdirSync(path.join(ROOT, 'public', 'images'));
     for (const f of imgs) {
-      expect(f).toMatch(/^(founder-john-platais(-320)?\.jpg|og-card\.png|posterra-[\w-]+-2026-12\.png)$/);
+      expect(f).toMatch(/^(founder-john-platais(-320)?\.jpg|og-(card|skill-builder|starter-kits)\.png|posterra-[\w-]+-2026-12\.png)$/);
     }
     expect(fs.existsSync(path.join(ROOT, 'src', 'components', 'Photo.tsx'))).toBe(false);
   });

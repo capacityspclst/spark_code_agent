@@ -17,6 +17,16 @@ const ROOT = path.resolve(__dirname, '..', '..');
 const TEMPLATE = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
 const SITE = 'https://thebayesgroup.com';
 const OG_IMAGE = 'https://thebayesgroup.com/images/og-card.png';
+// Since 2026-12-08 the free tools and the skill article have their own share cards.
+const SKILL_OG = { src: 'https://thebayesgroup.com/images/og-skill-builder.png', alt: 'Free AI skill builder from The Bayes Group' };
+const KITS_OG = { src: 'https://thebayesgroup.com/images/og-starter-kits.png', alt: 'Free AI agent starter kits from The Bayes Group' };
+const OG_SPECIAL: Record<string, { src: string; alt: string }> = {
+  '/tools': SKILL_OG,
+  '/tools/skill-builder': SKILL_OG,
+  '/insights/how-to-write-an-ai-skill': SKILL_OG,
+  '/posterra/starter-kits': KITS_OG,
+};
+const ogFor = (p: string) => OG_SPECIAL[p] ?? { src: OG_IMAGE, alt: 'The Bayes Group: evidence-driven AI, built for your business' };
 const HOME_D =
   'AI consulting, custom development and AI operations in Milwaukee and across the US: we build AI systems and help you track, govern and cut AI spend.';
 
@@ -117,10 +127,10 @@ const typeKey = (n: any) => (Array.isArray(n['@type']) ? n['@type'].join('+') : 
 describe('social and icon head tags', () => {
   test.each(WITH_404)('%s has og:image tags and twitter card', (url) => {
     const { doc } = build(url);
-    expect(one(doc, 'og:image', url)).toBe(OG_IMAGE);
+    expect(one(doc, 'og:image', url)).toBe(ogFor(url).src);
     expect(one(doc, 'og:image:width', url)).toBe('1200');
     expect(one(doc, 'og:image:height', url)).toBe('630');
-    expect(one(doc, 'og:image:alt', url)).toBe('The Bayes Group: evidence-driven AI, built for your business');
+    expect(one(doc, 'og:image:alt', url)).toBe(ogFor(url).alt);
     expect(one(doc, 'twitter:card', url)).toBe('summary_large_image');
     expect(one(doc, 'twitter:title', url)).toBe(one(doc, 'og:title', url));
     expect(one(doc, 'twitter:description', url)).toBe(one(doc, 'og:description', url));
@@ -258,7 +268,7 @@ describe('JSON-LD structured data', () => {
       description: a.description,
       datePublished: a.date,
       dateModified: a.date,
-      image: OG_IMAGE,
+      image: ogFor(`/insights/${slug}`).src,
       author: {
         '@type': 'Person',
         '@id': 'https://thebayesgroup.com/about#founder',

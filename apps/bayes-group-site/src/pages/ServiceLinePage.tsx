@@ -208,6 +208,27 @@ export default function ServiceLinePage() {
         </div>
       </section>
 
+      {line.tryFree && (
+        <section className="section try-free" aria-labelledby="try-free-title">
+          <div className="container try-free__inner">
+            <div>
+              <p className="eyebrow">Free tools</p>
+              <h2 id="try-free-title">Try it first, free</h2>
+              <p>{line.tryFree.text}</p>
+            </div>
+            <ul className="try-free__links">
+              {line.tryFree.links.map((l) => (
+                <li key={l.to}>
+                  <Link to={l.to} className="text-link">
+                    {l.label} <ArrowIcon />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       <ContactBand
         heading={`${line.cta}.`}
         text="Tell us where you are today. The first conversation is about your problem, not our services."
