@@ -6,11 +6,17 @@
 // was tested against real systems.
 // Rules (brief section 13): only shipped features are "Available"; planned work is "Roadmap" with no dates;
 // never imply Posterra sees AI it is not connected to, or that it makes anyone compliant.
+// `next: true` = merged to Posterra main after RELEASE.version, so it is in the source and docs but not yet in a
+// release. When Posterra cuts its next release, bump RELEASE and drop the `next` flags.
 import type { IconName } from '../components/Icons';
 
 export const POSTERRA_DEMO_URL = 'https://demo.thebayesgroup.com/';
 export const POSTERRA_REPO = 'https://github.com/capacityspclst/posterra';
 const DOCS = `${POSTERRA_REPO}/blob/main/docs`;
+
+/** The Posterra main commit this content was last checked against. ~/site-watch compares it with Posterra main
+ *  and alerts when features, Beta labels or linked docs have changed since. Update it with every Posterra sync. */
+export const POSTERRA_SYNCED = { commit: '97c7829', date: '2026-12-12' };
 
 export const LINKS = {
   demo: { label: 'Try the live demo', href: POSTERRA_DEMO_URL },
@@ -62,9 +68,10 @@ export const PROBLEM = {
 
 export type Status = 'available' | 'roadmap';
 
-/** beta: Posterra marks this workflow Beta (docs/feature-validation.md in the Posterra repo): its checks against
+/** next: merged to Posterra main after the current release (see the note at the top).
+ *  beta: Posterra marks this workflow Beta (docs/feature-validation.md in the Posterra repo): its checks against
  *  real provider accounts are not finished. Keep in step with `betaPages` in Posterra's portal/src/App.tsx. */
-export type Capability = { name: string; text: string; doc?: string; beta?: boolean };
+export type Capability = { name: string; text: string; doc?: string; beta?: boolean; next?: boolean };
 
 export type Pillar = {
   id: string;
@@ -77,6 +84,8 @@ export type Pillar = {
 
 /** The capabilities Posterra marks Beta. */
 export const BETA_NOTE = 'Shipped, and Posterra’s own tests pass; checks against real provider accounts are still to come.';
+/** The capabilities merged after the current release. */
+export const NEXT_NOTE = 'In Posterra’s source and documentation on GitHub, and part of the next release.';
 
 export const PILLARS: Pillar[] = [
   {
@@ -89,8 +98,10 @@ export const PILLARS: Pillar[] = [
       { name: 'Model aliases', text: 'Builders choose an alias; admins decide which local or cloud model answers it, with fallbacks, so models change without rebuilding agents.', doc: `${DOCS}/architecture.md`, beta: true },
       { name: 'Approval before publishing', text: 'A reviewer sees what an agent is for, what it is built from and the models and budget it would get, then approves it or asks for changes.', doc: `${DOCS}/approvals.md` },
       { name: 'Coding tools', text: 'Cline, Continue, Cursor and Claude Code work through Posterra with a key an admin approved, optionally requested through ServiceNow.', doc: `${DOCS}/coding-tools.md` },
+      { name: 'Posterra Code', text: 'Posterra’s own coding agent for VS Code. It plans, then edits and runs commands only after the developer approves, with whatever models sit behind the gateway. A spend badge turns from green to red as the developer nears their budget.', doc: `${DOCS}/posterra-code.md`, next: true },
+      { name: 'Rules for coding agents', text: 'Admins choose the models for planning, editing and quick calls and the rules every coding agent follows. Policies check an agent’s commands, file writes and MCP tools before they run.', doc: `${DOCS}/ide-api.md`, next: true },
     ],
-    roadmap: ['A Posterra companion extension for VS Code that shows spend and budget and applies organization rules beside the coding agent a developer already uses.'],
+    roadmap: [],
   },
   {
     id: 'connect',
@@ -116,7 +127,7 @@ export const PILLARS: Pillar[] = [
       { name: 'AI operations', text: 'Agent runs, error rates, p95 latency and cost per run, with health targets that alert when they are breached and when they recover.', doc: `${DOCS}/ai-operations.md` },
       { name: 'Tracing and alerts', text: 'OpenTelemetry traces, Grafana and Langfuse, with alerts sent to the tools your operations team already uses.', doc: `${DOCS}/observability.md` },
       { name: 'Ask Posterra', text: 'An operations copilot that answers questions such as why spend changed, shows what it looked at, and drafts the ServiceNow incident.', doc: `${DOCS}/aiops-copilot.md` },
-      { name: 'My AI', text: 'Everyone sees their own AI use, keys, budgets and the policies that apply to them.', doc: `${DOCS}/aiops-copilot.md` },
+      { name: 'My AI', text: 'Everyone sees their own AI use, keys, budgets and the policies that apply to them.', doc: `${DOCS}/my-ai.md` },
     ],
     roadmap: ['Scheduled AI estate scans. Today an admin starts each scan.', 'A browser extension that sees AI use in the browser, on hold until device management and a privacy review are in place.'],
   },
@@ -155,7 +166,7 @@ export const AUDIENCES: { who: string; what: string; pillar: string }[] = [
   { who: 'Business executives', what: 'What AI costs, what it bought and where the risk is, on one page each month.', pillar: 'optimize' },
   { who: 'CIOs and CTOs', what: 'One control plane for every model, agent and AI tool, on your own infrastructure and under an open-source license.', pillar: 'connect' },
   { who: 'AI engineering teams', what: 'One gateway with aliases, fallbacks and traces, so you can change models without changing agents.', pillar: 'connect' },
-  { who: 'Developers', what: 'The coding tools you already use, through a key an admin approved, with your own spend in view.', pillar: 'build' },
+  { who: 'Developers', what: 'Posterra Code or the coding tools you already use, through a key an admin approved, with your own spend in view.', pillar: 'build' },
   { who: 'Platform engineers', what: 'One Helm chart on Kubernetes, from a laptop to managed cloud, with health, alerts and OpenTelemetry built in.', pillar: 'observe' },
   { who: 'Security and governance teams', what: 'Policies that act before a prompt reaches a model, an inventory of every agent and key, and evidence from what actually ran.', pillar: 'govern' },
   { who: 'Finance and FinOps teams', what: 'Every AI cost in one ledger, charged to cost centers, with budgets, forecasts and a FOCUS export.', pillar: 'optimize' },
@@ -239,7 +250,7 @@ export const INTEGRATIONS: { id: string; title: string; items: string[] }[] = [
   { id: 'agent-platforms', title: 'Agent platforms', items: ['Microsoft Copilot Studio', 'Salesforce Agentforce', 'Databricks', 'ServiceNow', 'Amazon Bedrock Agents and AgentCore', 'Google Vertex AI Agent Engine', 'Azure AI Foundry', 'Oracle AI Agent Studio (import)', 'Workday (import)'] },
   { id: 'spend', title: 'Usage and spend sources', items: ['OpenAI organization reports', 'Anthropic organization reports', 'OpenTelemetry from other gateways', 'CSV usage and billing exports', 'SAP Concur', 'Ramp', 'Brex', 'Card statement imports'] },
   { id: 'operations', title: 'Observability and alerts', items: ['Any OpenTelemetry (OTLP) backend', 'Grafana Cloud', 'Azure Monitor', 'Splunk', 'Datadog', 'Dynatrace', 'ServiceNow', 'PagerDuty', 'Microsoft Teams', 'Webhooks'] },
-  { id: 'coding', title: 'Coding tools', items: ['Cline', 'Continue', 'Cursor', 'Claude Code'] },
+  { id: 'coding', title: 'Coding tools', items: ['Posterra Code (VS Code)', 'Cline', 'Continue', 'Cursor', 'Claude Code'] },
 ];
 
 export const OPEN_SOURCE = {
