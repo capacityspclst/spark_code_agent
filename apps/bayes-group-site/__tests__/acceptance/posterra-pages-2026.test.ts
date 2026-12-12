@@ -177,10 +177,12 @@ describe('/posterra/capabilities', () => {
       expect(norm(sec.querySelector('h2')!.textContent)).toBe(p.name);
       const cards = Array.from(sec.querySelectorAll('.capability-card'));
       expect(cards.map((c) => norm(c.querySelector('h3')!.textContent))).toEqual(p.capabilities.map((c) => c.name));
-      for (const c of cards) {
-        expect(norm(c.querySelector('.status-badge')!.textContent)).toBe(`Available in ${RELEASE.version}`);
+      cards.forEach((c, i) => {
+        // Merged to Posterra main after the release: "Next release" instead of "Available in <version>".
+        const want = p.capabilities[i].next ? 'Next release' : `Available in ${RELEASE.version}`;
+        expect(norm(c.querySelector('.status-badge')!.textContent)).toBe(want);
         expect(c.querySelector('a')!.getAttribute('target')).toBe('_blank');
-      }
+      });
       const road = sec.querySelector('.roadmap-box');
       expect(Array.from(road ? road.querySelectorAll('li') : []).map((l) => norm(l.textContent))).toEqual(p.roadmap.map(norm));
       if (road) expect(norm(road.querySelector('.status-badge')!.textContent)).toBe('Roadmap');
@@ -195,7 +197,7 @@ describe('/posterra/capabilities', () => {
       .map((c) => norm(c.querySelector('h3')!.textContent));
     expect(beta.sort()).toEqual(['AI estate', 'AI ledger', 'AI usage', 'Connector Hub', 'Model aliases', 'Savings']);
     for (const c of Array.from(main.querySelectorAll('.capability-card'))) {
-      expect(norm(c.querySelector('.status-badge')!.textContent)).toBe(`Available in ${RELEASE.version}`);
+      expect(norm(c.querySelector('.status-badge')!.textContent)).toMatch(new RegExp(`^(Available in ${RELEASE.version.replace(/\./g, '\\.')}|Next release)$`));
     }
     const legend = norm(main.querySelector('.status-legend')!.textContent);
     expect(legend).toContain('Beta');
@@ -207,6 +209,18 @@ describe('/posterra/capabilities', () => {
     expect(chips).toContain('AI estate Beta');
     expect(chips).toContain('AI gateway');
     expect(norm(screen.getByRole('main').textContent)).not.toMatch(/tested against real systems/i);
+  });
+
+  test('capabilities merged after the release say so, and the legend explains it (2026-12-12 Posterra sync)', () => {
+    renderAt('/posterra/capabilities');
+    const main = screen.getByRole('main');
+    const next = Array.from(main.querySelectorAll('.capability-card'))
+      .filter((c) => c.querySelector('.status-badge--next'))
+      .map((c) => norm(c.querySelector('h3')!.textContent));
+    expect(next.sort()).toEqual(PILLARS.flatMap((p) => p.capabilities.filter((c) => c.next).map((c) => c.name)).sort());
+    expect(next).toContain('Posterra Code');
+    expect(norm(main.querySelector('.status-legend')!.textContent)).toContain('Next release');
+    expect(norm(main.textContent)).not.toMatch(/companion extension/i);
   });
 
   test('documentation links are named for their capability', () => {
