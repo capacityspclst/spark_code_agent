@@ -46,6 +46,7 @@ const CONTENT_PAGES = [
   'posterra/index.html',
   'posterra/capabilities/index.html',
   'posterra/architecture/index.html',
+  'posterra/code/index.html',
   'solutions/index.html',
   'industries/index.html',
   'services/ai-finops-governance/index.html',

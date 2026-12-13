@@ -16,7 +16,7 @@ const DOCS = `${POSTERRA_REPO}/blob/main/docs`;
 
 /** The Posterra main commit this content was last checked against. ~/site-watch compares it with Posterra main
  *  and alerts when features, Beta labels or linked docs have changed since. Update it with every Posterra sync. */
-export const POSTERRA_SYNCED = { commit: '97c7829', date: '2026-12-12' };
+export const POSTERRA_SYNCED = { commit: '44e0410', date: '2026-12-13' };
 
 export const LINKS = {
   demo: { label: 'Try the live demo', href: POSTERRA_DEMO_URL },
@@ -98,7 +98,7 @@ export const PILLARS: Pillar[] = [
       { name: 'Model aliases', text: 'Builders choose an alias; admins decide which local or cloud model answers it, with fallbacks, so models change without rebuilding agents.', doc: `${DOCS}/architecture.md`, beta: true },
       { name: 'Approval before publishing', text: 'A reviewer sees what an agent is for, what it is built from and the models and budget it would get, then approves it or asks for changes.', doc: `${DOCS}/approvals.md` },
       { name: 'Coding tools', text: 'Cline, Continue, Cursor and Claude Code work through Posterra with a key an admin approved, optionally requested through ServiceNow.', doc: `${DOCS}/coding-tools.md` },
-      { name: 'Posterra Code', text: 'Posterra’s own coding agent for VS Code. It plans, then edits and runs commands only after the developer approves, with whatever models sit behind the gateway. A spend badge turns from green to red as the developer nears their budget.', doc: `${DOCS}/posterra-code.md`, next: true },
+      { name: 'Posterra Code', text: 'Posterra’s own coding agent for VS Code. Developers pick a ready-made skill, see the plan, and approve each change and command, with whatever models sit behind the gateway. A spend badge turns from green to red as they near their budget. It also works on its own with a personal Anthropic, OpenAI or Gemini key.', doc: `${DOCS}/posterra-code.md`, next: true },
       { name: 'Rules for coding agents', text: 'Admins choose the models for planning, editing and quick calls and the rules every coding agent follows. Policies check an agent’s commands, file writes and MCP tools before they run.', doc: `${DOCS}/ide-api.md`, next: true },
     ],
     roadmap: [],
@@ -284,5 +284,6 @@ export const SUBPAGES = [
   { to: '/posterra', label: 'Overview' },
   { to: '/posterra/capabilities', label: 'Capabilities' },
   { to: '/posterra/architecture', label: 'Architecture' },
+  { to: '/posterra/code', label: 'Posterra Code' },
   { to: '/posterra/starter-kits', label: 'Starter kits' },
 ];

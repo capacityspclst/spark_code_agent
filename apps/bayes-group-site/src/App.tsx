@@ -12,6 +12,7 @@ import EngagementsPage from './pages/EngagementsPage';
 import PosterraPage from './pages/PosterraPage';
 import PosterraCapabilitiesPage from './pages/PosterraCapabilitiesPage';
 import PosterraArchitecturePage from './pages/PosterraArchitecturePage';
+import PosterraCodePage from './pages/PosterraCodePage';
 import StarterKitsPage from './pages/StarterKitsPage';
 import ToolsPage from './pages/ToolsPage';
 import SkillBuilderPage from './pages/SkillBuilderPage';
@@ -34,6 +35,7 @@ export function AppRoutes() {
         <Route path='/posterra' element={<PosterraPage />} />
         <Route path='/posterra/capabilities' element={<PosterraCapabilitiesPage />} />
         <Route path='/posterra/architecture' element={<PosterraArchitecturePage />} />
+        <Route path='/posterra/code' element={<PosterraCodePage />} />
         <Route path='/posterra/starter-kits' element={<StarterKitsPage />} />
         <Route path='/tools' element={<ToolsPage />} />
         <Route path='/tools/skill-builder' element={<SkillBuilderPage />} />

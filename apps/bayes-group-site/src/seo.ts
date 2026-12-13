@@ -9,6 +9,7 @@ export interface PageMeta {
 }
 
 import { getArticle } from './content/insights';
+import { POSTERRA_CODE } from './content/posterraCode';
 
 export const PAGES: PageMeta[] = [
   { path: '/', title: 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group', description: 'AI consulting, custom development and AI operations in Milwaukee and across the US: we build AI systems and help you track, govern and cut AI spend.' },
@@ -27,6 +28,7 @@ export const PAGES: PageMeta[] = [
   { path: '/posterra', title: 'Posterra: Open-Source AI Control Plane | The Bayes Group', description: 'Posterra is one open-source control plane for your AI ecosystem: build agents, connect local and cloud models, and observe, govern and optimize AI in one Helm chart.' },
   { path: '/posterra/capabilities', title: 'Posterra Capabilities: Build, Connect, Observe, Govern, Optimize | The Bayes Group', description: 'Every Posterra capability that ships today, from the agent builder and AI gateway to policies, the AI ledger and compliance evidence, with its documentation and roadmap.' },
   { path: '/posterra/architecture', title: 'Posterra Architecture, Deployment and Integrations | The Bayes Group', description: 'How Posterra sits between your people, models and systems, what it needs to see each part, where it runs, and what it connects to.' },
+  { path: '/posterra/code', title: 'Posterra Code: Free AI Coding Agent for VS Code | The Bayes Group', description: 'Download Posterra Code, a free, open-source coding agent for VS Code that shows its plan and asks before each change, with your own model key or through Posterra.' },
   { path: '/posterra/starter-kits', title: 'Free AI Agent Starter Kits for Langflow | The Bayes Group', description: 'Build an AI agent in your browser and download it as a free, demonstration-only starter kit for Langflow, the open-source builder inside Posterra Studio.' },
   { path: '/tools', title: 'Free AI Tools: Skill Builder and Agent Starter Kits | The Bayes Group', description: 'Free tools that run in your browser: build AI skills for Claude, Codex, Copilot, Cursor and Gemini CLI, or download an AI agent starter kit for Langflow.' },
   { path: '/tools/skill-builder', title: 'Free AI Skill Builder for Claude, Codex, Copilot and Cursor | The Bayes Group', description: 'Build an AI skill for Claude, OpenAI Codex, GitHub Copilot, Cursor or Gemini CLI for free in your browser, with live checks for clarity, size and security.' },
@@ -115,6 +117,22 @@ export function buildJsonLd(pathname: string): string {
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       url: 'https://github.com/capacityspclst/posterra',
       description: meta.description,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+      publisher: { '@id': ORG_ID },
+    });
+  } else if (meta.path === '/posterra/code') {
+    graph.push({
+      '@type': 'SoftwareApplication',
+      name: 'Posterra Code',
+      applicationCategory: 'DeveloperApplication',
+      applicationSubCategory: 'VS Code extension',
+      operatingSystem: 'Windows, macOS, Linux (VS Code 1.90 or later)',
+      softwareVersion: POSTERRA_CODE.version,
+      downloadUrl: POSTERRA_CODE.vsix,
+      license: 'https://www.apache.org/licenses/LICENSE-2.0',
+      url: `${SITE_URL}${meta.path}`,
+      description: meta.description,
+      isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
       publisher: { '@id': ORG_ID },
     });

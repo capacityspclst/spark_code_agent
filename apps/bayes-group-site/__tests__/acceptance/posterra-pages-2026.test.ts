@@ -121,6 +121,7 @@ describe('/posterra', () => {
       ['Overview', '/posterra'],
       ['Capabilities', '/posterra/capabilities'],
       ['Architecture', '/posterra/architecture'],
+      ['Posterra Code', '/posterra/code'],
       ['Starter kits', '/posterra/starter-kits'],
     ]);
     expect(within(tabs).getByRole('link', { name: 'Overview' }).getAttribute('aria-current')).toBe('page');
@@ -273,7 +274,7 @@ describe('navigation', () => {
     await user.click(toggle);
     const menu = document.getElementById(toggle.getAttribute('aria-controls')!)!;
     expect(within(menu).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
-      '/posterra', '/posterra/capabilities', '/posterra/architecture', '/posterra/starter-kits', '/services/posterra-implementation',
+      '/posterra', '/posterra/capabilities', '/posterra/architecture', '/posterra/code', '/posterra/starter-kits', '/services/posterra-implementation',
     ]);
   });
 });
