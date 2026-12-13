@@ -1,6 +1,6 @@
 // /posterra/code: Posterra Code, the VS Code extension (founder 2026-12-13: a download on the site, from a GitHub
 // release built by Posterra's CI; first public version 0.4.0).
-// Every statement here was checked against the Posterra repository (main @ 2dbe69c): clients/vscode/README.md,
+// Every statement here was checked against the Posterra repository (main @ 44e0410): clients/vscode/README.md,
 // docs/posterra-code.md and .github/workflows/release-vscode.yml.
 // The download address is fixed per version. When Posterra Code ships a new version: bump VERSION (and SIZE), check
 // the copy against docs/posterra-code.md, retake the screenshots if the panel changed. ~/site-watch flags the bump.
