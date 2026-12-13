@@ -42,6 +42,14 @@ export function AlertIcon({ size = 18, className }: IconProps) {
   );
 }
 
+export function DownloadIcon({ size = 18, className }: IconProps) {
+  return (
+    <svg {...base(size)} className={className}>
+      <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+    </svg>
+  );
+}
+
 export function ArrowIcon({ size = 18, className }: IconProps) {
   return (
     <svg {...base(size)} className={className}>

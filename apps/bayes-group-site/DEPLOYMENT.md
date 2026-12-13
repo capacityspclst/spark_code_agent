@@ -21,6 +21,7 @@
 - `dist/posterra/index.html`
 - `dist/posterra/capabilities/index.html`
 - `dist/posterra/architecture/index.html`
+- `dist/posterra/code/index.html`
 - `dist/posterra/starter-kits/index.html`
 - `dist/privacy/index.html`
 - `dist/tools/index.html`

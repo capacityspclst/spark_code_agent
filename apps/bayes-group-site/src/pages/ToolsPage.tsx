@@ -19,7 +19,7 @@ export default function ToolsPage() {
         <div className="container band-content">
           <p className="eyebrow">Free tools</p>
           <h1 id="tools-title">Free AI tools you can use today</h1>
-          <p className="lead">Build something useful in your browser and download it. Free to use: what you type stays on your device, and each tool has short, plain terms.</p>
+          <p className="lead">Build something useful in your browser and download it, or install our open-source coding agent for VS Code. Free to use: the browser tools keep what you type on your device, and each tool has short, plain terms.</p>
         </div>
       </section>
 

@@ -32,6 +32,7 @@ const GROUPS: { title: string; links: FooterLink[] }[] = [
       { label: 'Overview', to: '/posterra' },
       { label: 'Capabilities', to: '/posterra/capabilities' },
       { label: 'Architecture', to: '/posterra/architecture' },
+      { label: 'Posterra Code', to: '/posterra/code' },
       { label: 'Starter kits', to: '/posterra/starter-kits' },
       { label: 'Live demo', href: POSTERRA_DEMO_URL },
       { label: 'Source on GitHub', href: POSTERRA_REPO },
