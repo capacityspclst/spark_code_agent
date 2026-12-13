@@ -1,12 +1,12 @@
 // /posterra/code: Posterra Code, the VS Code extension (founder 2026-12-13: a download on the site, from a GitHub
-// release built by Posterra's CI; first public version 0.3.0).
-// Every statement here was checked against the Posterra repository (main @ 1a3f4cf): clients/vscode/README.md,
+// release built by Posterra's CI; first public version 0.4.0).
+// Every statement here was checked against the Posterra repository (main @ 2dbe69c): clients/vscode/README.md,
 // docs/posterra-code.md and .github/workflows/release-vscode.yml.
 // The download address is fixed per version. When Posterra Code ships a new version: bump VERSION (and SIZE), check
 // the copy against docs/posterra-code.md, retake the screenshots if the panel changed. ~/site-watch flags the bump.
 import { POSTERRA_REPO } from './posterra';
 
-const VERSION = '0.3.0';
+const VERSION = '0.4.0';
 const TAG = `posterra-code-v${VERSION}`;
 const DOCS = `${POSTERRA_REPO}/blob/main/docs/posterra-code.md`;
 
@@ -107,6 +107,7 @@ export const SIGN_IN = [
       'It picks a stronger model for planning and an everyday one for changes.',
       'Spend is worked out on your computer and pauses at the monthly budget you set.',
       'Risky commands and files that may hold secrets always ask first.',
+      'Add your own MCP servers for more tools. A project’s servers start only after you allow them.',
       'This is guidance on your computer, not an organization’s policy. Organizations can turn personal keys off.',
     ],
     note: 'Works today with the download above.',
@@ -119,8 +120,8 @@ export const FEATURES = [
   { title: 'Plan, then act', text: 'In Plan the agent explores and proposes a numbered plan without changing anything. Switch to Act to carry it out.' },
   { title: 'Diffs before saving', text: 'Each change opens in VS Code’s diff view, and nothing is saved until you allow it. Undo puts back every file a task changed.' },
   { title: 'A spend badge', text: 'What you have spent against your budget, at the top of the panel. It turns from green through yellow and orange to red as the budget fills.' },
-  { title: 'No telemetry', text: 'It talks only to your organization’s Posterra or to the service you signed in to, and sends nothing to anyone else.' },
+  { title: 'No telemetry', text: 'It talks only to your organization’s Posterra, or to the service you signed in to and any MCP servers you add. It sends nothing to anyone else.' },
 ];
 
 export const CODE_MATURITY =
-  'Version 0.3.0 is an early release. It is free and open source under the Apache License 2.0; with your own key, your provider bills you for the models you use.';
+  `Version ${VERSION} is an early release. It is free and open source under the Apache License 2.0; with your own key, your provider bills you for the models you use.`;
