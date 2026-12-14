@@ -16,7 +16,7 @@ const DOCS = `${POSTERRA_REPO}/blob/main/docs`;
 
 /** The Posterra main commit this content was last checked against. ~/site-watch compares it with Posterra main
  *  and alerts when features, Beta labels or linked docs have changed since. Update it with every Posterra sync. */
-export const POSTERRA_SYNCED = { commit: '44e0410', date: '2026-12-13' };
+export const POSTERRA_SYNCED = { commit: 'cd6b148', date: '2026-12-14' };
 
 export const LINKS = {
   demo: { label: 'Try the live demo', href: POSTERRA_DEMO_URL },
@@ -100,6 +100,7 @@ export const PILLARS: Pillar[] = [
       { name: 'Coding tools', text: 'Cline, Continue, Cursor and Claude Code work through Posterra with a key an admin approved, optionally requested through ServiceNow.', doc: `${DOCS}/coding-tools.md` },
       { name: 'Posterra Code', text: 'Posterra’s own coding agent for VS Code. Developers pick a ready-made skill, see the plan, and approve each change and command, with whatever models sit behind the gateway. A spend badge turns from green to red as they near their budget. It also works on its own with a personal Anthropic, OpenAI or Gemini key.', doc: `${DOCS}/posterra-code.md`, next: true },
       { name: 'Rules for coding agents', text: 'Admins choose the models for planning, editing and quick calls and the rules every coding agent follows. Policies check an agent’s commands, file writes and MCP tools before they run.', doc: `${DOCS}/ide-api.md`, next: true },
+      { name: 'Skills for coding agents', text: 'An organization’s own skill library for Posterra Code. Each version names the groups that get it and is reviewed on Approvals before anyone has it. Admins set a guidance level for each group, and Posterra checks it at every action.', doc: `${DOCS}/approvals.md`, next: true },
     ],
     roadmap: [],
   },
