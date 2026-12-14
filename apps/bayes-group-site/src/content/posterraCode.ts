@@ -1,12 +1,12 @@
 // /posterra/code: Posterra Code, the VS Code extension (founder 2026-12-13: a download on the site, from a GitHub
 // release built by Posterra's CI; first public version 0.4.0).
-// Every statement here was checked against the Posterra repository (main @ 44e0410): clients/vscode/README.md,
+// Every statement here was checked against the Posterra repository (main @ cd6b148): clients/vscode/README.md,
 // docs/posterra-code.md and .github/workflows/release-vscode.yml.
 // The download address is fixed per version. When Posterra Code ships a new version: bump VERSION (and SIZE), check
 // the copy against docs/posterra-code.md, retake the screenshots if the panel changed. ~/site-watch flags the bump.
 import { POSTERRA_REPO } from './posterra';
 
-const VERSION = '0.4.0';
+const VERSION = '0.5.0';
 const TAG = `posterra-code-v${VERSION}`;
 const DOCS = `${POSTERRA_REPO}/blob/main/docs/posterra-code.md`;
 
@@ -19,7 +19,7 @@ export const POSTERRA_CODE = {
   source: `${POSTERRA_REPO}/tree/main/clients/vscode`,
   docs: DOCS,
   license: `${POSTERRA_REPO}/blob/main/LICENSE`,
-  size: 'under 300 KB',
+  size: 'about 300 KB',
   requires: 'VS Code 1.90 or later',
 };
 
@@ -92,10 +92,12 @@ export const SIGN_IN = [
       'Uses the models your organization runs behind the Posterra gateway, local or in the cloud.',
       'Your budget in the spend badge, and your organization’s rules in every task.',
       'Posterra’s policies check every command and file change before it runs.',
+      'Your organization’s skills, approved in Posterra for your groups, come first in the list.',
+      'Your organization can set the guidance level for your groups, and Posterra checks it at every action.',
       'Connector Hub tools let the agent look things up in your other systems.',
       'An admin can switch the key off, and the agent stops.',
     ],
-    note: 'Needs the coding agents API, which is in Posterra’s source today and part of its next release.',
+    note: 'Needs the coding agents API and the Skills library, which are in Posterra’s source today and part of its next release.',
   },
   {
     id: 'personal',
@@ -116,7 +118,7 @@ export const SIGN_IN = [
 
 export const FEATURES = [
   { title: 'Skills', text: 'Explain code, find where something happens, fix a failing test, write tests, add a small feature, clean up a file, review your changes, write a commit message. Add your own in the open Agent Skills format. It also reads skills written for Claude Code.' },
-  { title: 'Guidance levels', text: 'Guided, the default, plans first, reviews every change and asks before every command. Standard lets tests and safe commands run. Expert follows your own settings.' },
+  { title: 'Guidance levels', text: 'Guided, the default, plans first, reviews every change and asks before every command. Standard lets tests and safe commands run. Expert follows your own settings. With Posterra, your organization can set the most your groups may choose.' },
   { title: 'Plan, then act', text: 'In Plan the agent explores and proposes a numbered plan without changing anything. Switch to Act to carry it out.' },
   { title: 'Diffs before saving', text: 'Each change opens in VS Code’s diff view, and nothing is saved until you allow it. Undo puts back every file a task changed.' },
   { title: 'A spend badge', text: 'What you have spent against your budget, at the top of the panel. It turns from green through yellow and orange to red as the budget fills.' },
