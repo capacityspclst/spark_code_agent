@@ -16,7 +16,7 @@ const DOCS = `${POSTERRA_REPO}/blob/main/docs`;
 
 /** The Posterra main commit this content was last checked against. ~/site-watch compares it with Posterra main
  *  and alerts when features, Beta labels or linked docs have changed since. Update it with every Posterra sync. */
-export const POSTERRA_SYNCED = { commit: 'cd6b148', date: '2026-12-14' };
+export const POSTERRA_SYNCED = { commit: '4483ebc', date: '2026-12-15' };
 
 export const LINKS = {
   demo: { label: 'Try the live demo', href: POSTERRA_DEMO_URL },
@@ -54,7 +54,7 @@ export const HERO = {
     src: '/images/posterra-home-2026-12.png',
     width: 1300,
     height: 813,
-    alt: 'Posterra Home: AI spend, calls through Posterra, policy actions, compliance coverage and agents needing attention',
+    alt: 'Posterra Overview: calls through Posterra, policy actions, compliance coverage, agents needing attention, spend by cost centre and platform health',
   },
 };
 
@@ -128,7 +128,7 @@ export const PILLARS: Pillar[] = [
       { name: 'AI operations', text: 'Agent runs, error rates, p95 latency and cost per run, with health targets that alert when they are breached and when they recover.', doc: `${DOCS}/ai-operations.md` },
       { name: 'Tracing and alerts', text: 'OpenTelemetry traces, Grafana and Langfuse, with alerts sent to the tools your operations team already uses.', doc: `${DOCS}/observability.md` },
       { name: 'Ask Posterra', text: 'An operations copilot that answers questions such as why spend changed, shows what it looked at, and drafts the ServiceNow incident.', doc: `${DOCS}/aiops-copilot.md` },
-      { name: 'My AI', text: 'Everyone sees their own AI use, keys, budgets and the policies that apply to them.', doc: `${DOCS}/my-ai.md` },
+      { name: 'My workspace', text: 'Everyone sees their own agents and where each is in review, requests coding access, and sees their own AI use, keys, budgets and the policies that apply to them.', doc: `${DOCS}/my-ai.md` },
     ],
     roadmap: ['Scheduled AI estate scans. Today an admin starts each scan.', 'A browser extension that sees AI use in the browser, on hold until device management and a privacy review are in place.'],
   },
@@ -185,7 +185,7 @@ export const GALLERY: Shot[] = [
   shot('ai-usage', 'Posterra AI usage: spend through Posterra and outside it', 'AI usage. Spend and calls inside and outside Posterra, in one view.'),
   shot('compliance', 'Posterra compliance: EU AI Act, ISO/IEC 42001 and NIST AI RMF controls', 'Compliance. Controls rated from live records, with signed evidence packs.'),
   shot('ask-posterra', 'Ask Posterra explains why spend changed and what to do about it', 'Ask Posterra. Why did spend change? It answers and shows what it looked at.'),
-  shot('my-ai', 'My AI: a person’s own AI use, keys and limits', 'My AI. What Posterra records about you, shown to you.'),
+  shot('my-usage', 'My usage and privacy: a person’s own AI use, keys and limits', 'My usage & privacy. What Posterra records about you, shown to you.'),
 ];
 
 /** The console screen shown beside each pillar on /posterra/capabilities. Build and Connect have none yet: they get an illustration. */
