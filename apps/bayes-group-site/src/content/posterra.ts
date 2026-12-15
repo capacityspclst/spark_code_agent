@@ -16,7 +16,7 @@ const DOCS = `${POSTERRA_REPO}/blob/main/docs`;
 
 /** The Posterra main commit this content was last checked against. ~/site-watch compares it with Posterra main
  *  and alerts when features, Beta labels or linked docs have changed since. Update it with every Posterra sync. */
-export const POSTERRA_SYNCED = { commit: '6de66e2', date: '2026-12-15' };
+export const POSTERRA_SYNCED = { commit: '4483ebc', date: '2026-12-15' };
 
 export const LINKS = {
   demo: { label: 'Try the live demo', href: POSTERRA_DEMO_URL },
@@ -54,7 +54,7 @@ export const HERO = {
     src: '/images/posterra-home-2026-12.png',
     width: 1300,
     height: 813,
-    alt: 'Posterra Overview: what needs attention first, then AI spend, active keys, live agents and agent run success',
+    alt: 'Posterra Overview: calls through Posterra, policy actions, compliance coverage, agents needing attention, spend by cost centre and platform health',
   },
 };
 
