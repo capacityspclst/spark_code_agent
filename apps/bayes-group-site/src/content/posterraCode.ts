@@ -87,7 +87,7 @@ export const SIGN_IN = [
     id: 'organization',
     title: 'With your organization’s Posterra',
     icon: 'shield' as const,
-    intro: 'One Posterra key from My AI, approved by an admin. The agent never holds a model provider’s key.',
+    intro: 'One Posterra key from Access & requests in My workspace, approved by an admin. The agent never holds a model provider’s key.',
     points: [
       'Uses the models your organization runs behind the Posterra gateway, local or in the cloud.',
       'Your budget in the spend badge, and your organization’s rules in every task.',
