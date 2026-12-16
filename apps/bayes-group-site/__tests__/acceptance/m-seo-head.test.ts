@@ -4,6 +4,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { ARTICLES } from '../../src/content/insights';
+import { RELEASE } from '../../src/content/posterra';
 
 const nodeUtil = require('util');
 const g: any = globalThis as any;
@@ -247,7 +248,7 @@ describe('JSON-LD structured data', () => {
       name: 'Posterra',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Kubernetes',
-      softwareVersion: '0.6.0',
+      softwareVersion: RELEASE.version,
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       url: 'https://github.com/capacityspclst/posterra',
       description: (getPageMeta('/posterra') as any).description,

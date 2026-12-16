@@ -10,6 +10,7 @@ export interface PageMeta {
 
 import { getArticle } from './content/insights';
 import { POSTERRA_CODE } from './content/posterraCode';
+import { RELEASE } from './content/posterra';
 
 export const PAGES: PageMeta[] = [
   { path: '/', title: 'Milwaukee AI Consulting & Custom AI Development | The Bayes Group', description: 'AI consulting, custom development and AI operations in Milwaukee and across the US: we build AI systems and help you track, govern and cut AI spend.' },
@@ -113,7 +114,7 @@ export function buildJsonLd(pathname: string): string {
       name: 'Posterra',
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'Kubernetes',
-      softwareVersion: '0.6.0',
+      softwareVersion: RELEASE.version,
       license: 'https://www.apache.org/licenses/LICENSE-2.0',
       url: 'https://github.com/capacityspclst/posterra',
       description: meta.description,

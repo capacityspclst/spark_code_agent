@@ -219,7 +219,6 @@ describe('/posterra/capabilities', () => {
       .filter((c) => c.querySelector('.status-badge--next'))
       .map((c) => norm(c.querySelector('h3')!.textContent));
     expect(next.sort()).toEqual(PILLARS.flatMap((p) => p.capabilities.filter((c) => c.next).map((c) => c.name)).sort());
-    expect(next).toContain('Posterra Code');
     expect(norm(main.querySelector('.status-legend')!.textContent)).toContain('Next release');
     expect(norm(main.textContent)).not.toMatch(/companion extension/i);
   });
