@@ -16,7 +16,7 @@ const DOCS = `${POSTERRA_REPO}/blob/main/docs`;
 
 /** The Posterra main commit this content was last checked against. ~/site-watch compares it with Posterra main
  *  and alerts when features, Beta labels or linked docs have changed since. Update it with every Posterra sync. */
-export const POSTERRA_SYNCED = { commit: '4483ebc', date: '2026-12-15' };
+export const POSTERRA_SYNCED = { commit: '376e37c', date: '2026-12-16' };
 
 export const LINKS = {
   demo: { label: 'Try the live demo', href: POSTERRA_DEMO_URL },
@@ -29,13 +29,15 @@ export const LINKS = {
 };
 
 export const RELEASE = {
-  version: '0.6.0',
-  date: '2026-12-03',
+  version: '0.7.1',
+  date: '2026-12-16',
   dateLabel: 'December 2026',
-  title: 'What AI costs, what it buys, and how it runs',
+  title: 'Safer Studio, installs tested before release',
   maturity:
     'Posterra has not reached version 1.0. Features marked Beta pass Posterra’s own tests but still need checks against real provider accounts, and a minor release can still change settings or APIs. The release notes flag any upgrade step.',
   history: [
+    { version: '0.7.1', text: 'The agent builder reaches only Posterra’s own services, every release is installed on a fresh VM before it is announced, installer fixes for newer Ubuntu kernels and Helm 4, published server sizing.' },
+    { version: '0.7.0', text: 'Coding agents governed through Posterra, Posterra Code for VS Code, and an organization’s own skill library, reviewed before anyone gets it.' },
     { version: '0.6.0', text: 'Budgets and forecasts, ways to save, value per use case, AI on cards and expenses, agents from other platforms, key governance, AI operations, the public demo.' },
     { version: '0.5.0', text: 'Renamed Posterra and licensed Apache-2.0; approvals before publishing, coding tools with approved keys, the executive report.' },
     { version: '0.4.0', text: 'AI estate and usage, the AI ledger, policies, agent inventory, savings, compliance evidence, Ask Posterra, My AI.' },
@@ -98,9 +100,9 @@ export const PILLARS: Pillar[] = [
       { name: 'Model aliases', text: 'Builders choose an alias; admins decide which local or cloud model answers it, with fallbacks, so models change without rebuilding agents.', doc: `${DOCS}/architecture.md`, beta: true },
       { name: 'Approval before publishing', text: 'A reviewer sees what an agent is for, what it is built from and the models and budget it would get, then approves it or asks for changes.', doc: `${DOCS}/approvals.md` },
       { name: 'Coding tools', text: 'Cline, Continue, Cursor and Claude Code work through Posterra with a key an admin approved, optionally requested through ServiceNow.', doc: `${DOCS}/coding-tools.md` },
-      { name: 'Posterra Code', text: 'Posterra’s own coding agent for VS Code. Developers pick a ready-made skill, see the plan, and approve each change and command, with whatever models sit behind the gateway. A spend badge turns from green to red as they near their budget. It also works on its own with a personal Anthropic, OpenAI or Gemini key.', doc: `${DOCS}/posterra-code.md`, next: true },
-      { name: 'Rules for coding agents', text: 'Admins choose the models for planning, editing and quick calls and the rules every coding agent follows. Policies check an agent’s commands, file writes and MCP tools before they run.', doc: `${DOCS}/ide-api.md`, next: true },
-      { name: 'Skills for coding agents', text: 'An organization’s own skill library for Posterra Code. Each version names the groups that get it and is reviewed on Approvals before anyone has it. Admins set a guidance level for each group, and Posterra checks it at every action.', doc: `${DOCS}/approvals.md`, next: true },
+      { name: 'Posterra Code', text: 'Posterra’s own coding agent for VS Code. Developers pick a ready-made skill, see the plan, and approve each change and command, with whatever models sit behind the gateway. A spend badge turns from green to red as they near their budget. It also works on its own with a personal Anthropic, OpenAI or Gemini key.', doc: `${DOCS}/posterra-code.md` },
+      { name: 'Rules for coding agents', text: 'Admins choose the models for planning, editing and quick calls and the rules every coding agent follows. Policies check an agent’s commands, file writes and MCP tools before they run.', doc: `${DOCS}/ide-api.md` },
+      { name: 'Skills for coding agents', text: 'An organization’s own skill library for Posterra Code. Each version names the groups that get it and is reviewed on Approvals before anyone has it. Admins set a guidance level for each group, and Posterra checks it at every action.', doc: `${DOCS}/approvals.md` },
     ],
     roadmap: [],
   },
