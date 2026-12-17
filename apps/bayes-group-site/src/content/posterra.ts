@@ -16,7 +16,7 @@ const DOCS = `${POSTERRA_REPO}/blob/main/docs`;
 
 /** The Posterra main commit this content was last checked against. ~/site-watch compares it with Posterra main
  *  and alerts when features, Beta labels or linked docs have changed since. Update it with every Posterra sync. */
-export const POSTERRA_SYNCED = { commit: '376e37c', date: '2026-12-16' };
+export const POSTERRA_SYNCED = { commit: 'e2740f8', date: '2026-12-17' };
 
 export const LINKS = {
   demo: { label: 'Try the live demo', href: POSTERRA_DEMO_URL },
