@@ -16,7 +16,7 @@ const DOCS = `${POSTERRA_REPO}/blob/main/docs`;
 
 /** The Posterra main commit this content was last checked against. ~/site-watch compares it with Posterra main
  *  and alerts when features, Beta labels or linked docs have changed since. Update it with every Posterra sync. */
-export const POSTERRA_SYNCED = { commit: 'e2740f8', date: '2026-12-17' };
+export const POSTERRA_SYNCED = { commit: 'ecd3beb', date: '2026-12-21' };
 
 export const LINKS = {
   demo: { label: 'Try the live demo', href: POSTERRA_DEMO_URL },
@@ -29,13 +29,14 @@ export const LINKS = {
 };
 
 export const RELEASE = {
-  version: '0.7.1',
-  date: '2026-12-16',
+  version: '0.7.2',
+  date: '2026-12-21',
   dateLabel: 'December 2026',
-  title: 'Safer Studio, installs tested before release',
+  title: 'Tested on a real install, and the fixes it found',
   maturity:
     'Posterra has not reached version 1.0. Features marked Beta pass Posterra’s own tests but still need checks against real provider accounts, and a minor release can still change settings or APIs. The release notes flag any upgrade step.',
   history: [
+    { version: '0.7.2', text: 'Every browser test run against a real install, and the problems it found fixed; platform admins added from the console with only the Keycloak roles they need; a guide to My workspace.' },
     { version: '0.7.1', text: 'The agent builder reaches only Posterra’s own services, every release is installed on a fresh VM before it is announced, installer fixes for newer Ubuntu kernels and Helm 4, published server sizing.' },
     { version: '0.7.0', text: 'Coding agents governed through Posterra, Posterra Code for VS Code, and an organization’s own skill library, reviewed before anyone gets it.' },
     { version: '0.6.0', text: 'Budgets and forecasts, ways to save, value per use case, AI on cards and expenses, agents from other platforms, key governance, AI operations, the public demo.' },
@@ -130,7 +131,7 @@ export const PILLARS: Pillar[] = [
       { name: 'AI operations', text: 'Agent runs, error rates, p95 latency and cost per run, with health targets that alert when they are breached and when they recover.', doc: `${DOCS}/ai-operations.md` },
       { name: 'Tracing and alerts', text: 'OpenTelemetry traces, Grafana and Langfuse, with alerts sent to the tools your operations team already uses.', doc: `${DOCS}/observability.md` },
       { name: 'Ask Posterra', text: 'An operations copilot that answers questions such as why spend changed, shows what it looked at, and drafts the ServiceNow incident.', doc: `${DOCS}/aiops-copilot.md` },
-      { name: 'My workspace', text: 'Everyone sees their own agents and where each is in review, requests coding access, and sees their own AI use, keys, budgets and the policies that apply to them.', doc: `${DOCS}/my-ai.md` },
+      { name: 'My workspace', text: 'Everyone sees their own agents and where each is in review, requests coding access, and sees their own AI use, keys, budgets and the policies that apply to them.', doc: `${DOCS}/my-workspace.md` },
     ],
     roadmap: ['Scheduled AI estate scans. Today an admin starts each scan.', 'A browser extension that sees AI use in the browser, on hold until device management and a privacy review are in place.'],
   },
