@@ -16,20 +16,25 @@ const DOCS = `${POSTERRA_REPO}/blob/main/docs`;
 
 /** The Posterra main commit this content was last checked against. ~/site-watch compares it with Posterra main
  *  and alerts when features, Beta labels or linked docs have changed since. Update it with every Posterra sync. */
-export const POSTERRA_SYNCED = { commit: 'ecd3beb', date: '2026-12-21' };
+export const POSTERRA_SYNCED = { commit: '70151fb', date: '2026-12-30' };
+
+// Installation commands must match the published chart and namespace.
+const RELEASE_VERSION = '0.7.2';
+const INSTALL_GUIDE = `${POSTERRA_REPO}/blob/v${RELEASE_VERSION}/docs/install/README.md`;
 
 export const LINKS = {
   demo: { label: 'Try the live demo', href: POSTERRA_DEMO_URL },
   github: { label: 'View source on GitHub', href: POSTERRA_REPO },
   docs: { label: 'Read the documentation', href: `${POSTERRA_REPO}#-documentation` },
-  install: { label: 'Installation guide', href: `${DOCS}/install/README.md` },
+  install: { label: 'Installation guide', href: INSTALL_GUIDE },
+  migration: { label: 'Read the 0.8 migration guide', href: `${DOCS}/install/upgrade-and-remove.md` },
   changelog: { label: 'Release notes', href: `${POSTERRA_REPO}/blob/main/CHANGELOG.md` },
   license: { label: 'Apache License 2.0', href: `${POSTERRA_REPO}/blob/main/LICENSE` },
   licensing: { label: 'Licensing and third-party components', href: `${DOCS}/licensing.md` },
 };
 
 export const RELEASE = {
-  version: '0.7.2',
+  version: RELEASE_VERSION,
   date: '2026-12-21',
   dateLabel: 'December 2026',
   title: 'Tested on a real install, and the fixes it found',
@@ -104,6 +109,7 @@ export const PILLARS: Pillar[] = [
       { name: 'Posterra Code', text: 'Posterra’s own coding agent for VS Code. Developers pick a ready-made skill, see the plan, and approve each change and command, with whatever models sit behind the gateway. A spend badge turns from green to red as they near their budget. It also works on its own with a personal Anthropic, OpenAI or Gemini key.', doc: `${DOCS}/posterra-code.md` },
       { name: 'Rules for coding agents', text: 'Admins choose the models for planning, editing and quick calls and the rules every coding agent follows. Policies check an agent’s commands, file writes and MCP tools before they run.', doc: `${DOCS}/ide-api.md` },
       { name: 'Skills for coding agents', text: 'An organization’s own skill library for Posterra Code. Each version names the groups that get it and is reviewed on Approvals before anyone has it. Admins set a guidance level for each group, and Posterra checks it at every action.', doc: `${DOCS}/approvals.md` },
+      { name: 'Open in VS Code', next: true, text: 'After an administrator approves your coding key, open VS Code from Access & requests and confirm sign-in. The link contains a one-time code, so you can leave the key in Posterra. Requires Posterra Code 0.6.0.', doc: `${DOCS}/coding-tools.md` },
     ],
     roadmap: [],
   },
@@ -117,6 +123,8 @@ export const PILLARS: Pillar[] = [
       { name: 'Connector Hub', text: 'Microsoft Entra ID, ServiceNow, Workday, Salesforce, any REST API or any MCP server, offered to agents as governed tools.', doc: `${DOCS}/connectors/README.md`, beta: true },
       { name: 'Agents from other platforms', text: 'Reads agent definitions from Copilot Studio, Agentforce, Databricks, ServiceNow, Amazon Bedrock, Vertex AI and Azure AI Foundry, so they join one inventory.', doc: `${DOCS}/agent-inventory.md` },
       { name: 'Only the gateway reaches the models', text: 'A Kubernetes network policy lets only the gateway call in-cluster models, so no app or agent can go around policies, budgets and the prompt record (on clusters that enforce network policies).', doc: `${DOCS}/architecture.md` },
+      { name: 'Essentials and add-ons', next: true, text: 'New installations start with sign-in, the console, the gateway, Connector Hub and data storage. Add Studio, traces or dashboards as needed. Upgrades keep the add-ons you already use.', doc: `${DOCS}/install/add-ons.md` },
+      { name: 'Guided installation', next: true, text: 'Run one command to start the installer on a virtual machine. Choose internal access only, use your own certificate or set up a public address with a managed certificate.', doc: `${DOCS}/install/guided.md` },
     ],
     roadmap: ['Billing APIs for Azure OpenAI, Amazon Bedrock and Vertex AI. Today their cost exports come in as CSV, or their gateways send OpenTelemetry.'],
   },
@@ -147,6 +155,7 @@ export const PILLARS: Pillar[] = [
       { name: 'Access control', text: 'Single sign-on through Keycloak with Microsoft Entra ID, roles for admins, builders and reviewers, and an audit log of every change.', doc: `${DOCS}/architecture.md` },
       { name: 'Compliance evidence', text: 'Controls for the EU AI Act, ISO/IEC 42001 and the NIST AI RMF rated from live records, with signed evidence packs. Evidence supports an audit; it is not a certification or legal advice.', doc: `${DOCS}/compliance.md` },
       { name: 'Legal discovery', text: 'A hash-chained record of every prompt through the gateway, with legal holds and export.', doc: `${DOCS}/legal-discovery.md` },
+      { name: 'Recommended setup', next: true, text: 'Review settings for monitoring secrets, requiring approval before publishing and setting a coding budget per person. Apply the settings you select in one step.', doc: `${DOCS}/install/first-steps.md` },
     ],
     roadmap: ['Checking model responses as well as prompts (output guardrails).', 'Policy bundles managed in Git.', 'A kill switch for imported agents that reaches the platform they run on.'],
   },
@@ -198,7 +207,7 @@ export const PILLAR_SHOTS: Record<string, Shot> = {
   optimize: GALLERY.find((g) => g.id === 'savings')!,
 };
 
-export const GALLERY_NOTE = 'Taken in December 2026 from the current console, the same one as the live demo. Every screen uses Posterra’s built-in sample organization, so no real company data is shown. Select a screen to open it full size.';
+export const GALLERY_NOTE = 'These screenshots show the December 2026 console. The live demo follows development and may show features ahead of the published release. Every screen uses Posterra’s built-in sample organization, so no real company data is shown. Select a screen to open it full size.';
 
 /** What Posterra sees, and what each part needs. Brief: show required integrations and boundaries. */
 export const BOUNDARIES: { area: string; sees: string; needs: string }[] = [
@@ -246,7 +255,7 @@ export const DEPLOYMENT: { id: string; name: string; icon: IconName; text: strin
   { id: 'kubernetes', name: 'Azure Kubernetes Service or any cluster', icon: 'layers', text: 'The enterprise profile: TLS, Entra ID sign-in, managed data services and GPU node pools.', needs: 'A Kubernetes cluster and an Entra ID tenant' },
 ];
 
-export const DEPLOYMENT_NOTE = 'The same Helm chart runs in every case, on amd64 and arm64. Posterra runs on your infrastructure; models run locally or at the cloud providers you choose.';
+export const DEPLOYMENT_NOTE = 'The same Helm chart runs in every case, on amd64 and arm64. Posterra runs on your infrastructure. Models run locally or at the cloud providers you choose. Moving from 0.7.2 or earlier to 0.8 will require a one-time migration to the new Posterra resource names.';
 
 export const INTEGRATIONS: { id: string; title: string; items: string[] }[] = [
   { id: 'models', title: 'Models', items: ['Ollama and vLLM (local)', 'Anthropic', 'OpenAI', 'Azure OpenAI', 'Amazon Bedrock', 'Google Vertex AI', 'Gemini API', 'Databricks', 'Groq', 'Mistral', 'xAI', 'OpenRouter', 'Any OpenAI-compatible endpoint'] },
@@ -271,7 +280,7 @@ export const OPEN_SOURCE = {
 export const PATHS: { id: string; title: string; text: string; link: { label: string; to?: string; href?: string } }[] = [
   { id: 'demo', title: 'Try the live demo', text: 'Click through the console with a sample organization. Nothing to install, nothing to sign up for.', link: { label: 'Open the demo', href: POSTERRA_DEMO_URL } },
   { id: 'source', title: 'View the source', text: 'Read the code, the architecture and the decision records on GitHub.', link: { label: 'Posterra on GitHub', href: POSTERRA_REPO } },
-  { id: 'docs', title: 'Read the documentation', text: 'Installation guides for a laptop, a DGX Spark and Kubernetes, and a page for every feature.', link: { label: 'Installation guide', href: `${DOCS}/install/README.md` } },
+  { id: 'docs', title: 'Read the documentation', text: 'Installation guides for a laptop, a DGX Spark and Kubernetes, and a page for every feature.', link: { label: 'Installation guide', href: INSTALL_GUIDE } },
   { id: 'guided', title: 'Request a guided demo', text: 'Walk through Posterra with us, using your questions and your environment in mind.', link: { label: 'Request a demonstration', to: '/contact' } },
   { id: 'implement', title: 'Discuss implementation', text: 'Posterra deployed, connected to your identity provider, models and systems, with your team trained.', link: { label: 'Implementation & Support', to: '/services/posterra-implementation' } },
   { id: 'support', title: 'Explore ongoing support', text: 'We run AI spend and governance for you each month, on Posterra or the tools you have.', link: { label: 'Managed AI Operations', to: '/engagements#managed-ai-operations' } },

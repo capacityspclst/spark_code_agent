@@ -154,7 +154,7 @@ export default function PosterraArchitecturePage() {
               </li>
             ))}
           </ul>
-          <p className="deploy-note">{DEPLOYMENT_NOTE}</p>
+          <p className="deploy-note">{DEPLOYMENT_NOTE} <ExternalLink href={LINKS.migration.href}>{LINKS.migration.label}</ExternalLink></p>
         </div>
       </section>
 
